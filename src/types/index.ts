@@ -46,3 +46,11 @@ export interface EnquiryItem {
   quantity?: number;
   variantId?: string;
 }
+
+/** A stored row joined with its catalogue data, ready to print in a message. */
+export interface EnquiryLineItem {
+  product: Product;
+  categoryName: string;
+  variantName?: string;
+  quantity?: number;
+}

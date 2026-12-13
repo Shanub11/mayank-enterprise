@@ -7,6 +7,13 @@
 
 /* provisional: re-check after logo */
 @theme {
+  /* Drop Tailwind's default colour, radius, shadow and animation scales.
+     Only the tokens below exist, so bg-blue-500 or rounded-lg cannot build. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --animate-*: initial;
+
   /* Colour */
   --color-galvanised: #f2f3f1;
   --color-surface: #ffffff;

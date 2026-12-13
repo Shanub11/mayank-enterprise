@@ -2,6 +2,9 @@
 @import "tailwindcss";
 @import "./theme.css";
 
+/* Test files hold sample class strings, so their text must not reach the CSS. */
+@source not "../**/*.test.ts";
+
 @layer base {
   *,
   ::before,
@@ -38,6 +41,20 @@
   h1 {
     font-size: var(--text-h1);
     font-weight: 700;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  @media (min-width: 48rem) {
+    h2 {
+      font-size: var(--text-2xl);
+    }
   }
 
   p {
