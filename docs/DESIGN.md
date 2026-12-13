@@ -7,7 +7,7 @@ Subject: an industrial trader and distributor in GIDC, Vapi. Audience: procureme
 
 ## 2. Concept
 A well-run stockist's counter: plain, legible, specific. The visual vocabulary comes from the trade: painted machinery green, galvanised grey, stencil-yellow marking, the equipment schedule / material list. Spend boldness in two places only:
-1. The hero shows a typographic index of the whole range (the 14 categories, linked), so a visitor sees what is stocked in the first screen.
+1. The hero shows a typographic index of the whole range (the four sections, each with its categories, all linked), so a visitor sees what is stocked in the first screen.
 2. The enquiry list is laid out like a material schedule (numbered rows, variant, quantity), mirroring the message that will be sent.
 Everything else stays quiet. Product photographs are the main visual interest.
 
@@ -50,21 +50,27 @@ The enquiry list button is stencil with ink text; on mobile it is the visible ic
 Hero (desktop two columns; mobile stacks headline, text, buttons, then the index):
 ```
 +-------------------------------------------------------------------+
-| Headline (h1)                          Industrial hardware and piping
-| 2 to 3 sentences, from supplied          Industrial pipes and tubes
-| facts only                               Pipe fittings and flanges
-|                                          ...
-| [Browse products] [Start enquiry list]  Welding and machinery
-|                                          Welding electrodes
-|                                          ...
+| Headline (h1)                        Industrial hardware
+| 2 to 3 sentences, from supplied        Industrial pipes and tubes
+| facts only                             Pipe fittings and flanges
+|                                        ...
+| [Browse products] [Start enquiry]    Welding consumables
+|                                        Welding electrodes
+|                                        ...
+|                                      Safety accessories
+|                                        Personal protective equipment (PPE)
+|                                      Power tools
+|                                        ...
 +-------------------------------------------------------------------+
 ```
-Each index line links to the catalogue with that category selected. Division names are plain bold text, not uppercase. No hero photograph unless the owner supplies one for this purpose; no gradient, stats or decorative graphic.
+Section names are bold plain text (not uppercase) and link to the catalogue with that section selected; each category line links with that category selected. Links must select the filter and scroll to #products without a page reload. No hero photograph unless the owner supplies one for this purpose; no gradient, stats or decorative graphic.
 
 Catalogue:
 ```
 Products                          (h2)
-[All] Industrial hardware and piping: [chip][chip]...  Welding and machinery: [chip]...
+Sections:    [All] [Industrial hardware] [Welding consumables] [Safety accessories] [Power tools]
+Categories:  [All in this section] [chip] [chip] ...      (second row only after a section is chosen,
+                                                            and only if the section has 2+ categories)
 grid: 1 column below 640px, 2 columns from 640px, 3 columns from 1024px
 +---------------------+
 | photo plate (4:3)   |   plate background; object-fit decided when real photos arrive
@@ -77,7 +83,7 @@ grid: 1 column below 640px, 2 columns from 640px, 3 columns from 1024px
 ```
 - Card border: 1px weld, radius plate. Hover/focus: border becomes edge. No lift, no shadow, no scale.
 - Add to enquiry: stencil button. After adding it becomes a quiet bordered state "In your enquiry list" with a check icon, plus a text button "Remove". Never creates duplicates. For quantityEnabled products the added state shows a quantity stepper.
-- Category chips: wrap on desktop; on mobile a horizontally scrollable row with the selected chip scrolled into view. Selected chip = machine background, white text, plus a check icon (not colour alone). Show a result count in text ("12 products") only if it comes from real data.
+- Filter chips: the section row and the category row wrap on desktop; on mobile each is a horizontally scrollable row with the selected chip scrolled into view. Selected chip = machine background, white text, plus a check icon (not colour alone). Filter state is held in URL search params (?section=...&category=...) through a small hook using history.pushState and popstate, with no library, so hero links and the back button work. Show a result count in text ("12 products") only if it comes from real data. A section or category with no products yet shows a plain "No products listed yet in this category. Send a general enquiry." message with the enquiry buttons.
 - Add search only if the catalogue exceeds about 30 products. Decide after the data exists.
 
 Product detail view (replaces main content; h1 is the product name):

@@ -1,0 +1,72 @@
+@import "./fonts.css";
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--color-galvanised);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    font-weight: 700;
+  }
+
+  p {
+    max-width: 70ch;
+  }
+
+  /* Focus: 3px machine with 2px offset on light surfaces,
+     3px stencil on machine surfaces. Never removed. */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  .surface-machine {
+    --focus-ring-color: var(--focus-ring-color-on-machine);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Specifications and quantities: tabular figures. */
+@utility spec-values {
+  font-variant-numeric: tabular-nums;
+}

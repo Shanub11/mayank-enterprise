@@ -1,0 +1,59 @@
+/*
+ * Design tokens for Mayank Enterprise.
+ * Source: docs/DESIGN.md section 3. Change the tokens here, never in components.
+ * Components must use the generated utilities (bg-galvanised, text-ink, ...)
+ * and must not contain ad-hoc hex values.
+ */
+
+/* provisional: re-check after logo */
+@theme {
+  /* Colour */
+  --color-galvanised: #f2f3f1;
+  --color-surface: #ffffff;
+  --color-plate: #e4e7e4;
+  --color-ink: #1d2824;
+  --color-muted: #56615c;
+  --color-machine: #1f3d35;
+  --color-weld: #c8cec9;
+  --color-edge: #7c8781;
+  --color-stencil: #e9b100;
+
+  /* Type: families */
+  --font-heading: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type: scale (rem). Barlow Condensed 600 headings, 700 h1. */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-h1: clamp(2.25rem, 2rem + 1.2vw, 3.5rem);
+
+  /* Type: line height */
+  --leading-heading: 1.1;
+  --leading-body: 1.55;
+
+  /* Shape: two radii only */
+  --radius-plate: 2px;
+  --radius-control: 4px;
+
+  /* Depth: one overlay shadow, lightbox only */
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.18);
+
+  /* Spacing: 4px base (Tailwind default --spacing is 0.25rem) */
+  --spacing-gutter-sm: 1rem;
+  --spacing-gutter-md: 1.5rem;
+  --spacing-gutter-lg: 2rem;
+  --spacing-section-mobile: 3.5rem;
+  --spacing-section-desktop: 5.5rem;
+
+  /* Layout: container max 1200px */
+  --container-page: 75rem;
+
+  /* Focus ring colours used by the base rules in styles/index.css */
+  --focus-ring-color: var(--color-machine);
+  --focus-ring-color-on-machine: var(--color-stencil);
+}

@@ -19,9 +19,13 @@ In: one page with hero, product catalogue with category filter, product detail v
 Out: backend, database, authentication, accounts, CMS, admin, checkout, payments, prices, stock, shipping, tax, reviews, testimonials, blog, chatbot, analytics, a form that submits to a server.
 
 ## 4. Catalogue
-- 14 categories in two divisions (defined in src/data/categories.ts):
-  - Industrial Hardware and Piping: Industrial Pipes and Tubes; Pipe Fittings and Flanges; Industrial Valves and Flow Meters; Structural Steel; Fasteners and Anchor Hardware; Hydraulic Accessories and Seals.
-  - Welding and Machinery: Welding Electrodes; MIG, TIG and Flux-Cored Wires; Welding Machines; Welding Automation and Productivity Equipment; Cutting Equipment and Gas Systems; Welding Accessories; Abrasives and Grinding Products; Personal Protective Equipment (PPE).
+- The 14 supplied categories are grouped into four customer-facing sections, defined as data in src/data/categories.ts. (The owner's catalogue lists two divisions; the four sections are the project owner's later choice. Grouping is a classification only and must stay a one-line data change.)
+  - Industrial hardware: Industrial Pipes and Tubes; Pipe Fittings and Flanges; Industrial Valves and Flow Meters; Structural Steel; Fasteners and Anchor Hardware; Hydraulic Accessories and Seals.
+  - Welding consumables: Welding Electrodes; MIG, TIG and Flux-Cored Wires; Welding Accessories; Abrasives and Grinding Products.
+  - Safety accessories: Personal Protective Equipment (PPE).
+  - Power tools: Welding Machines; Welding Automation and Productivity Equipment; Cutting Equipment and Gas Systems.
+- PROVISIONAL: the placement of Welding Accessories, Abrasives and Grinding Products, Welding Machines, Welding Automation and Productivity Equipment, and Cutting Equipment and Gas Systems is not confirmed. Mark it with a TODO(confirm) comment in categories.ts. The 14 category names are fixed; do not rename, merge or add categories.
+- A product has a categoryId. Its section is derived from its category and is never stored on the product. No emoji in section names.
 - Products come only from the supplied catalogue files and are stored in src/data/products.ts. Copy values exactly; do not rewrite, "improve" or complete them. Fields without data are omitted, never filled.
 - Images are real photographs supplied by the owner, referenced from src/assets/images/products/<product-slug>/. Alt text describes what is visible in that photo and uses only facts supplied.
 
@@ -44,4 +48,4 @@ Out: backend, database, authentication, accounts, CMS, admin, checkout, payments
 `npm run check` passes (typecheck, lint, tests, build); `npm audit --omit=dev` shows no known vulnerabilities or each is explained; no console errors; keyboard-only operation of the whole journey; layout verified at 320, 375, 390, 768, 1024 and 1440px with no horizontal scroll; Lighthouse targets Performance 90+, Accessibility 95+, Best Practices 95+, SEO 95+ (targets, not guarantees; never trade accessibility for a score).
 
 ## 8. Open items (as of project start)
-WhatsApp number; logo and favicon; product catalogue and photos; production domain; whether GSTIN is shown publicly (default: shown in contact section and footer); meaning of "quality authentication" and "applicable industrial standards" (use the words as supplied until the owner clarifies).
+WhatsApp number; logo and favicon; product catalogue and photos; production domain; whether GSTIN is shown publicly (default: shown in contact section and footer); meaning of "quality authentication" and "applicable industrial standards" (use the words as supplied until the owner clarifies); the section placement of five categories (see section 4).
