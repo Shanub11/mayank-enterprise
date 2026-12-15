@@ -1,12 +1,12 @@
 # Design direction — Mayank Enterprise
 
-Status: PROVISIONAL until the logo is supplied. If the logo has brand colours, re-derive the palette from it and re-verify contrast. Do not change this file's direction on your own; propose changes in your report.
+Status: palette derived from the supplied logo: brand purple, galvanised grey and stencil yellow. Re-verify contrast with src/styles/contrast.test.ts when a token changes. Do not change this file's direction on your own; propose changes in your report.
 
 ## 1. Subject, audience, job
 Subject: an industrial trader and distributor in GIDC, Vapi. Audience: procurement, engineering and maintenance staff at fabrication shops, EPC contractors, chemical, pharmaceutical, textile and paper units, often on a phone on site. Job of the page: find the item, confirm it is the right kind of item, add it to a list, send one enquiry.
 
 ## 2. Concept
-A well-run stockist's counter: plain, legible, specific. The visual vocabulary comes from the trade: painted machinery green, galvanised grey, stencil-yellow marking, the equipment schedule / material list. Spend boldness in two places only:
+A well-run stockist's counter: plain, legible, specific. The visual vocabulary comes from the trade and the logo: the logo purple, galvanised grey and stencil-yellow marking, the equipment schedule / material list. Spend boldness in two places only:
 1. The hero shows a typographic index of the whole range (the four sections, each with its categories, all linked), so a visitor sees what is stocked in the first screen.
 2. The enquiry list is laid out like a material schedule (numbered rows, variant, quantity), mirroring the message that will be sent.
 Everything else stays quiet. Product photographs are the main visual interest.
@@ -15,15 +15,17 @@ Everything else stays quiet. Product photographs are the main visual interest.
 Colour (all values provisional; the contrast test in Day 1 must pass):
 | Token | Hex | Use |
 |---|---|---|
-| galvanised | #F2F3F1 | page background |
+| galvanised | #F3F3F4 | page background |
 | surface | #FFFFFF | cards, enquiry list rows, inputs |
-| plate | #E4E7E4 | behind product photos, quiet fills |
-| ink | #1D2824 | body text and headings |
-| muted | #56615C | secondary text |
-| machine | #1F3D35 | brand: header, footer, links, focus ring on light |
-| weld | #C8CEC9 | decorative dividers and card borders |
-| edge | #7C8781 | borders of inputs, buttons and other controls (needs 3:1 on surface) |
-| stencil | #E9B100 | primary enquiry actions ONLY; text on it is ink; focus ring on machine surfaces |
+| plate | #E6E5E9 | behind product photos, quiet fills |
+| ink | #1F1B26 | body text and headings |
+| muted | #5A5666 | secondary text |
+| brand | #42196A | brand: footer, links, buttons, focus ring on light |
+| weld | #CFCDD6 | decorative dividers and card borders |
+| edge | #8A8696 | borders of inputs, buttons and other controls (needs 3:1 on surface) |
+| stencil | #E9B100 | primary enquiry actions ONLY; text on it is ink; focus ring on brand surfaces |
+
+The brand purple is used only as a flat solid colour, never as a gradient.
 
 Type (self-hosted with @fontsource, latin subset only; bundle only the weights used):
 - Headings: Barlow Condensed 600 (h1 700). Sentence case. Line-height 1.1.
@@ -33,7 +35,7 @@ Type (self-hosted with @fontsource, latin subset only; bundle only the weights u
 
 Shape and depth: radii are two tokens, plate 2px (cards, image plates) and control 4px (buttons, inputs, chips). No pills. No shadows except one overlay shadow (0 8px 24px rgb(0 0 0 / 0.18)) on the lightbox. Borders do the structural work.
 Spacing: 4px base. Container max 1200px, gutters 16 / 24 / 32px. Section padding 56px mobile, 88px desktop. Breakpoints: Tailwind defaults.
-Focus: 3px solid machine with 2px offset on light surfaces; 3px solid stencil on machine surfaces. Never remove outlines.
+Focus: 3px solid brand with 2px offset on light surfaces; 3px solid stencil on brand surfaces. Never remove outlines.
 
 ## 4. Layout rules
 - Left-aligned everywhere. No centred section headings or centred hero.
@@ -41,11 +43,11 @@ Focus: 3px solid machine with 2px offset on light surfaces; 3px solid stencil on
 - Icons only where they carry function: enquiry list, WhatsApp, mail, menu, close, chevrons, copy, remove, check.
 - Section order: Header, Hero, Products, About, Contact, Footer. Products come right after the hero because finding a product is the visitor's job.
 
-Header (sticky, 56px, machine background, white text):
+Header (sticky, 56px, surface background, weld bottom border, ink text):
 ```
-[Logo / Mayank Enterprise]     Products  About  Contact        [Enquiry list (2)]
+[Logo Mayank Enterprise]       Products  About  Contact        [Enquiry list (2)]
 ```
-The enquiry list button is stencil with ink text; on mobile it is the visible icon plus count, and the nav sits in a menu button. Count has an aria-live announcement.
+The logo and the wordmark "Mayank Enterprise" sit together at the left in one link to the top of the page. The enquiry list button is stencil with ink text; on mobile it is the visible icon plus count, and the nav sits in a menu button (edge border, ink icon). The mobile menu opens as a surface panel with a weld top border. Count has an aria-live announcement.
 
 Hero (desktop two columns; mobile stacks headline, text, buttons, then the index):
 ```
@@ -83,7 +85,7 @@ grid: 1 column below 640px, 2 columns from 640px, 3 columns from 1024px
 ```
 - Card border: 1px weld, radius plate. Hover/focus: border becomes edge. No lift, no shadow, no scale.
 - Add to enquiry: stencil button. After adding it becomes a quiet bordered state "In your enquiry list" with a check icon, plus a text button "Remove". Never creates duplicates. For quantityEnabled products the added state shows a quantity stepper.
-- Filter chips: the section row and the category row wrap on desktop; on mobile each is a horizontally scrollable row with the selected chip scrolled into view. Selected chip = machine background, white text, plus a check icon (not colour alone). Filter state is held in URL search params (?section=...&category=...) through a small hook using history.pushState and popstate, with no library, so hero links and the back button work. Show a result count in text ("12 products") only if it comes from real data. A section or category with no products yet shows a plain "No products listed yet in this category. Send a general enquiry." message with the enquiry buttons.
+- Filter chips: the section row and the category row wrap on desktop; on mobile each is a horizontally scrollable row with the selected chip scrolled into view. Selected chip = brand background, white text, plus a check icon (not colour alone). Filter state is held in URL search params (?section=...&category=...) through a small hook using history.pushState and popstate, with no library, so hero links and the back button work. Show a result count in text ("12 products") only if it comes from real data. A section or category with no products yet shows a plain "No products listed yet in this category. Send a general enquiry." message with the enquiry buttons.
 - Add search only if the catalogue exceeds about 30 products. Decide after the data exists.
 
 Product detail view (replaces main content; h1 is the product name):
@@ -123,7 +125,7 @@ About (left column: supplied overview as 2 short paragraphs; right column: two p
 
 Contact (two columns): left, address block, clickable phones (tel:), email (mailto:), GSTIN; right, the two general-enquiry buttons. No opening hours, no map unless supplied.
 
-Footer (machine background): name and tagline, one-sentence description from the brief facts, the three nav links, contact details, GSTIN, "© {current year} Mayank Enterprise". No extra columns.
+Footer (brand background, surface text, stencil focus ring): the logo on a small white tile next to the name and tagline, one-sentence description from the brief facts, the three nav links, contact details, GSTIN, "© {current year} Mayank Enterprise". No extra columns.
 
 ## 5. Motion
 No entrance animations, no scroll effects, no animated backgrounds. Motion only answers an action, 150ms or less, colour/border/opacity only: button state change, lightbox open, chip selection. Count changes need no animation, only the aria-live announcement. All transitions are removed under prefers-reduced-motion.

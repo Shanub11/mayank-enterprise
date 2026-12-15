@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, Ref } from "react";
+import { clampIndex, indexForKey, stepIndex } from "../../lib/gallery";
 import type { Product, ProductImage } from "../../types";
 import { PHOTO_PLATE_CLASS, PhotoMissing } from "./ProductImage";
 import { ProductLightbox } from "./ProductLightbox";
@@ -8,33 +9,43 @@ import { ProductLightbox } from "./ProductLightbox";
 const controlClass =
   "inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-edge bg-surface text-ink";
 
+/** A smooth scroll passes the photos in between; its scroll events are ignored this long. */
+const SCROLL_SETTLE_MS = 600;
+
 function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-type ArrowKeys = (event: KeyboardEvent<HTMLButtonElement>) => void;
+/** The current time, read only from event handlers. */
+function currentTime(): number {
+  return Date.now();
+}
+
+type PhotoKeyHandler = (event: KeyboardEvent<HTMLButtonElement>) => void;
 
 interface SlideProps {
   image: ProductImage;
-  index: number;
-  count: number;
   eager: boolean;
+  tabbable: boolean;
+  buttonRef: Ref<HTMLButtonElement>;
   onOpen: () => void;
-  onKeyDown: ArrowKeys;
+  onKeyDown: PhotoKeyHandler;
 }
 
 /** One photo of the strip. The whole photo is the button that opens the viewer. */
-function Slide({ image, index, count, eager, onOpen, onKeyDown }: SlideProps) {
+function Slide({ image, eager, tabbable, buttonRef, onOpen, onKeyDown }: SlideProps) {
   const [failed, setFailed] = useState(false);
 
   return (
     <button
+      ref={buttonRef}
       type="button"
+      tabIndex={tabbable ? 0 : -1}
       onClick={onOpen}
       onKeyDown={onKeyDown}
-      aria-label={`Show photo ${index + 1} of ${count}`}
       className="block w-full shrink-0 snap-center"
     >
+      <span className="sr-only">View larger: </span>
       <div className={PHOTO_PLATE_CLASS}>
         {failed ? (
           <PhotoMissing />
@@ -61,22 +72,25 @@ interface ThumbnailProps {
   index: number;
   count: number;
   active: boolean;
+  buttonRef: Ref<HTMLButtonElement>;
   onSelect: () => void;
-  onKeyDown: ArrowKeys;
+  onKeyDown: PhotoKeyHandler;
 }
 
-function Thumbnail({ image, index, count, active, onSelect, onKeyDown }: ThumbnailProps) {
+function Thumbnail({ image, index, count, active, buttonRef, onSelect, onKeyDown }: ThumbnailProps) {
   const [failed, setFailed] = useState(false);
 
   return (
     <button
+      ref={buttonRef}
       type="button"
+      tabIndex={active ? 0 : -1}
       onClick={onSelect}
       onKeyDown={onKeyDown}
       aria-label={`Show photo ${index + 1} of ${count}`}
       aria-current={active ? "true" : undefined}
       className={`h-16 w-20 shrink-0 overflow-hidden rounded-plate border-2 ${
-        active ? "border-machine" : "border-weld"
+        active ? "border-brand" : "border-weld"
       }`}
     >
       {failed ? (
@@ -105,11 +119,17 @@ export function ProductGallery({ product }: { product: Product }) {
   const [open, setOpen] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const slideRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const ignoreScrollUntil = useRef(0);
 
   const showPhoto = (index: number) => {
     setActive(index);
     const strip = stripRef.current;
     if (!strip) return;
+    // The strip scrolls past the photos in between; those scroll events must not
+    // move the active photo, or the thumbnails flicker on the way.
+    ignoreScrollUntil.current = currentTime() + SCROLL_SETTLE_MS;
     strip.scrollTo({
       left: index * strip.clientWidth,
       behavior: prefersReducedMotion() ? "auto" : "smooth",
@@ -119,16 +139,32 @@ export function ProductGallery({ product }: { product: Product }) {
   const handleScroll = () => {
     const strip = stripRef.current;
     if (!strip || strip.clientWidth === 0) return;
-    const index = Math.round(strip.scrollLeft / strip.clientWidth);
-    const clamped = Math.min(count - 1, Math.max(0, index));
-    if (clamped !== active) setActive(clamped);
+    if (currentTime() < ignoreScrollUntil.current) return;
+    const index = clampIndex(Math.round(strip.scrollLeft / strip.clientWidth), count);
+    if (index !== active) setActive(index);
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (count < 2) return;
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+  /** Arrow, Home and End keys move the photo; the focus follows it. */
+  const nextPhoto = (index: number, event: KeyboardEvent<HTMLButtonElement>): number | null => {
+    const next = indexForKey(index, event.key, count);
+    if (next === null) return null;
+    // Also at the ends, so an arrow key never scrolls the page sideways.
     event.preventDefault();
-    showPhoto((active + (event.key === "ArrowRight" ? 1 : -1) + count) % count);
+    return next === index ? null : next;
+  };
+
+  const handleSlideKey = (index: number) => (event: KeyboardEvent<HTMLButtonElement>) => {
+    const next = nextPhoto(index, event);
+    if (next === null) return;
+    showPhoto(next);
+    slideRefs.current[next]?.focus();
+  };
+
+  const handleThumbKey = (index: number) => (event: KeyboardEvent<HTMLButtonElement>) => {
+    const next = nextPhoto(index, event);
+    if (next === null) return;
+    showPhoto(next);
+    thumbRefs.current[next]?.focus();
   };
 
   const openLightbox = (index: number) => {
@@ -152,64 +188,80 @@ export function ProductGallery({ product }: { product: Product }) {
     );
   }
 
+  const previousIndex = stepIndex(active, -1, count);
+  const nextIndex = stepIndex(active, 1, count);
+  const atStart = previousIndex === active;
+  const atEnd = nextIndex === active;
+
   return (
     <div>
-      <div
-        ref={stripRef}
-        onScroll={handleScroll}
-        className={`flex overflow-x-auto rounded-plate ${count > 1 ? "snap-x snap-mandatory" : ""}`}
-      >
-        {images.map((image, index) => (
-          <Slide
-            key={`${image.src}-${index}`}
-            image={image}
-            index={index}
-            count={count}
-            eager={index === 0}
-            onOpen={() => openLightbox(index)}
-            onKeyDown={handleKeyDown}
-          />
-        ))}
+      <div role="group" aria-label="Product photos">
+        <div
+          ref={stripRef}
+          onScroll={handleScroll}
+          className={`flex overflow-x-auto rounded-plate ${count > 1 ? "snap-x snap-mandatory" : ""}`}
+        >
+          {images.map((image, index) => (
+            <Slide
+              key={`${image.src}-${index}`}
+              image={image}
+              eager={index === 0}
+              tabbable={index === active}
+              buttonRef={(node) => {
+                slideRefs.current[index] = node;
+              }}
+              onOpen={() => openLightbox(index)}
+              onKeyDown={handleSlideKey(index)}
+            />
+          ))}
+        </div>
+
+        {count > 1 && (
+          <>
+            <div className="mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Previous photo"
+                aria-disabled={atStart}
+                onClick={() => {
+                  if (!atStart) showPhoto(previousIndex);
+                }}
+                className={`${controlClass} ${atStart ? "opacity-50" : ""}`}
+              >
+                <ChevronLeft aria-hidden="true" className="size-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next photo"
+                aria-disabled={atEnd}
+                onClick={() => {
+                  if (!atEnd) showPhoto(nextIndex);
+                }}
+                className={`${controlClass} ${atEnd ? "opacity-50" : ""}`}
+              >
+                <ChevronRight aria-hidden="true" className="size-5" />
+              </button>
+            </div>
+
+            <div className="mt-2 flex gap-2 overflow-x-auto">
+              {images.map((image, index) => (
+                <Thumbnail
+                  key={`${image.src}-${index}`}
+                  image={image}
+                  index={index}
+                  count={count}
+                  active={index === active}
+                  buttonRef={(node) => {
+                    thumbRefs.current[index] = node;
+                  }}
+                  onSelect={() => showPhoto(index)}
+                  onKeyDown={handleThumbKey(index)}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </div>
-
-      {count > 1 && (
-        <>
-          <div className="mt-3 flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Previous photo"
-              onClick={() => showPhoto((active - 1 + count) % count)}
-              disabled={active === 0}
-              className={controlClass}
-            >
-              <ChevronLeft aria-hidden="true" className="size-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next photo"
-              onClick={() => showPhoto((active + 1) % count)}
-              disabled={active === count - 1}
-              className={controlClass}
-            >
-              <ChevronRight aria-hidden="true" className="size-5" />
-            </button>
-          </div>
-
-          <div className="mt-2 flex gap-2 overflow-x-auto">
-            {images.map((image, index) => (
-              <Thumbnail
-                key={`${image.src}-${index}`}
-                image={image}
-                index={index}
-                count={count}
-                active={index === active}
-                onSelect={() => showPhoto(index)}
-                onKeyDown={handleKeyDown}
-              />
-            ))}
-          </div>
-        </>
-      )}
 
       <ProductLightbox
         images={images}

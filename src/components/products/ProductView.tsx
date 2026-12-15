@@ -62,8 +62,10 @@ export function ProductView({ product }: { product: Product }) {
   }, [panelOpen]);
 
   const handleVariantChange = (value: string) => {
+    // Keep the local choice in step even when the product is in the list, so a
+    // later removal shows the variant the visitor last saw selected.
+    setLocalVariantId(value);
     if (inList) setVariant(product, value === "" ? null : value);
-    else setLocalVariantId(value);
   };
 
   const handleAdd = () => {
@@ -204,10 +206,13 @@ export function ProductView({ product }: { product: Product }) {
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-weld bg-surface px-gutter-sm pb-[env(safe-area-inset-bottom)] md:hidden">
         <div className="mx-auto flex max-w-page items-center gap-3 py-2">
           {inList ? (
-            <p className="inline-flex min-h-11 flex-1 items-center gap-2 rounded-control border border-edge px-3 text-sm font-medium">
+            <a
+              href="#/enquiry"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-3 text-sm font-medium text-ink"
+            >
               <Check aria-hidden="true" className="size-4" />
-              In your list
-            </p>
+              View enquiry list
+            </a>
           ) : (
             <button type="button" onClick={handleAdd} className={`${addClass} flex-1`}>
               Add to enquiry

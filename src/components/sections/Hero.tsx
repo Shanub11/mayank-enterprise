@@ -8,9 +8,9 @@ import type { ProductFilter } from "../../lib/catalogueFilter";
 import { isPlainLeftClick } from "../../lib/utils";
 
 const categoryLinkClass =
-  "inline-flex min-h-11 items-center py-1 text-sm text-machine underline underline-offset-2";
+  "inline-flex min-h-11 items-center py-1 text-sm text-brand underline underline-offset-2";
 const sectionLinkClass =
-  "inline-flex min-h-11 items-center font-heading text-md font-semibold text-machine underline underline-offset-2";
+  "inline-flex min-h-11 items-center font-heading text-md font-semibold text-brand underline underline-offset-2";
 
 // Set in sections/Products.tsx, which owns the catalogue heading.
 const PRODUCTS_HEADING_ID = "products-heading";
@@ -42,7 +42,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#products"
-              className="inline-flex min-h-11 items-center rounded-control bg-machine px-5 font-medium text-surface"
+              className="inline-flex min-h-11 items-center rounded-control bg-brand px-5 font-medium text-surface"
             >
               Browse products
             </a>

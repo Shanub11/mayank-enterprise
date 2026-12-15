@@ -5,7 +5,6 @@
  * and must not contain ad-hoc hex values.
  */
 
-/* provisional: re-check after logo */
 @theme {
   /* Drop Tailwind's default colour, radius, shadow and animation scales.
      Only the tokens below exist, so bg-blue-500 or rounded-lg cannot build. */
@@ -14,15 +13,15 @@
   --shadow-*: initial;
   --animate-*: initial;
 
-  /* Colour */
-  --color-galvanised: #f2f3f1;
+  /* Colour. Derived from the supplied logo: brand purple, galvanised grey, stencil yellow. */
+  --color-galvanised: #f3f3f4;
   --color-surface: #ffffff;
-  --color-plate: #e4e7e4;
-  --color-ink: #1d2824;
-  --color-muted: #56615c;
-  --color-machine: #1f3d35;
-  --color-weld: #c8cec9;
-  --color-edge: #7c8781;
+  --color-plate: #e6e5e9;
+  --color-ink: #1f1b26;
+  --color-muted: #5a5666;
+  --color-brand: #42196a;
+  --color-weld: #cfcdd6;
+  --color-edge: #8a8696;
   --color-stencil: #e9b100;
 
   /* Type: families */
@@ -61,6 +60,6 @@
   --container-page: 75rem;
 
   /* Focus ring colours used by the base rules in styles/index.css */
-  --focus-ring-color: var(--color-machine);
-  --focus-ring-color-on-machine: var(--color-stencil);
+  --focus-ring-color: var(--color-brand);
+  --focus-ring-color-on-brand: var(--color-stencil);
 }

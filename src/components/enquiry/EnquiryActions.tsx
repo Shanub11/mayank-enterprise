@@ -23,7 +23,7 @@ interface CopyResult {
 }
 
 const primaryClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-machine px-4 font-medium text-surface";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-brand px-4 font-medium text-surface";
 const quietClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-4 font-medium text-ink";
 const plainLinkClass = "inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2";

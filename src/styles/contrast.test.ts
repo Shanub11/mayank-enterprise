@@ -49,9 +49,13 @@ const PAIRS: readonly { foreground: string; background: string; minimum: number 
   { foreground: "ink", background: "surface", minimum: 4.5 },
   { foreground: "muted", background: "galvanised", minimum: 4.5 },
   { foreground: "muted", background: "surface", minimum: 4.5 },
-  { foreground: "surface", background: "machine", minimum: 4.5 },
+  { foreground: "muted", background: "plate", minimum: 4.5 },
+  { foreground: "surface", background: "brand", minimum: 4.5 },
   { foreground: "ink", background: "stencil", minimum: 4.5 },
+  { foreground: "brand", background: "galvanised", minimum: 4.5 },
   { foreground: "edge", background: "surface", minimum: 3 },
+  { foreground: "stencil", background: "brand", minimum: 3 },
+  { foreground: "brand", background: "surface", minimum: 3 },
 ];
 
 const tokens = readColourTokens(readFileSync(themePath, "utf8"));

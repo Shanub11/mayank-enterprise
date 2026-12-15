@@ -18,7 +18,7 @@ function FilterButton({ selected, onClick, children }: FilterButtonProps) {
       aria-pressed={selected}
       onClick={onClick}
       className={`inline-flex min-h-11 max-w-full shrink-0 items-center gap-2 rounded-control border px-4 text-left text-sm font-medium transition-colors duration-150 ${
-        selected ? "border-machine bg-machine text-surface" : "border-edge bg-surface text-ink"
+        selected ? "border-brand bg-brand text-surface" : "border-edge bg-surface text-ink"
       }`}
     >
       {selected && <Check aria-hidden="true" className="size-4" />}

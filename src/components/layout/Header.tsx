@@ -1,5 +1,6 @@
 import { ClipboardList, Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import logoUrl from "../../assets/logo.png";
 import { site } from "../../config/site";
 import { useEnquiry } from "../../state/EnquiryContext";
 
@@ -10,7 +11,7 @@ function enquiryListLabel(count: number): string {
 }
 
 const navLinkClass =
-  "inline-flex min-h-11 items-center px-2 text-sm font-medium text-surface hover:underline underline-offset-4";
+  "inline-flex min-h-11 items-center px-2 text-sm font-medium text-ink hover:underline underline-offset-4";
 
 export function Header() {
   const { count } = useEnquiry();
@@ -37,14 +38,15 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="surface-machine sticky top-0 z-20 bg-machine text-surface">
-      <div className="mx-auto flex h-14 max-w-page items-center gap-2 px-gutter-sm">
-        {/* TODO(confirm): no logo supplied yet, so the wordmark is plain text. */}
+    <header className="sticky top-0 z-20 border-b border-weld bg-surface text-ink">
+      <div className="mx-auto flex h-14 max-w-page items-center gap-1 px-gutter-sm sm:gap-2">
+        {/* The logo is decorative here: the wordmark beside it names the link. */}
         <a
           href="#top"
-          className="inline-flex min-h-11 items-center font-heading text-lg font-semibold text-surface"
+          className="flex min-w-0 items-center gap-1.5 font-heading text-base font-semibold text-ink sm:gap-2 sm:text-lg"
         >
-          Mayank Enterprise
+          <img src={logoUrl} alt="" width={133} height={120} className="h-10 w-auto shrink-0" />
+          <span className="truncate">Mayank Enterprise</span>
         </a>
 
         <nav aria-label="Main" className="ml-auto hidden md:flex">
@@ -58,7 +60,7 @@ export function Header() {
         <a
           href="#/enquiry"
           aria-label={enquiryListLabel(count)}
-          className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-control bg-stencil px-3 font-medium text-ink md:ml-4"
+          className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-control bg-stencil px-3 font-medium text-ink md:ml-4"
         >
           <ClipboardList aria-hidden="true" className="size-4" />
           <span aria-hidden="true" className="hidden text-sm md:inline">
@@ -76,7 +78,7 @@ export function Header() {
           aria-controls={menuId}
           aria-label="Menu"
           onClick={() => setMenuOpen((open) => !open)}
-          className="inline-flex size-11 items-center justify-center rounded-control border border-surface text-surface md:hidden"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-edge text-ink md:hidden"
         >
           {menuOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
         </button>
@@ -86,14 +88,14 @@ export function Header() {
         id={menuId}
         aria-label="Main menu"
         hidden={!menuOpen}
-        className="absolute inset-x-0 top-full border-t border-weld bg-machine px-gutter-sm py-1 md:hidden"
+        className="absolute inset-x-0 top-full border-t border-weld bg-surface px-gutter-sm py-1 md:hidden"
       >
         {site.navigation.map((item) => (
           <a
             key={item.href}
             href={item.href}
             onClick={() => setMenuOpen(false)}
-            className="flex min-h-11 items-center text-sm font-medium text-surface hover:underline underline-offset-4"
+            className="flex min-h-11 items-center text-sm font-medium text-ink hover:underline underline-offset-4"
           >
             {item.label}
           </a>

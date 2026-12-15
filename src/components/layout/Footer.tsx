@@ -1,3 +1,4 @@
+import logoUrl from "../../assets/logo.png";
 import { business } from "../../config/business";
 import { buildMailtoHref } from "../../lib/enquiry";
 import { site } from "../../config/site";
@@ -7,10 +8,17 @@ const linkClass = "underline underline-offset-2";
 
 export function Footer() {
   return (
-    <footer className="surface-machine bg-machine text-surface">
+    <footer className="surface-brand bg-brand text-surface">
       <div className="mx-auto max-w-page px-gutter-sm py-10">
-        <p className="font-heading text-lg font-semibold">{business.name}</p>
-        <p className="text-sm text-weld">{business.tagline}</p>
+        <div className="flex items-center gap-3">
+          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-plate bg-surface p-1">
+            <img src={logoUrl} alt="" width={133} height={120} className="size-full object-contain" />
+          </span>
+          <div>
+            <p className="font-heading text-lg font-semibold">{business.name}</p>
+            <p className="text-sm text-weld">{business.tagline}</p>
+          </div>
+        </div>
         <p className="mt-4 text-sm">{site.footerDescription}</p>
 
         <nav aria-label="Footer" className="mt-6 flex flex-wrap gap-x-6">

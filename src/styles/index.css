@@ -61,15 +61,15 @@
     max-width: 70ch;
   }
 
-  /* Focus: 3px machine with 2px offset on light surfaces,
-     3px stencil on machine surfaces. Never removed. */
+  /* Focus: 3px brand with 2px offset on light surfaces,
+     3px stencil on brand surfaces. Never removed. */
   :focus-visible {
     outline: 3px solid var(--focus-ring-color);
     outline-offset: 2px;
   }
 
-  .surface-machine {
-    --focus-ring-color: var(--focus-ring-color-on-machine);
+  .surface-brand {
+    --focus-ring-color: var(--focus-ring-color-on-brand);
   }
 
   @media (prefers-reduced-motion: reduce) {
