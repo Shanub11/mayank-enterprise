@@ -1,6 +1,6 @@
 /*
  * Design tokens for Mayank Enterprise.
- * Source: docs/DESIGN.md section 3. Change the tokens here, never in components.
+ * Change the tokens here, never in components.
  * Components must use the generated utilities (bg-cream, text-ink, ...)
  * and must not contain ad-hoc hex values.
  */
@@ -25,16 +25,10 @@
   --color-gold: #b8932f;
   --color-tint: #e7f0e9;
 
-  /* Legacy tokens kept until the remaining old components are replaced. */
-  --color-galvanised: #faf8f3;
-  --color-plate: #e7f0e9;
-  --color-brand: #1f3d2b;
-  --color-weld: #dad8d0;
-  --color-stencil: #b8932f;
-
-  /* Type: families */
+  /* Type: one self-hosted heading font, system stack for body and UI. */
   --font-heading: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", roboto,
+    "Helvetica Neue", arial, sans-serif;
 
   /* Type: scale (rem). Barlow Condensed 600 headings, 700 h1. */
   --text-sm: 0.875rem;
@@ -50,7 +44,7 @@
   --leading-heading: 1.1;
   --leading-body: 1.55;
 
-  /* Shape: small corner radii */
+  /* Shape: small corner radii, 3px and 6px */
   --radius-plate: 3px;
   --radius-control: 6px;
   --radius-none: 0;

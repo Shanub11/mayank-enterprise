@@ -157,7 +157,7 @@ export function ProductView({ product }: { product: Product }) {
             ref={panelRef}
             tabIndex={-1}
             hidden={!panelOpen}
-            className="mt-4 rounded-plate border border-weld bg-surface p-4"
+            className="mt-4 rounded-plate border border-line bg-surface p-4"
           >
             <EnquiryActions kind="product" item={enquiryItem} />
           </div>
@@ -176,7 +176,7 @@ export function ProductView({ product }: { product: Product }) {
           {product.specifications && product.specifications.length > 0 && (
             <section className="mt-8">
               <h2>Specifications</h2>
-              <dl className="mt-2 divide-y divide-weld border-t border-weld">
+              <dl className="mt-2 divide-y divide-line border-t border-line">
                 {product.specifications.map((specification) => (
                   <div key={specification.label} className="flex flex-wrap gap-2 py-2">
                     <dt className="w-40 shrink-0 text-sm text-muted">{specification.label}</dt>
@@ -196,7 +196,7 @@ export function ProductView({ product }: { product: Product }) {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-weld bg-surface px-gutter-sm pb-[env(safe-area-inset-bottom)] md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface px-gutter-sm pb-[env(safe-area-inset-bottom)] md:hidden">
         <div className="mx-auto flex max-w-page items-center gap-3 py-2">
           {inList ? (
             <Link

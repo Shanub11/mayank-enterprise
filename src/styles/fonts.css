@@ -1,6 +1,3 @@
-/* Self-hosted fonts, latin subset only. No Google Fonts requests. */
+/* Self-hosted heading font, latin subset only. No Google Fonts requests. */
 @import "@fontsource/barlow-condensed/latin-600.css";
 @import "@fontsource/barlow-condensed/latin-700.css";
-@import "@fontsource/public-sans/latin-400.css";
-@import "@fontsource/public-sans/latin-500.css";
-@import "@fontsource/public-sans/latin-600.css";

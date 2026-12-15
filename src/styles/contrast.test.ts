@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 
 /**
  * Reads the colour tokens from the theme file and checks the contrast pairs
- * that docs/DESIGN.md section 3 requires. WCAG 2.x relative luminance, done here
- * on purpose so the test has no dependency.
+ * used by the interface. WCAG 2.x relative luminance, done here so the test
+ * has no dependency.
  */
 
 const themePath = resolve(process.cwd(), "src/styles/theme.css");
@@ -43,19 +43,20 @@ function contrastRatio(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
-/** foreground, background, minimum. White text is the surface token (#FFFFFF). */
+/** foreground, background, minimum. */
 const PAIRS: readonly { foreground: string; background: string; minimum: number }[] = [
-  { foreground: "ink", background: "galvanised", minimum: 4.5 },
+  { foreground: "ink", background: "cream", minimum: 4.5 },
   { foreground: "ink", background: "surface", minimum: 4.5 },
-  { foreground: "muted", background: "galvanised", minimum: 4.5 },
+  { foreground: "ink", background: "tint", minimum: 4.5 },
+  { foreground: "muted", background: "cream", minimum: 4.5 },
   { foreground: "muted", background: "surface", minimum: 4.5 },
-  { foreground: "muted", background: "plate", minimum: 4.5 },
-  { foreground: "surface", background: "brand", minimum: 4.5 },
-  { foreground: "ink", background: "stencil", minimum: 4.5 },
-  { foreground: "brand", background: "galvanised", minimum: 4.5 },
+  { foreground: "muted", background: "tint", minimum: 4.5 },
+  { foreground: "surface", background: "forest", minimum: 4.5 },
+  { foreground: "forest-deep", background: "gold", minimum: 4.5 },
+  { foreground: "forest", background: "cream", minimum: 4.5 },
+  { foreground: "forest", background: "tint", minimum: 4.5 },
   { foreground: "edge", background: "surface", minimum: 3 },
-  { foreground: "stencil", background: "brand", minimum: 3 },
-  { foreground: "brand", background: "surface", minimum: 3 },
+  { foreground: "gold", background: "forest", minimum: 3 },
 ];
 
 const tokens = readColourTokens(readFileSync(themePath, "utf8"));
