@@ -8,7 +8,6 @@ import {
   buildGeneralEnquiryText,
   buildGmailUrl,
   buildMailtoUrl,
-  buildSingleProductEnquiry,
   buildWhatsAppUrl,
   isUrlTooLong,
   resolveEnquiryItems,
@@ -429,18 +428,4 @@ describe("resolveEnquiryItems", () => {
   });
 });
 
-describe("buildSingleProductEnquiry", () => {
-  it("reuses the message builders for one product", () => {
-    const texts = buildSingleProductEnquiry({
-      item: { product: quantityProduct, categoryName: "Abrasives and Grinding Products" },
-      businessName,
-    });
-    expect(texts.subject).toBe("Product Enquiry — Mayank Enterprise");
-    expect(texts.whatsappText).toContain("1. Grinding discs, 100 mm");
-    expect(texts.whatsappText).toContain("Please share pricing, availability and further details.");
-    expect(texts.emailText).toContain(
-      "Please share the relevant pricing, availability and additional product information.",
-    );
-  });
-});
 

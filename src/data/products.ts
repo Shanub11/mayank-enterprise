@@ -7,8 +7,8 @@ import type { Product } from "../types";
  * list it. Wording is copied from the catalogues; nothing is invented.
  *
  * Images: every `images` list is empty on purpose. The card and detail view show
- * the plain "Photo not yet available" plate until real photographs are added
- * here as { src, alt }.
+ * the quiet category placeholder until real photographs are added here as
+ * { src, alt }.
  *
  * Quantity: `quantityEnabled` is left off everywhere because the catalogues give
  * no unit (nos, kg, metres). Customers state quantities in the enquiry message.

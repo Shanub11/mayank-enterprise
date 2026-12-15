@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { categories } from "./categories";
+import { productCategories, categories } from "./categories";
 import { products } from "./products";
 
 /** Ids and slugs are lower-case words joined by single hyphens. */
@@ -27,12 +27,22 @@ describe("products", () => {
     for (const value of [...ids, ...slugs]) expect(value).toMatch(KEBAB_CASE);
   });
 
-  it("points every product at an existing category", () => {
+  it("points every product at an existing catalogue category and main category", () => {
     const categoryIds = new Set(categories.map((category) => category.id));
+    const slugs = new Set(productCategories.map((category) => category.slug));
 
     for (const product of products) {
       expect(categoryIds.has(product.categoryId), product.id).toBe(true);
+      expect(slugs.has(product.category), product.id).toBe(true);
+      expect(product.subcategory.trim(), product.id).not.toBe("");
     }
+  });
+
+  it("has no two product records that differ only by id", () => {
+    const fingerprint = (product: (typeof products)[number]) =>
+      JSON.stringify({ ...product, id: undefined, slug: undefined });
+    const fingerprints = products.map(fingerprint);
+    expect(new Set(fingerprints).size).toBe(fingerprints.length);
   });
 
   it("gives every category at least one product", () => {

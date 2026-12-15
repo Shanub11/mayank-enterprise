@@ -224,33 +224,3 @@ export function resolveEnquiryItems(
   return resolved;
 }
 
-export interface SingleProductEnquiryTexts {
-  subject: string;
-  whatsappText: string;
-  emailText: string;
-}
-
-/** Both message texts for one product, using the same builders as the list. */
-export function buildSingleProductEnquiry({
-  item,
-  businessName,
-  customerMessage,
-}: {
-  item: EnquiryLineItem;
-  businessName: string;
-  customerMessage?: string;
-}): SingleProductEnquiryTexts {
-  return {
-    subject: buildEmailSubject(businessName),
-    whatsappText: buildEnquiryText({
-      items: [item],
-      channel: "whatsapp",
-      customerMessage,
-    }),
-    emailText: buildEnquiryText({
-      items: [item],
-      channel: "email",
-      customerMessage,
-    }),
-  };
-}

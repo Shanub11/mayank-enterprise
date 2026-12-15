@@ -13,11 +13,11 @@ Single-page, frontend-only industrial product catalogue and quotation-enquiry we
 - The business's stated strengths (genuine materials, quality authentication, applicable industrial standards, competitive pricing, manufacturer sourcing, timely dispatch) may be shown only as the business's own stated strengths, in those words. Never present them as certifications, never name specific standards.
 
 ## Stack (fixed)
-React + TypeScript (strict) + Vite + Tailwind CSS + lucide-react. Vitest for logic tests. Fonts self-hosted via @fontsource (families in docs/DESIGN.md).
-No other runtime dependency without asking first. No router library (hash-based views, see PROJECT_BRIEF), no UI kits, no animation libraries, no state libraries.
+React + TypeScript (strict) + Vite + Tailwind CSS + lucide-react + react-router-dom (pinned). Vitest for logic tests. One self-hosted heading font via @fontsource and a system body font (see docs/DESIGN.md).
+No other runtime dependency without asking first, no UI kits, no animation libraries, no state libraries.
 
 ## Structure
-src/config (business.ts, site.ts) · src/data (products.ts, categories.ts) · src/types · src/lib (enquiry.ts, basketStorage.ts, utils.ts) · src/state (EnquiryContext) · src/components/{layout,sections,products,enquiry,ui} · src/styles
+src/config (business.ts, site.ts) · src/data (products.ts, categories.ts) · src/pages (route pages) · src/hooks (usePageMeta) · src/types · src/lib (enquiry.ts, basketStorage.ts, catalogue.ts, catalogueFilter.ts, utils.ts) · src/state (EnquiryContext) · src/components/{layout,sections,catalogue,products,enquiry,ui} · src/styles
 Content is separate from UI: components never hard-code business or product data. Updating the catalogue must never require editing components.
 
 ## Code quality
@@ -37,7 +37,7 @@ Content is separate from UI: components never hard-code business or product data
 - Semantic landmarks, exactly one h1 per view, ordered headings. Native <button>/<a>, never clickable divs.
 - Visible focus indicators; text contrast at least 4.5:1; non-text UI boundaries at least 3:1; primary touch targets at least 44px.
 - Every image has meaningful alt text. Every input has a visible label.
-- Route changes (hash views): move focus to the new view's h1 (tabindex="-1"), update document.title, restore scroll when returning.
+- Route changes: scroll to top and move focus to the new view's h1 (tabindex="-1"), update document.title and meta description.
 - Lightbox uses native <dialog>: focus moves in, returns to the trigger on close, Esc closes, arrow keys navigate.
 - Basket count and add/remove feedback announced through an aria-live="polite" region.
 - Respect prefers-reduced-motion.

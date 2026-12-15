@@ -9,7 +9,6 @@ import type { EnquiryAction, EnquiryState } from "./enquiryReducer";
 export interface EnquiryContextValue {
   items: readonly EnquiryItem[];
   count: number;
-  isInBasket: (productId: string) => boolean;
   /** False when the browser refused storage, so the list is memory-only. */
   persistent: boolean;
   /** Text for the polite aria-live region. Empty when nothing changed. */
@@ -71,16 +70,10 @@ export function EnquiryProvider({ catalogue, storage, children }: EnquiryProvide
   );
   const clear = useCallback(() => run({ type: "clear" }), [run]);
 
-  const isInBasket = useCallback(
-    (productId: string) => state.items.some((item) => item.productId === productId),
-    [state.items],
-  );
-
   const value = useMemo<EnquiryContextValue>(
     () => ({
       items: state.items,
       count: state.items.length,
-      isInBasket,
       persistent,
       status: getStatusMessage(state),
       add,
@@ -89,7 +82,7 @@ export function EnquiryProvider({ catalogue, storage, children }: EnquiryProvide
       setVariant,
       clear,
     }),
-    [state, isInBasket, persistent, add, remove, setQuantity, setVariant, clear],
+    [state, persistent, add, remove, setQuantity, setVariant, clear],
   );
 
   return <EnquiryContext.Provider value={value}>{children}</EnquiryContext.Provider>;

@@ -12,16 +12,11 @@ export interface HeroContent {
   text: string;
 }
 
-export interface AboutContent {
-  paragraph: string;
-}
-
 export interface Site {
   navigation: readonly NavItem[];
   /** One sentence, built only from facts in docs/PROJECT_BRIEF.md section 1. */
   footerDescription: string;
   hero: HeroContent;
-  about: AboutContent;
   industriesServed: readonly string[];
   strengths: readonly string[];
 }
@@ -39,10 +34,6 @@ export const site: Site = {
     headline:
       "Industrial piping, valves, welding supplies and safety equipment from GIDC, Vapi",
     text: "Industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE.",
-  },
-  about: {
-    paragraph:
-      "Mayank Enterprise is an industrial trader and distributor based in GIDC, Vapi, Gujarat. The business supplies industrial piping systems, valves, structural steel, fasteners, welding consumables, welding machinery, automation equipment, cutting tools, abrasives and personal protective equipment.",
   },
   industriesServed: [
     "Fabrication shops",

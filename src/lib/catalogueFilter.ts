@@ -19,37 +19,6 @@ export function cleanQuery(value: string | null): string | undefined {
   return query === "" ? undefined : query;
 }
 
-/** Read `?category=...&subcategory=...&q=...` into a checked filter. */
-export function parseFilter(search: string): ProductFilter {
-  const params = new URLSearchParams(search);
-  const filter: ProductFilter = {};
-
-  const rawCategory = params.get("category");
-  const category = rawCategory ? getProductCategory(rawCategory) : undefined;
-  if (category) filter.category = category.slug;
-
-  const rawSubcategory = params.get("subcategory");
-  const subcategory = rawSubcategory ? getCategory(rawSubcategory) : undefined;
-  if (subcategory) filter.subcategoryId = subcategory.id;
-
-  const query = cleanQuery(params.get("q"));
-  if (query) filter.query = query;
-
-  return filter;
-}
-
-/** Write a filter as a search string. Empty values are left out. */
-export function serializeFilter(filter: ProductFilter): string {
-  const params = new URLSearchParams();
-  if (filter.category) params.set("category", filter.category);
-  if (filter.subcategoryId) params.set("subcategory", filter.subcategoryId);
-  const query = cleanQuery(filter.query ?? null);
-  if (query) params.set("q", query);
-
-  const search = params.toString();
-  return search ? `?${search}` : "";
-}
-
 function queryTerms(query: string | undefined): string[] {
   if (!query) return [];
   return query
