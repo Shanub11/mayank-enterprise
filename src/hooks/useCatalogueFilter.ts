@@ -35,17 +35,11 @@ function getServerSnapshot(): ProductFilter {
   return EMPTY;
 }
 
-/** True when only the query changes, which belongs in the current history entry. */
 function isQueryOnlyChange(current: ProductFilter, next: ProductFilter): boolean {
-  return current.sectionId === next.sectionId && current.categoryId === next.categoryId;
+  return current.category === next.category && current.subcategoryId === next.subcategoryId;
 }
 
-/**
- * The catalogue filter, kept in the URL search string. A section or category
- * change adds a history entry so Back undoes it; typing in the search updates
- * the current entry so Back does not walk through each character. The hash is
- * left alone, so a product view keeps the filter and Back returns to it.
- */
+/** Temporary filter hook used by the old home catalogue section. */
 export function useCatalogueFilter(): [ProductFilter, (next: ProductFilter) => void] {
   const filter = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
@@ -53,7 +47,6 @@ export function useCatalogueFilter(): [ProductFilter, (next: ProductFilter) => v
     const current = parseFilter(window.location.search);
     const search = serializeFilter(next);
     if (search === window.location.search) return;
-
     const url = new URL(window.location.href);
     url.search = search;
     if (isQueryOnlyChange(current, next)) {

@@ -18,7 +18,7 @@ export interface Business {
   gstin: string;
   email: string;
   phones: readonly Phone[];
-  /** Digits only, with country code, no "+". Empty until confirmed. */
+  /** Digits only, with country code, no "+". */
   whatsappNumber: string;
   /** Production domain, for canonical and sitemap. Empty until confirmed. */
   siteUrl: string;
@@ -41,8 +41,7 @@ export const business: Business = {
     { label: "Mobile 1", number: "+91 9327319695" },
     { label: "Mobile 2", number: "+91 9106327592" },
   ],
-  // TODO(confirm): which number has WhatsApp
-  whatsappNumber: "",
-  // TODO(confirm): production domain
+  whatsappNumber: "919327319695",
+  // TODO(confirm): production domain; replace example.com in sitemap.xml and robots.txt
   siteUrl: "",
 };

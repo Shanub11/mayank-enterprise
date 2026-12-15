@@ -1,3 +1,4 @@
+import { categories } from "./categories";
 import type { Product } from "../types";
 
 /**
@@ -30,7 +31,9 @@ function variants(...names: string[]): NonNullable<Product["variants"]> {
     return names.map((name) => ({ id: slug(name), name }));
 }
 
-type Extras = Pick<Product, "variants" | "specifications">;
+type Extras = Pick<Product, "variants" | "specifications" | "featured">;
+
+const categoryById = new Map(categories.map((category) => [category.id, category]));
 
 function entry(
     name: string,
@@ -39,7 +42,21 @@ function entry(
     extras: Extras = {},
 ): Product {
     const id = slug(name);
-    return { id, slug: id, name, categoryId, shortDescription, images: [], ...extras };
+    const category = categoryById.get(categoryId);
+    if (!category) {
+        throw new Error(`Product "${name}" has an unknown categoryId "${categoryId}"`);
+    }
+    return {
+        id,
+        slug: id,
+        name,
+        categoryId,
+        category: category.category,
+        subcategory: category.name,
+        shortDescription,
+        images: [],
+        ...extras,
+    };
 }
 
 // TODO(confirm): the owner must confirm he may name these brands, and whether the
@@ -57,6 +74,7 @@ export const products: readonly Product[] = [
         "welding-electrodes",
         "E7018 (2.5, 3.15, 4.0mm), E6013, E-350 (4mm, 5mm), GL-601",
         {
+            featured: true,
             variants: variants(
                 "E7018, 2.5mm",
                 "E7018, 3.15mm",
@@ -87,6 +105,7 @@ export const products: readonly Product[] = [
         "mig-tig-and-flux-cored-wires",
         "MS ER70S-6, SS 308L/309/316, Aluminum ER4043/ER5356",
         {
+            featured: true,
             variants: variants(
                 "MS ER70S-6",
                 "SS 308L",
@@ -124,6 +143,7 @@ export const products: readonly Product[] = [
         "welding-machines",
         "MMA / Stick inverters, heavy rectifier sets (200A–500A)",
         {
+            featured: true,
             variants: variants("MMA / Stick inverters", "Heavy rectifier sets"),
             specifications: [{ label: "Range", value: "200A–500A" }],
         },
@@ -209,7 +229,10 @@ export const products: readonly Product[] = [
         "Head & eye safety",
         "personal-protective-equipment-ppe",
         "Auto-darkening helmets, welding goggles, safety glasses",
-        { variants: variants("Auto-darkening helmets", "Welding goggles", "Safety glasses") },
+        {
+            featured: true,
+            variants: variants("Auto-darkening helmets", "Welding goggles", "Safety glasses"),
+        },
     ),
     entry(
         "Thermal body gear",
@@ -232,6 +255,7 @@ export const products: readonly Product[] = [
 
     // ---- Industrial pipes and tubes -----------------------------------------
     entry("MS & GI ERW pipes", "industrial-pipes-and-tubes", "MS & GI ERW (Class A/B/C)", {
+        featured: true,
         variants: variants("MS ERW", "GI ERW"),
         specifications: [
             { label: "Class", value: "A/B/C" },
@@ -293,6 +317,7 @@ export const products: readonly Product[] = [
         "industrial-valves-and-flow-meters",
         "1-Piece, 2-Piece, 3-Piece in SS 304/316 & Forged Steel",
         {
+            featured: true,
             variants: variants("1-Piece", "2-Piece", "3-Piece"),
             specifications: [{ label: "Material", value: "SS 304/316 & Forged Steel" }, valveBrand],
         },

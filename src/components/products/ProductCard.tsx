@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { getCategory } from "../../lib/catalogue";
 import { useEnquiry } from "../../state/EnquiryContext";
 import type { Product } from "../../types";
@@ -7,7 +8,7 @@ import { ProductImage } from "./ProductImage";
 import { QuantityStepper } from "./QuantityStepper";
 
 const addButtonClass =
-  "inline-flex min-h-11 items-center gap-2 rounded-control bg-stencil px-4 text-sm font-medium text-ink";
+  "inline-flex min-h-11 items-center gap-2 rounded-control bg-gold px-4 text-sm font-medium text-forest-deep";
 
 /** One catalogue card. The variant is chosen later, in the detail view. */
 export function ProductCard({ product }: { product: Product }) {
@@ -39,13 +40,13 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="mt-2 line-clamp-2 text-sm">{product.shortDescription}</p>
 
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
-          <a
-            href={`#/product/${product.slug}`}
+          <Link
+            to={`/product/${product.slug}`}
             className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2"
           >
             View details
             <span className="sr-only"> of {product.name}</span>
-          </a>
+          </Link>
           {!inList && (
             <button
               ref={addRef}

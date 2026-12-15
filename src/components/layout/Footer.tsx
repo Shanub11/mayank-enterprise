@@ -1,14 +1,15 @@
+import { Link } from "react-router-dom";
 import logoUrl from "../../assets/logo.png";
 import { business } from "../../config/business";
-import { buildMailtoHref } from "../../lib/enquiry";
 import { site } from "../../config/site";
+import { buildMailtoHref } from "../../lib/enquiry";
 import { telHref } from "../../lib/utils";
 
 const linkClass = "underline underline-offset-2";
 
 export function Footer() {
   return (
-    <footer className="surface-brand bg-brand text-surface">
+    <footer className="surface-brand bg-forest text-surface">
       <div className="mx-auto max-w-page px-gutter-sm py-10">
         <div className="flex items-center gap-3">
           <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-plate bg-surface p-1">
@@ -16,20 +17,20 @@ export function Footer() {
           </span>
           <div>
             <p className="font-heading text-lg font-semibold">{business.name}</p>
-            <p className="text-sm text-weld">{business.tagline}</p>
+            <p className="text-sm text-tint">{business.tagline}</p>
           </div>
         </div>
         <p className="mt-4 text-sm">{site.footerDescription}</p>
 
         <nav aria-label="Footer" className="mt-6 flex flex-wrap gap-x-6">
           {site.navigation.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
+            <Link
+              key={item.to}
+              to={item.to}
               className="inline-flex min-h-11 items-center text-sm font-medium text-surface"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 

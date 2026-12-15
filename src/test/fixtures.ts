@@ -1,14 +1,13 @@
 import type { Product } from "../types";
 
-/**
- * Test-only products. products.ts stays empty until the owner supplies the
- * catalogue, so tests use these fixtures instead.
- */
+/** Test-only products, used by logic tests instead of the full catalogue. */
 export const plainProduct: Product = {
   id: "hex-bolts-m12",
   slug: "hex-bolts-m12",
   name: "Hex bolts, M12",
   categoryId: "fasteners-and-anchor-hardware",
+  category: "industrial-hardware",
+  subcategory: "Fasteners and Anchor Hardware",
   shortDescription: "Zinc-plated hex bolts.",
   images: [],
 };
@@ -18,6 +17,8 @@ export const variantProduct: Product = {
   slug: "anchor-plates",
   name: "Anchor plates",
   categoryId: "structural-steel",
+  category: "industrial-hardware",
+  subcategory: "Structural Steel",
   shortDescription: "Plate with two drilled holes.",
   images: [],
   variants: [
@@ -32,6 +33,8 @@ export const quantityProduct: Product = {
   slug: "grinding-discs",
   name: "Grinding discs, 100 mm",
   categoryId: "abrasives-and-grinding-products",
+  category: "power-tools",
+  subcategory: "Abrasives and Grinding Products",
   shortDescription: "Cutting and grinding discs.",
   images: [],
   quantityEnabled: true,
@@ -42,6 +45,8 @@ export const specialProduct: Product = {
   slug: "gauge-1-4",
   name: 'Gauge 1/4" & pipe #3 — "steel" 50% + 2 ? ₹',
   categoryId: "industrial-valves-and-flow-meters",
+  category: "industrial-hardware",
+  subcategory: "Industrial Valves and Flow Meters",
   shortDescription: "Test fixture with special characters.",
   images: [],
 };

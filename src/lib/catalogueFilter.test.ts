@@ -1,26 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { products } from "../data/products";
 import { fixtureProducts, specialProduct } from "../test/fixtures";
-import {
-  MAX_QUERY_LENGTH,
-  filterProducts,
-  parseFilter,
-  serializeFilter,
-} from "./catalogueFilter";
+import { MAX_QUERY_LENGTH, filterProducts, parseFilter, serializeFilter } from "./catalogueFilter";
 
 function ids(list: readonly { id: string }[]): string[] {
   return list.map((product) => product.id);
 }
 
 describe("parseFilter", () => {
-  it("reads a section", () => {
-    expect(parseFilter("?section=power-tools")).toEqual({ sectionId: "power-tools" });
+  it("reads a main category", () => {
+    expect(parseFilter("?category=power-tools")).toEqual({ category: "power-tools" });
   });
 
-  it("reads a category and brings its section", () => {
-    expect(parseFilter("?category=welding-machines")).toEqual({
-      sectionId: "power-tools",
-      categoryId: "welding-machines",
+  it("reads a subcategory", () => {
+    expect(parseFilter("?subcategory=welding-machines")).toEqual({
+      subcategoryId: "welding-machines",
     });
   });
 
@@ -28,14 +22,8 @@ describe("parseFilter", () => {
     expect(parseFilter("?q=%20%20flange%20%20")).toEqual({ query: "flange" });
   });
 
-  it("ignores unknown section and category ids", () => {
-    expect(parseFilter("?section=nope&category=also-nope")).toEqual({});
-  });
-
-  it("ignores a category that is not in the given section", () => {
-    expect(parseFilter("?section=power-tools&category=structural-steel")).toEqual({
-      sectionId: "power-tools",
-    });
+  it("ignores unknown ids", () => {
+    expect(parseFilter("?category=nope&subcategory=also-nope")).toEqual({});
   });
 
   it("returns an empty filter for an empty search", () => {
@@ -56,30 +44,30 @@ describe("serializeFilter", () => {
   });
 
   it("writes each part and leaves out the empty ones", () => {
-    expect(serializeFilter({ sectionId: "power-tools" })).toBe("?section=power-tools");
+    expect(serializeFilter({ category: "power-tools" })).toBe("?category=power-tools");
     expect(
       serializeFilter({
-        sectionId: "industrial-hardware",
-        categoryId: "structural-steel",
+        category: "industrial-hardware",
+        subcategoryId: "structural-steel",
         query: "beams",
       }),
-    ).toBe("?section=industrial-hardware&category=structural-steel&q=beams");
+    ).toBe("?category=industrial-hardware&subcategory=structural-steel&q=beams");
   });
 
   it("round-trips special characters", () => {
-    const filter = { sectionId: "power-tools", query: 'a & b #c 50% (x) "y"' };
+    const filter = { category: "power-tools", query: 'a & b #c 50% (x) "y"' };
     expect(parseFilter(serializeFilter(filter))).toEqual(filter);
   });
 });
 
 describe("filterProducts", () => {
-  it("keeps the products of one section", () => {
-    expect(filterProducts(products, { sectionId: "power-tools" })).toHaveLength(8);
-    expect(filterProducts(products, { sectionId: "safety-accessories" })).toHaveLength(3);
+  it("keeps the products of one main category", () => {
+    expect(filterProducts(products, { category: "power-tools" })).toHaveLength(9);
+    expect(filterProducts(products, { category: "safety-accessories" })).toHaveLength(3);
   });
 
-  it("keeps the products of one category", () => {
-    const result = filterProducts(products, { categoryId: "welding-machines" });
+  it("keeps the products of one subcategory", () => {
+    const result = filterProducts(products, { subcategoryId: "welding-machines" });
     expect(result).toHaveLength(4);
     expect(result.every((product) => product.categoryId === "welding-machines")).toBe(true);
   });
@@ -87,7 +75,6 @@ describe("filterProducts", () => {
   it("matches a query in the name, the description and the category name", () => {
     expect(ids(filterProducts(products, { query: "E7018" }))).toEqual(["mma-electrodes"]);
     expect(ids(filterProducts(products, { query: "ball" }))).toEqual(["ball-valves"]);
-    // Category name, product name, description and a variant name all carry "flange".
     expect(ids(filterProducts(products, { query: "flange" }))).toEqual([
       "buttweld-fittings",
       "forged-screwed-fittings",
@@ -101,21 +88,24 @@ describe("filterProducts", () => {
     expect(filterProducts(products, { query: "zoloto" })).toHaveLength(5);
   });
 
-  it("combines section, category and query", () => {
+  it("combines category, subcategory and query", () => {
     expect(
       ids(
         filterProducts(products, {
-          sectionId: "industrial-hardware",
-          categoryId: "industrial-valves-and-flow-meters",
+          category: "industrial-hardware",
+          subcategoryId: "industrial-valves-and-flow-meters",
           query: "ball",
         }),
       ),
     ).toEqual(["ball-valves"]);
   });
 
-  it("returns nothing for a category outside the section", () => {
+  it("returns nothing for a subcategory outside the category", () => {
     expect(
-      filterProducts(products, { sectionId: "structural-steel", categoryId: "ball-valves" }),
+      filterProducts(products, {
+        category: "safety-accessories",
+        subcategoryId: "welding-machines",
+      }),
     ).toEqual([]);
   });
 
@@ -134,23 +124,18 @@ describe("filterProducts", () => {
   });
 
   it("ignores ids that are not in the catalogue", () => {
-    // parseFilter drops them before they reach this function.
-    expect(filterProducts(products, parseFilter("?section=nope&category=nope"))).toHaveLength(
+    expect(filterProducts(products, parseFilter("?category=nope&subcategory=nope"))).toHaveLength(
       products.length,
     );
-    // A hand-made filter is applied as given, and matches nothing.
-    expect(filterProducts(products, { sectionId: "nope" })).toEqual([]);
+    expect(filterProducts(products, { category: "nope" })).toEqual([]);
   });
 
   it("treats special characters as plain text", () => {
     for (const query of ["&", "#", "%", 'steel" 50']) {
       expect(ids(filterProducts(fixtureProducts, { query })), query).toEqual([specialProduct.id]);
     }
-    // "(" and "%" reach the filter percent-encoded in a real link.
     expect(ids(filterProducts(products, parseFilter("?q=%28")))).toContain("flanges");
-    expect(ids(filterProducts(products, parseFilter(serializeFilter({ query: "%" }))))).toEqual(
-      [],
-    );
+    expect(ids(filterProducts(products, parseFilter(serializeFilter({ query: "%" }))))).toEqual([]);
     expect(filterProducts(products, { query: "zzz(" })).toEqual([]);
   });
 });

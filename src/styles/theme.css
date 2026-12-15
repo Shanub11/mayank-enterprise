@@ -1,7 +1,7 @@
 /*
  * Design tokens for Mayank Enterprise.
  * Source: docs/DESIGN.md section 3. Change the tokens here, never in components.
- * Components must use the generated utilities (bg-galvanised, text-ink, ...)
+ * Components must use the generated utilities (bg-cream, text-ink, ...)
  * and must not contain ad-hoc hex values.
  */
 
@@ -13,16 +13,24 @@
   --shadow-*: initial;
   --animate-*: initial;
 
-  /* Colour. Derived from the supplied logo: brand purple, galvanised grey, stencil yellow. */
-  --color-galvanised: #f3f3f4;
+  /* Colour: dark forest green primary, warm off-white, gold enquiry accent. */
+  --color-forest: #1f3d2b;
+  --color-forest-deep: #14291d;
+  --color-cream: #faf8f3;
   --color-surface: #ffffff;
-  --color-plate: #e6e5e9;
-  --color-ink: #1f1b26;
-  --color-muted: #5a5666;
-  --color-brand: #42196a;
-  --color-weld: #cfcdd6;
-  --color-edge: #8a8696;
-  --color-stencil: #e9b100;
+  --color-ink: #1c2520;
+  --color-muted: #55605a;
+  --color-line: #dad8d0;
+  --color-edge: #6f7b73;
+  --color-gold: #b8932f;
+  --color-tint: #e7f0e9;
+
+  /* Legacy tokens kept until the remaining old components are replaced. */
+  --color-galvanised: #faf8f3;
+  --color-plate: #e7f0e9;
+  --color-brand: #1f3d2b;
+  --color-weld: #dad8d0;
+  --color-stencil: #b8932f;
 
   /* Type: families */
   --font-heading: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
@@ -42,9 +50,10 @@
   --leading-heading: 1.1;
   --leading-body: 1.55;
 
-  /* Shape: two radii only */
-  --radius-plate: 2px;
-  --radius-control: 4px;
+  /* Shape: small corner radii */
+  --radius-plate: 3px;
+  --radius-control: 6px;
+  --radius-none: 0;
 
   /* Depth: one overlay shadow, lightbox only */
   --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.18);
@@ -60,6 +69,6 @@
   --container-page: 75rem;
 
   /* Focus ring colours used by the base rules in styles/index.css */
-  --focus-ring-color: var(--color-brand);
-  --focus-ring-color-on-brand: var(--color-stencil);
+  --focus-ring-color: var(--color-forest);
+  --focus-ring-color-on-brand: var(--color-gold);
 }

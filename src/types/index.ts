@@ -1,13 +1,22 @@
-export interface Section {
-  id: string;
+export type ProductCategorySlug =
+  | "industrial-hardware"
+  | "welding-consumables"
+  | "safety-accessories"
+  | "power-tools";
+
+/** One of the four main categories shown on the homepage and category routes. */
+export interface ProductCategory {
+  slug: ProductCategorySlug;
   name: string;
+  description: string;
   order: number;
 }
 
+/** One of the original catalogue categories, used as a subcategory. */
 export interface Category {
   id: string;
   name: string;
-  sectionId: string;
+  category: ProductCategorySlug;
   order: number;
 }
 
@@ -30,7 +39,10 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
+  /** The original catalogue category id. */
   categoryId: string;
+  category: ProductCategorySlug;
+  subcategory: string;
   shortDescription: string;
   description?: string;
   images: ProductImage[];

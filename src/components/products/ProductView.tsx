@@ -1,9 +1,7 @@
 import { Check } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import type { MouseEvent } from "react";
+import { Link } from "react-router-dom";
 import { getCategory } from "../../lib/catalogue";
-import { hasNavigatedWithinApp } from "../../lib/route";
-import { isPlainLeftClick } from "../../lib/utils";
 import { useEnquiry } from "../../state/EnquiryContext";
 import type { EnquiryLineItem, Product } from "../../types";
 import { EnquiryActions } from "../enquiry/EnquiryActions";
@@ -11,28 +9,18 @@ import { ProductGallery } from "./ProductGallery";
 import { QuantityStepper } from "./QuantityStepper";
 
 const addClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-stencil px-4 font-medium text-ink";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-gold px-4 font-medium text-forest-deep";
 const quietClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-4 font-medium text-ink";
 
-/** Back to the catalogue, or back in history so the filter and scroll return. */
 function BackToProducts() {
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!isPlainLeftClick(event)) return;
-    // A direct link has no catalogue behind it, so the plain #products link is used.
-    if (!hasNavigatedWithinApp()) return;
-    event.preventDefault();
-    window.history.back();
-  };
-
   return (
-    <a
-      href="#products"
-      onClick={handleClick}
+    <Link
+      to="/products"
       className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2"
     >
       Back to products
-    </a>
+    </Link>
   );
 }
 
@@ -206,13 +194,13 @@ export function ProductView({ product }: { product: Product }) {
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-weld bg-surface px-gutter-sm pb-[env(safe-area-inset-bottom)] md:hidden">
         <div className="mx-auto flex max-w-page items-center gap-3 py-2">
           {inList ? (
-            <a
-              href="#/enquiry"
+            <Link
+              to="/enquiry"
               className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-3 text-sm font-medium text-ink"
             >
               <Check aria-hidden="true" className="size-4" />
               View enquiry list
-            </a>
+            </Link>
           ) : (
             <button type="button" onClick={handleAdd} className={`${addClass} flex-1`}>
               Add to enquiry

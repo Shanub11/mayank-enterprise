@@ -19,7 +19,7 @@
   body {
     margin: 0;
     overflow-x: hidden;
-    background-color: var(--color-galvanised);
+    background-color: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: var(--text-base);
@@ -61,8 +61,8 @@
     max-width: 70ch;
   }
 
-  /* Focus: 3px brand with 2px offset on light surfaces,
-     3px stencil on brand surfaces. Never removed. */
+  /* Focus: 3px forest with 2px offset on light surfaces,
+     3px gold on forest surfaces. Never removed. */
   :focus-visible {
     outline: 3px solid var(--focus-ring-color);
     outline-offset: 2px;

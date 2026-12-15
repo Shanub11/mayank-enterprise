@@ -1,5 +1,6 @@
 import { ClipboardList, Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import logoUrl from "../../assets/logo.png";
 import { site } from "../../config/site";
 import { useEnquiry } from "../../state/EnquiryContext";
@@ -15,22 +16,20 @@ const navLinkClass =
 
 export function Header() {
   const { count } = useEnquiry();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const routeKey = `${location.pathname}${location.hash}`;
+  // The menu is open only on the route where it was opened, so any route
+  // change, including the back button, closes it without an effect.
+  const [openRoute, setOpenRoute] = useState<string | null>(null);
+  const menuOpen = openRoute === routeKey;
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
-
-  // The menu closes on any route change, including the back button.
-  useEffect(() => {
-    const closeMenu = () => setMenuOpen(false);
-    window.addEventListener("hashchange", closeMenu);
-    return () => window.removeEventListener("hashchange", closeMenu);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      setMenuOpen(false);
+      setOpenRoute(null);
       menuButtonRef.current?.focus();
     };
     document.addEventListener("keydown", onKeyDown);
@@ -38,29 +37,32 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-weld bg-surface text-ink">
+    <header className="sticky top-0 z-20 border-b border-line bg-surface text-ink">
       <div className="mx-auto flex h-14 max-w-page items-center gap-1 px-gutter-sm sm:gap-2">
         {/* The logo is decorative here: the wordmark beside it names the link. */}
-        <a
-          href="#top"
+        <Link
+          to="/"
+          onClick={() => {
+            if (location.pathname === "/" && location.hash === "") window.scrollTo(0, 0);
+          }}
           className="flex min-w-0 items-center gap-1.5 font-heading text-base font-semibold text-ink sm:gap-2 sm:text-lg"
         >
           <img src={logoUrl} alt="" width={133} height={120} className="h-10 w-auto shrink-0" />
           <span className="truncate">Mayank Enterprise</span>
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="ml-auto hidden md:flex">
           {site.navigation.map((item) => (
-            <a key={item.href} href={item.href} className={navLinkClass}>
+            <Link key={item.to} to={item.to} className={navLinkClass}>
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <a
-          href="#/enquiry"
+        <Link
+          to="/enquiry"
           aria-label={enquiryListLabel(count)}
-          className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-control bg-stencil px-3 font-medium text-ink md:ml-4"
+          className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-control bg-gold px-3 font-medium text-forest-deep md:ml-4"
         >
           <ClipboardList aria-hidden="true" className="size-4" />
           <span aria-hidden="true" className="hidden text-sm md:inline">
@@ -69,7 +71,7 @@ export function Header() {
           <span aria-hidden="true" className="spec-values text-sm">
             {count}
           </span>
-        </a>
+        </Link>
 
         <button
           ref={menuButtonRef}
@@ -77,10 +79,14 @@ export function Header() {
           aria-expanded={menuOpen}
           aria-controls={menuId}
           aria-label="Menu"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setOpenRoute(menuOpen ? null : routeKey)}
           className="inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-edge text-ink md:hidden"
         >
-          {menuOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
+          {menuOpen ? (
+            <X aria-hidden="true" className="size-5" />
+          ) : (
+            <Menu aria-hidden="true" className="size-5" />
+          )}
         </button>
       </div>
 
@@ -88,17 +94,17 @@ export function Header() {
         id={menuId}
         aria-label="Main menu"
         hidden={!menuOpen}
-        className="absolute inset-x-0 top-full border-t border-weld bg-surface px-gutter-sm py-1 md:hidden"
+        className="absolute inset-x-0 top-full border-t border-line bg-surface px-gutter-sm py-1 md:hidden"
       >
         {site.navigation.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            onClick={() => setMenuOpen(false)}
+          <Link
+            key={item.to}
+            to={item.to}
+            onClick={() => setOpenRoute(null)}
             className="flex min-h-11 items-center text-sm font-medium text-ink hover:underline underline-offset-4"
           >
             {item.label}
-          </a>
+          </Link>
         ))}
       </nav>
     </header>

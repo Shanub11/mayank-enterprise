@@ -1,18 +1,19 @@
+import { Link } from "react-router-dom";
 import type { MouseEvent } from "react";
 import { site } from "../../config/site";
-import { sections } from "../../data/categories";
+import { productCategories } from "../../data/categories";
 import { useCatalogueFilter } from "../../hooks/useCatalogueFilter";
-import { getCategoriesForSection } from "../../lib/catalogue";
+import { getSubcategories } from "../../lib/catalogue";
 import { serializeFilter } from "../../lib/catalogueFilter";
 import type { ProductFilter } from "../../lib/catalogueFilter";
 import { isPlainLeftClick } from "../../lib/utils";
 
 const categoryLinkClass =
-  "inline-flex min-h-11 items-center py-1 text-sm text-brand underline underline-offset-2";
+  "inline-flex min-h-11 items-center py-1 text-sm text-forest underline underline-offset-2";
 const sectionLinkClass =
-  "inline-flex min-h-11 items-center font-heading text-md font-semibold text-brand underline underline-offset-2";
+  "inline-flex min-h-11 items-center font-heading text-md font-semibold text-forest underline underline-offset-2";
 
-// Set in sections/Products.tsx, which owns the catalogue heading.
+// Set in the catalogue section, which owns the products heading.
 const PRODUCTS_HEADING_ID = "products-heading";
 
 export function Hero() {
@@ -40,40 +41,40 @@ export function Hero() {
           </h1>
           <p className="mt-5 text-md">{site.hero.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#products"
-              className="inline-flex min-h-11 items-center rounded-control bg-brand px-5 font-medium text-surface"
+            <Link
+              to="/products"
+              className="inline-flex min-h-11 items-center rounded-control bg-forest px-5 font-medium text-surface"
             >
               Browse products
-            </a>
-            <a
-              href="#/enquiry"
+            </Link>
+            <Link
+              to="/enquiry"
               className="inline-flex min-h-11 items-center rounded-control border border-edge bg-surface px-5 font-medium text-ink"
             >
               Open enquiry list
-            </a>
+            </Link>
           </div>
         </div>
 
         <nav aria-label="Product range">
           <ul className="space-y-5">
-            {sections.map((section) => (
-              <li key={section.id}>
+            {productCategories.map((section) => (
+              <li key={section.slug}>
                 <a
-                  href={`?section=${section.id}#products`}
-                  onClick={selectFilter({ sectionId: section.id })}
+                  href={`?section=${section.slug}#products`}
+                  onClick={selectFilter({ category: section.slug })}
                   className={sectionLinkClass}
                 >
                   {section.name}
                 </a>
                 <ul className="mt-1">
-                  {getCategoriesForSection(section.id).map((category) => (
+                  {getSubcategories(section.slug).map((category) => (
                     <li key={category.id}>
                       <a
-                        href={`?section=${section.id}&category=${category.id}#products`}
+                        href={`?section=${section.slug}&category=${category.id}#products`}
                         onClick={selectFilter({
-                          sectionId: section.id,
-                          categoryId: category.id,
+                          category: section.slug,
+                          subcategoryId: category.id,
                         })}
                         className={categoryLinkClass}
                       >

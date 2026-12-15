@@ -2,7 +2,8 @@
 
 export interface NavItem {
   label: string;
-  href: string;
+  /** Router path, with an optional #anchor for home sections. */
+  to: string;
 }
 
 export interface HeroContent {
@@ -27,16 +28,17 @@ export interface Site {
 
 export const site: Site = {
   navigation: [
-    { label: "Products", href: "#products" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", to: "/" },
+    { label: "Products", to: "/products" },
+    { label: "Categories", to: "/#categories" },
+    { label: "Contact", to: "/#contact" },
   ],
   footerDescription:
     "Industrial trader and distributor of piping, valves, structural steel, fasteners, welding supplies, abrasives and safety equipment in GIDC, Vapi.",
   hero: {
     headline:
       "Industrial piping, valves, welding supplies and safety equipment from GIDC, Vapi",
-    text: "Mayank Enterprise supplies pipes and fittings, valves, structural steel, fasteners, welding consumables and machines, abrasives and personal protective equipment to fabrication shops, heavy engineering, chemical and pharmaceutical units and EPC contractors. Select the products you need and send one enquiry for a quotation.",
+    text: "Mayank Enterprise supplies industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE.",
   },
   about: {
     paragraph:

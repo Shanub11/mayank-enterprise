@@ -1,8 +1,8 @@
 import { Check } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { sections } from "../../data/categories";
-import { getCategoriesForSection } from "../../lib/catalogue";
+import { productCategories } from "../../data/categories";
+import { getSubcategories } from "../../lib/catalogue";
 import type { ProductFilter } from "../../lib/catalogueFilter";
 
 interface FilterButtonProps {
@@ -18,7 +18,7 @@ function FilterButton({ selected, onClick, children }: FilterButtonProps) {
       aria-pressed={selected}
       onClick={onClick}
       className={`inline-flex min-h-11 max-w-full shrink-0 items-center gap-2 rounded-control border px-4 text-left text-sm font-medium transition-colors duration-150 ${
-        selected ? "border-brand bg-brand text-surface" : "border-edge bg-surface text-ink"
+        selected ? "border-forest bg-forest text-surface" : "border-edge bg-surface text-ink"
       }`}
     >
       {selected && <Check aria-hidden="true" className="size-4" />}
@@ -64,49 +64,51 @@ interface CatalogueFilterProps {
   onChange: (next: ProductFilter) => void;
 }
 
-/** The section row, and the category row of the chosen section. */
+/** The main-category row, and the subcategory row of the chosen category. */
 export function CatalogueFilter({ filter, onChange }: CatalogueFilterProps) {
-  const sectionCategories = filter.sectionId ? getCategoriesForSection(filter.sectionId) : [];
-  const showCategoryRow = sectionCategories.length >= 2;
+  const subcategories = filter.category ? getSubcategories(filter.category) : [];
+  const showSubcategoryRow = subcategories.length >= 2;
 
   return (
     <div className="space-y-2">
-      <FilterRow label="Section" activeKey={filter.sectionId ?? "all"}>
+      <FilterRow label="Category" activeKey={filter.category ?? "all"}>
         <FilterButton
-          selected={!filter.sectionId}
-          onClick={() => onChange({ ...filter, sectionId: undefined, categoryId: undefined })}
+          selected={!filter.category}
+          onClick={() => onChange({ ...filter, category: undefined, subcategoryId: undefined })}
         >
           All
         </FilterButton>
-        {sections.map((section) => (
+        {productCategories.map((category) => (
           <FilterButton
-            key={section.id}
-            selected={filter.sectionId === section.id}
-            onClick={() => onChange({ ...filter, sectionId: section.id, categoryId: undefined })}
+            key={category.slug}
+            selected={filter.category === category.slug}
+            onClick={() =>
+              onChange({ ...filter, category: category.slug, subcategoryId: undefined })
+            }
           >
-            {section.name}
+            {category.name}
           </FilterButton>
         ))}
       </FilterRow>
 
-      {showCategoryRow && (
+      {showSubcategoryRow && (
         <FilterRow
-          label="Category"
-          activeKey={`${filter.sectionId ?? ""}:${filter.categoryId ?? "all"}`}
+          label="Subcategory"
+          activeKey={`${filter.category ?? ""}:${filter.subcategoryId ?? "all"}`}
         >
           <FilterButton
-            selected={!filter.categoryId}
-            onClick={() => onChange({ ...filter, categoryId: undefined })}
+            selected={!filter.subcategoryId}
+            onClick={() => onChange({ ...filter, subcategoryId: undefined })}
           >
-            All in this section
+            All in this category
           </FilterButton>
-          {sectionCategories.map((category) => (
+          {subcategories.map((subcategory) => (
             <FilterButton
-              key={category.id}
-              selected={filter.categoryId === category.id}
-              onClick={() => onChange({ ...filter, categoryId: category.id })}
+              key={subcategory.id}
+              selected={filter.subcategoryId === subcategory.id}
+              onClick={() => onChange({ ...filter, subcategoryId: subcategory.id })}
             >
-              {category.name}
+              {subcategory.name}
             </FilterButton>
           ))}
         </FilterRow>
