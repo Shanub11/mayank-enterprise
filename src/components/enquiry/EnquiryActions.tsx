@@ -11,7 +11,7 @@ import {
 import type { EnquiryLineItem } from "../../types";
 
 type EnquiryActionsProps = { showCopy?: boolean } & (
-  | { kind: "general" }
+  | { kind: "general"; customerMessage?: string }
   | { kind: "product"; item: EnquiryLineItem }
   | { kind: "list"; items: EnquiryLineItem[]; customerMessage: string }
 );
@@ -23,10 +23,11 @@ interface CopyResult {
 }
 
 const primaryClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-brand px-4 font-medium text-surface";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-forest px-4 font-medium text-surface";
 const quietClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-4 font-medium text-ink";
-const plainLinkClass = "inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2";
+const plainLinkClass =
+  "inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2";
 
 /** A new tab is announced, because the link leaves the page. */
 const newTabHint = <span className="sr-only"> (opens in a new tab)</span>;
@@ -34,6 +35,20 @@ const newTabHint = <span className="sr-only"> (opens in a new tab)</span>;
 function messageTexts(props: EnquiryActionsProps) {
   switch (props.kind) {
     case "general":
+      if (props.customerMessage?.trim()) {
+        return {
+          whatsappText: buildEnquiryText({
+            items: [],
+            channel: "whatsapp",
+            customerMessage: props.customerMessage,
+          }),
+          emailText: buildEnquiryText({
+            items: [],
+            channel: "email",
+            customerMessage: props.customerMessage,
+          }),
+        };
+      }
       return {
         whatsappText: buildGeneralEnquiryText("whatsapp"),
         emailText: buildGeneralEnquiryText("email"),
@@ -162,7 +177,7 @@ export function EnquiryActions(props: EnquiryActionsProps) {
           <button
             type="button"
             aria-disabled="true"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-plate px-4 font-medium text-muted"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-tint px-4 font-medium text-muted"
           >
             <MessageCircle aria-hidden="true" className="size-4" />
             Enquire on WhatsApp
@@ -170,7 +185,9 @@ export function EnquiryActions(props: EnquiryActionsProps) {
         )}
         {emailButton}
       </div>
-      {showWhatsAppNotice && <p className="mt-2 text-sm text-muted">WhatsApp number not confirmed yet</p>}
+      {showWhatsAppNotice && (
+        <p className="mt-2 text-sm text-muted">WhatsApp number not confirmed yet</p>
+      )}
       <p className="mt-3">
         <a href={links.mailtoUrl} className={plainLinkClass}>
           Open in your default email app instead

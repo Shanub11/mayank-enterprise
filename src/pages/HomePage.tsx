@@ -1,7 +1,11 @@
-import { About } from "../components/sections/About";
+import { CategoryCards } from "../components/sections/CategoryCards";
 import { Contact } from "../components/sections/Contact";
+import { EnquiryCta } from "../components/sections/EnquiryCta";
+import { FeaturedProducts } from "../components/sections/FeaturedProducts";
 import { Hero } from "../components/sections/Hero";
-import { Products } from "../components/sections/Products";
+import { IndustriesServed } from "../components/sections/IndustriesServed";
+import { TrustStrip } from "../components/sections/TrustStrip";
+import { WhyChooseUs } from "../components/sections/WhyChooseUs";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 const TITLE = "Mayank Enterprise — Industrial Trader and Distributor, GIDC Vapi";
@@ -13,8 +17,12 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <Products />
-      <About />
+      <TrustStrip />
+      <CategoryCards />
+      <FeaturedProducts />
+      <WhyChooseUs />
+      <IndustriesServed />
+      <EnquiryCta />
       <Contact />
     </>
   );

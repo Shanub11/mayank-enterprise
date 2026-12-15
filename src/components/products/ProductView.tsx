@@ -1,7 +1,6 @@
 import { Check } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { getCategory } from "../../lib/catalogue";
 import { useEnquiry } from "../../state/EnquiryContext";
 import type { EnquiryLineItem, Product } from "../../types";
 import { EnquiryActions } from "../enquiry/EnquiryActions";
@@ -25,7 +24,6 @@ function BackToProducts() {
 }
 
 export function ProductView({ product }: { product: Product }) {
-  const category = getCategory(product.categoryId);
   const { items, add, remove, setVariant, setQuantity } = useEnquiry();
 
   const stored = items.find((item) => item.productId === product.id);
@@ -66,7 +64,7 @@ export function ProductView({ product }: { product: Product }) {
     setPanelOpen(true);
   };
 
-  const enquiryItem: EnquiryLineItem = { product, categoryName: category?.name ?? "" };
+  const enquiryItem: EnquiryLineItem = { product, categoryName: product.subcategory };
   if (chosenVariant) enquiryItem.variantName = chosenVariant.name;
 
   const enquiryButton = (moveFocus: boolean) => (
@@ -91,7 +89,14 @@ export function ProductView({ product }: { product: Product }) {
         </div>
 
         <div className="min-w-0">
-          {category && <p className="text-sm text-muted">{category.name}</p>}
+          <p className="text-sm text-muted">
+            <Link
+              to={`/products/${product.category}`}
+              className="underline underline-offset-2"
+            >
+              {product.subcategory}
+            </Link>
+          </p>
           <h1 tabIndex={-1}>{product.name}</h1>
           <p className="mt-3 text-md">{product.shortDescription}</p>
 

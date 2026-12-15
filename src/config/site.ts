@@ -38,7 +38,7 @@ export const site: Site = {
   hero: {
     headline:
       "Industrial piping, valves, welding supplies and safety equipment from GIDC, Vapi",
-    text: "Mayank Enterprise supplies industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE.",
+    text: "Industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE.",
   },
   about: {
     paragraph:
