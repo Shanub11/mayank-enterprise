@@ -43,6 +43,9 @@ function AppShell() {
   const firstRender = useRef(true);
   const previousRoute = useRef(route);
   const homeScroll = useRef(0);
+  // The home anchor that was showing when the visitor left, kept in a later
+  // effect so this one still sees the value from the last home render.
+  const homeHash = useRef("");
 
   useEffect(() => {
     document.title = titleFor(route, product);
@@ -59,22 +62,50 @@ function AppShell() {
       return;
     }
 
-    if (routeChanged && previous.name === "home" && route.name !== "home") {
-      homeScroll.current = window.scrollY;
-    }
-
     const anchorId = route.name === "home" && !hash.startsWith("#/") ? hash.slice(1) : "";
     const anchor = anchorId ? document.getElementById(anchorId) : null;
-    if (anchor) {
-      anchor.scrollIntoView();
-    } else if (routeChanged) {
-      window.scrollTo(0, route.name === "home" ? homeScroll.current : 0);
-    }
 
     // Only a view change moves focus, so a plain anchor click keeps it on the link.
-    if (!routeChanged) return;
+    if (!routeChanged) {
+      anchor?.scrollIntoView();
+      return;
+    }
+
+    // Focus first and without scrolling, so the view can stay at the anchor.
+    // An anchor with its own focusable heading gets that heading, so the reading
+    // and tabbing start where the link points.
+    const anchorHeading = anchor?.querySelector<HTMLElement>("h1, h2, h3");
     const heading = mainRef.current?.querySelector("h1");
-    if (heading instanceof HTMLElement) heading.focus();
+    const focusTarget =
+      anchorHeading && anchorHeading.tabIndex === -1 ? anchorHeading : heading;
+    if (focusTarget instanceof HTMLElement) focusTarget.focus({ preventScroll: true });
+
+    // Back to the same home anchor: the saved position is more useful than the
+    // top of the section, and it is what the browser would have restored.
+    const returnToSavedScroll =
+      route.name === "home" &&
+      homeScroll.current > 0 &&
+      window.location.hash === homeHash.current;
+
+    if (anchor && !returnToSavedScroll) {
+      anchor.scrollIntoView();
+    } else {
+      window.scrollTo(0, route.name === "home" ? homeScroll.current : 0);
+    }
+  }, [route, hash]);
+
+  // Record the home position while the visitor is still on the home page: once
+  // the view is replaced, the shorter page has already clamped window.scrollY.
+  // Declared after the effect above, so a return still reads the old value.
+  useEffect(() => {
+    if (route.name !== "home") return;
+    homeHash.current = window.location.hash;
+    const record = () => {
+      homeScroll.current = window.scrollY;
+    };
+    record();
+    window.addEventListener("scroll", record, { passive: true });
+    return () => window.removeEventListener("scroll", record);
   }, [route, hash]);
 
   let content: ReactNode = null;

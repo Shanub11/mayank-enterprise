@@ -34,9 +34,22 @@ export function parseHash(hash: string): Route {
   return NOT_FOUND;
 }
 
+// Set on the first in-app hash change, so a link can tell a visitor who came
+// from the catalogue (Back restores it) from one who opened a deep link.
+let navigatedWithinApp = false;
+
+/** True once the hash has changed inside the app. */
+export function hasNavigatedWithinApp(): boolean {
+  return navigatedWithinApp;
+}
+
 function subscribeToHash(onChange: () => void): () => void {
-  window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
+  const handleChange = () => {
+    navigatedWithinApp = true;
+    onChange();
+  };
+  window.addEventListener("hashchange", handleChange);
+  return () => window.removeEventListener("hashchange", handleChange);
 }
 
 function getHash(): string {

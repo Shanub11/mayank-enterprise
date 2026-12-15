@@ -129,7 +129,7 @@ Footer (machine background): name and tagline, one-sentence description from the
 No entrance animations, no scroll effects, no animated backgrounds. Motion only answers an action, 150ms or less, colour/border/opacity only: button state change, lightbox open, chip selection. Count changes need no animation, only the aria-live announcement. All transitions are removed under prefers-reduced-motion.
 
 ## 6. Images
-Real supplied photographs only. Every image: width and height attributes, aspect-ratio box, descriptive alt, loading="lazy" except the first photo of a detail view. Never stretch. Missing image: show a plain plate with the product name; never a stock photo.
+Real supplied photographs only. Every image: width and height attributes, aspect-ratio box, descriptive alt, loading="lazy" except the first photo of a detail view. Never stretch. Missing image, or an image that fails to load: show the plain plate with the small muted text "Photo not yet available" at its bottom left; the heading already names the product, so the plate text is hidden from screen readers. Never a stock photo.
 
 ## 7. Copy rules
 - Sentence case, active voice, plain verbs, specific over clever. Facts only from docs/PROJECT_BRIEF.md.

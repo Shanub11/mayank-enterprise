@@ -1,11 +1,33 @@
+import type { MouseEvent } from "react";
 import { site } from "../../config/site";
 import { sections } from "../../data/categories";
+import { useCatalogueFilter } from "../../hooks/useCatalogueFilter";
 import { getCategoriesForSection } from "../../lib/catalogue";
+import { serializeFilter } from "../../lib/catalogueFilter";
+import type { ProductFilter } from "../../lib/catalogueFilter";
+import { isPlainLeftClick } from "../../lib/utils";
 
 const categoryLinkClass =
-  "inline-flex items-center py-1 text-sm text-machine underline underline-offset-2";
+  "inline-flex min-h-11 items-center py-1 text-sm text-machine underline underline-offset-2";
+const sectionLinkClass =
+  "inline-flex min-h-11 items-center font-heading text-md font-semibold text-machine underline underline-offset-2";
+
+// Set in sections/Products.tsx, which owns the catalogue heading.
+const PRODUCTS_HEADING_ID = "products-heading";
 
 export function Hero() {
+  const [, setFilter] = useCatalogueFilter();
+
+  const selectFilter = (next: ProductFilter) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!isPlainLeftClick(event)) return;
+    event.preventDefault();
+    setFilter(next);
+    // Keep the anchor in the URL, so a reload or a copied link still lands here.
+    window.history.replaceState(window.history.state, "", `${serializeFilter(next)}#products`);
+    document.getElementById("products")?.scrollIntoView();
+    document.getElementById(PRODUCTS_HEADING_ID)?.focus({ preventScroll: true });
+  };
+
   return (
     <section
       aria-labelledby="hero-heading"
@@ -37,12 +59,24 @@ export function Hero() {
           <ul className="space-y-5">
             {sections.map((section) => (
               <li key={section.id}>
-                <p className="font-heading text-md font-semibold">{section.name}</p>
+                <a
+                  href={`?section=${section.id}#products`}
+                  onClick={selectFilter({ sectionId: section.id })}
+                  className={sectionLinkClass}
+                >
+                  {section.name}
+                </a>
                 <ul className="mt-1">
                   {getCategoriesForSection(section.id).map((category) => (
                     <li key={category.id}>
-                      {/* TODO: Day 4 selects this category and scrolls to #products. */}
-                      <a href="#products" className={categoryLinkClass}>
+                      <a
+                        href={`?section=${section.id}&category=${category.id}#products`}
+                        onClick={selectFilter({
+                          sectionId: section.id,
+                          categoryId: category.id,
+                        })}
+                        className={categoryLinkClass}
+                      >
                         {category.name}
                       </a>
                     </li>
