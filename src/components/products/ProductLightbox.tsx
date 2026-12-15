@@ -1,19 +1,21 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import type { ProductImage } from "../../types";
-import { PHOTO_PLATE_CLASS, PhotoMissing } from "./ProductImage";
+import { IMAGE_FRAME_CLASS } from "./ProductImage";
 
-/** The photo itself, or the plate when its file cannot be loaded. */
-function LightboxPhoto({ image }: { image: ProductImage | undefined }) {
+/** The photo itself, or the placeholder when its file cannot be loaded. */
+function LightboxPhoto({
+  image,
+  placeholder,
+}: {
+  image: ProductImage | undefined;
+  placeholder: ReactNode;
+}) {
   const [failed, setFailed] = useState(false);
 
   if (!image || failed) {
-    return (
-      <div className={`${PHOTO_PLATE_CLASS} w-full max-w-xl`}>
-        <PhotoMissing />
-      </div>
-    );
+    return <div className={`${IMAGE_FRAME_CLASS} max-w-xl`}>{placeholder}</div>;
   }
 
   return (
@@ -34,6 +36,7 @@ interface ProductLightboxProps {
   images: readonly ProductImage[];
   index: number;
   open: boolean;
+  placeholder: ReactNode;
   onIndexChange: (index: number) => void;
   onClose: () => void;
 }
@@ -46,6 +49,7 @@ export function ProductLightbox({
   images,
   index,
   open,
+  placeholder,
   onIndexChange,
   onClose,
 }: ProductLightboxProps) {
@@ -85,12 +89,12 @@ export function ProductLightbox({
       aria-label="Photo viewer"
       onClose={onClose}
       onKeyDown={handleKeyDown}
-      className="m-0 h-full max-h-none w-full max-w-none border-0 bg-ink/80 p-0 text-surface"
+      className="m-0 h-full max-h-none w-full max-w-none border-0 bg-forest-deep p-0 text-surface"
     >
       <div className="flex h-full flex-col p-4">
         <div className="flex items-center justify-between gap-4">
           <p aria-live="polite" className="text-sm">
-            Photo {index + 1} of {count}
+            {count > 0 ? `Photo ${index + 1} of ${count}` : "Product photo"}
           </p>
           <button
             ref={closeRef}
@@ -116,7 +120,7 @@ export function ProductLightbox({
           )}
 
           {/* Keyed by photo, so a broken photo cannot hide the next one. */}
-          <LightboxPhoto key={index} image={image} />
+          <LightboxPhoto key={index} image={image} placeholder={placeholder} />
 
           {count > 1 && (
             <button

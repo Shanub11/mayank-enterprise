@@ -1,9 +1,8 @@
 import { useParams } from "react-router-dom";
-import { ProductGrid } from "../components/products/ProductGrid";
+import { Catalog } from "../components/catalogue/Catalog";
 import { NotFoundNotice } from "../components/ui/NotFoundNotice";
-import { products } from "../data/products";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { getProductCategory, getProductsByCategory, validateCatalogue } from "../lib/catalogue";
+import { getProductCategory } from "../lib/catalogue";
 
 export function CategoryPage() {
   const { categorySlug = "" } = useParams();
@@ -16,14 +15,5 @@ export function CategoryPage() {
   );
 
   if (!category) return <NotFoundNotice kind="page" />;
-
-  validateCatalogue(products);
-  const list = getProductsByCategory(products, category.slug);
-  return (
-    <div className="mx-auto max-w-page px-gutter-sm py-section-mobile md:py-section-desktop">
-      <h1 tabIndex={-1}>{category.name}</h1>
-      <p className="mt-3 text-md">{category.description}</p>
-      <ProductGrid products={list} />
-    </div>
-  );
+  return <Catalog presetCategory={category} />;
 }

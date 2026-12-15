@@ -1,7 +1,6 @@
 import { Check } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { getCategory } from "../../lib/catalogue";
 import { useEnquiry } from "../../state/EnquiryContext";
 import type { Product } from "../../types";
 import { ProductImage } from "./ProductImage";
@@ -13,7 +12,6 @@ const addButtonClass =
 /** One catalogue card. The variant is chosen later, in the detail view. */
 export function ProductCard({ product }: { product: Product }) {
   const { items, add, remove, setQuantity } = useEnquiry();
-  const category = getCategory(product.categoryId);
   const inList = items.some((item) => item.productId === product.id);
   const quantity = items.find((item) => item.productId === product.id)?.quantity ?? 1;
 
@@ -31,13 +29,15 @@ export function ProductCard({ product }: { product: Product }) {
   }, [inList]);
 
   return (
-    <article className="flex h-full flex-col rounded-plate border border-weld bg-surface transition-colors duration-150 hover:border-edge focus-within:border-edge">
+    <article className="flex h-full flex-col rounded-plate border border-line bg-surface transition-colors duration-150 hover:border-edge focus-within:border-edge">
       <ProductImage product={product} />
 
       <div className="flex flex-1 flex-col p-4">
-        {category && <p className="text-sm text-muted">{category.name}</p>}
+        <p className="text-sm text-muted">{product.subcategory}</p>
         <h3 className="mt-1 break-words font-heading">{product.name}</h3>
-        <p className="mt-2 line-clamp-2 text-sm">{product.shortDescription}</p>
+        {product.shortDescription && (
+          <p className="mt-2 line-clamp-2 text-sm">{product.shortDescription}</p>
+        )}
 
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
           <Link

@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import type { KeyboardEvent, Ref } from "react";
 import { clampIndex, indexForKey, stepIndex } from "../../lib/gallery";
 import type { Product, ProductImage } from "../../types";
-import { PHOTO_PLATE_CLASS, PhotoMissing } from "./ProductImage";
+import { IMAGE_FRAME_CLASS, ProductPlaceholder } from "./ProductImage";
 import { ProductLightbox } from "./ProductLightbox";
 
 const controlClass =
@@ -24,7 +24,8 @@ function currentTime(): number {
 type PhotoKeyHandler = (event: KeyboardEvent<HTMLButtonElement>) => void;
 
 interface SlideProps {
-  image: ProductImage;
+  product: Product;
+  image: ProductImage | undefined;
   eager: boolean;
   tabbable: boolean;
   buttonRef: Ref<HTMLButtonElement>;
@@ -33,7 +34,7 @@ interface SlideProps {
 }
 
 /** One photo of the strip. The whole photo is the button that opens the viewer. */
-function Slide({ image, eager, tabbable, buttonRef, onOpen, onKeyDown }: SlideProps) {
+function Slide({ product, image, eager, tabbable, buttonRef, onOpen, onKeyDown }: SlideProps) {
   const [failed, setFailed] = useState(false);
 
   return (
@@ -46,11 +47,9 @@ function Slide({ image, eager, tabbable, buttonRef, onOpen, onKeyDown }: SlidePr
       className="block w-full shrink-0 snap-center"
     >
       <span className="sr-only">View larger: </span>
-      <div className={PHOTO_PLATE_CLASS}>
-        {failed ? (
-          <PhotoMissing />
-        ) : (
-          // TODO(confirm): contain or cover, once the owner supplies real photos.
+      <div className={IMAGE_FRAME_CLASS}>
+        {image && !failed ? (
+          // TODO(confirm): confirm contain-fit for real photos when supplied.
           <img
             src={image.src}
             alt={image.alt}
@@ -59,8 +58,10 @@ function Slide({ image, eager, tabbable, buttonRef, onOpen, onKeyDown }: SlidePr
             loading={eager ? "eager" : "lazy"}
             decoding="async"
             onError={() => setFailed(true)}
-            className="size-full object-cover"
+            className="size-full object-contain"
           />
+        ) : (
+          <ProductPlaceholder product={product} />
         )}
       </div>
     </button>
@@ -68,7 +69,8 @@ function Slide({ image, eager, tabbable, buttonRef, onOpen, onKeyDown }: SlidePr
 }
 
 interface ThumbnailProps {
-  image: ProductImage;
+  product: Product;
+  image: ProductImage | undefined;
   index: number;
   count: number;
   active: boolean;
@@ -77,8 +79,19 @@ interface ThumbnailProps {
   onKeyDown: PhotoKeyHandler;
 }
 
-function Thumbnail({ image, index, count, active, buttonRef, onSelect, onKeyDown }: ThumbnailProps) {
+function Thumbnail({
+  product,
+  image,
+  index,
+  count,
+  active,
+  buttonRef,
+  onSelect,
+  onKeyDown,
+}: ThumbnailProps) {
   const [failed, setFailed] = useState(false);
+  const showPhoto = image && !failed;
+  const label = showPhoto ? `Show photo ${index + 1} of ${count}` : `Show photo ${index + 1}`;
 
   return (
     <button
@@ -87,15 +100,13 @@ function Thumbnail({ image, index, count, active, buttonRef, onSelect, onKeyDown
       tabIndex={active ? 0 : -1}
       onClick={onSelect}
       onKeyDown={onKeyDown}
-      aria-label={`Show photo ${index + 1} of ${count}`}
+      aria-label={label}
       aria-current={active ? "true" : undefined}
       className={`h-16 w-20 shrink-0 overflow-hidden rounded-plate border-2 ${
-        active ? "border-brand" : "border-weld"
+        active ? "border-forest" : "border-line"
       }`}
     >
-      {failed ? (
-        <span aria-hidden="true" className="block size-full bg-plate" />
-      ) : (
+      {showPhoto && image ? (
         <img
           src={image.src}
           alt=""
@@ -106,6 +117,10 @@ function Thumbnail({ image, index, count, active, buttonRef, onSelect, onKeyDown
           onError={() => setFailed(true)}
           className="size-full object-cover"
         />
+      ) : (
+        <span className="flex size-full items-center justify-center bg-tint text-xs font-medium text-forest">
+          {product.subcategory}
+        </span>
       )}
     </button>
   );
@@ -182,8 +197,8 @@ export function ProductGallery({ product }: { product: Product }) {
 
   if (count === 0) {
     return (
-      <div className={PHOTO_PLATE_CLASS}>
-        <PhotoMissing />
+      <div className={IMAGE_FRAME_CLASS}>
+        <ProductPlaceholder product={product} />
       </div>
     );
   }
@@ -204,6 +219,7 @@ export function ProductGallery({ product }: { product: Product }) {
           {images.map((image, index) => (
             <Slide
               key={`${image.src}-${index}`}
+              product={product}
               image={image}
               eager={index === 0}
               tabbable={index === active}
@@ -247,6 +263,7 @@ export function ProductGallery({ product }: { product: Product }) {
               {images.map((image, index) => (
                 <Thumbnail
                   key={`${image.src}-${index}`}
+                  product={product}
                   image={image}
                   index={index}
                   count={count}
@@ -267,6 +284,7 @@ export function ProductGallery({ product }: { product: Product }) {
         images={images}
         index={active}
         open={open}
+        placeholder={<ProductPlaceholder product={product} />}
         onIndexChange={showPhoto}
         onClose={closeLightbox}
       />
