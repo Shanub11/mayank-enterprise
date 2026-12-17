@@ -102,23 +102,23 @@ function Thumbnail({
       onKeyDown={onKeyDown}
       aria-label={label}
       aria-current={active ? "true" : undefined}
-      className={`h-16 w-20 shrink-0 overflow-hidden rounded-plate border-2 ${
-        active ? "border-forest" : "border-line"
+      className={`size-16 shrink-0 overflow-hidden rounded-plate border-2 ${
+        active ? "border-navy" : "border-line"
       }`}
     >
       {showPhoto && image ? (
         <img
           src={image.src}
           alt=""
-          width={80}
-          height={60}
+          width={64}
+          height={64}
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="size-full object-cover"
+          className="size-full object-contain bg-raised"
         />
       ) : (
-        <span className="flex size-full items-center justify-center bg-tint text-xs font-medium text-forest">
+        <span className="flex size-full items-center justify-center bg-tint text-xs font-medium text-navy">
           {product.subcategory}
         </span>
       )}
@@ -214,7 +214,7 @@ export function ProductGallery({ product }: { product: Product }) {
         <div
           ref={stripRef}
           onScroll={handleScroll}
-          className={`flex overflow-x-auto rounded-plate ${count > 1 ? "snap-x snap-mandatory" : ""}`}
+          className={`flex overflow-x-auto rounded-plate [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${count > 1 ? "snap-x snap-mandatory" : ""}`}
         >
           {images.map((image, index) => (
             <Slide

@@ -16,7 +16,7 @@ const RULES: readonly Rule[] = [
   { name: "animation utility", pattern: /animate-/g },
   { name: "uppercase text", pattern: /\buppercase\b/g },
   { name: "mono or serif font", pattern: /font-(?:mono|serif)/g },
-  { name: "radius outside tokens", pattern: /\brounded(?!-(?:plate|control|none))\b/g },
+  { name: "radius outside tokens", pattern: /\brounded(?!-(?:plate|control|frame|none))\b/g },
   { name: "shadow outside tokens", pattern: /shadow-(?!overlay|none)/g },
   { name: "unsafe html or new Function", pattern: /dangerouslySetInnerHTML|new Function/g },
   { name: "eval", pattern: /\beval\(/g },
@@ -155,7 +155,7 @@ describe("guardrails", () => {
 
   it("accepts the token utilities", () => {
     expect(
-      scanText('<div className="rounded-plate rounded-control rounded-none shadow-overlay shadow-none" />'),
+      scanText('<div className="rounded-plate rounded-control rounded-frame rounded-none shadow-overlay shadow-none" />'),
     ).toEqual([]);
   });
 

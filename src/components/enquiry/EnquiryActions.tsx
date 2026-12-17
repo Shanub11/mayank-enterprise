@@ -10,7 +10,7 @@ import {
 } from "../../lib/enquiry";
 import type { EnquiryLineItem } from "../../types";
 
-type EnquiryActionsProps = { showCopy?: boolean } & (
+type EnquiryActionsProps = { showCopy?: boolean; layout?: "inline" | "stacked" } & (
   | { kind: "general"; customerMessage?: string }
   | { kind: "product"; item: EnquiryLineItem }
   | { kind: "list"; items: EnquiryLineItem[]; customerMessage: string }
@@ -23,11 +23,11 @@ interface CopyResult {
 }
 
 const primaryClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-forest px-4 font-medium text-surface";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-rust px-4 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark";
 const quietClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-4 font-medium text-ink";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink";
 const plainLinkClass =
-  "inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2";
+  "inline-flex min-h-11 items-center text-ui font-medium text-navy underline underline-offset-2";
 
 /** A new tab is announced, because the link leaves the page. */
 const newTabHint = <span className="sr-only"> (opens in a new tab)</span>;
@@ -75,7 +75,9 @@ function messageTexts(props: EnquiryActionsProps) {
 }
 
 export function EnquiryActions(props: EnquiryActionsProps) {
-  const { showCopy = false } = props;
+  const { showCopy = false, layout = "inline" } = props;
+  const stacked = layout === "stacked";
+  const widthClass = stacked ? "w-full" : "";
   const { whatsappText, emailText } = messageTexts(props);
   const subject = buildEmailSubject(business.name);
   const links = buildEnquiryLinks({
@@ -109,7 +111,7 @@ export function EnquiryActions(props: EnquiryActionsProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className={variant === "primary" ? primaryClass : quietClass}
+      className={`${variant === "primary" ? primaryClass : quietClass} ${widthClass}`}
     >
       Copy enquiry text
     </button>
@@ -123,7 +125,7 @@ export function EnquiryActions(props: EnquiryActionsProps) {
       href={links.gmailUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={primaryClass}
+      className={`${quietClass} ${widthClass}`}
     >
       <Mail aria-hidden="true" className="size-4" />
       Enquire by email
@@ -160,13 +162,13 @@ export function EnquiryActions(props: EnquiryActionsProps) {
     </>
   ) : (
     <>
-      <div className="flex flex-wrap gap-3">
+      <div className={stacked ? "flex flex-col gap-2.5" : "flex flex-wrap gap-3"}>
         {whatsappHref !== null && (
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className={primaryClass}
+            className={`${primaryClass} ${widthClass}`}
           >
             <MessageCircle aria-hidden="true" className="size-4" />
             Enquire on WhatsApp
@@ -177,7 +179,7 @@ export function EnquiryActions(props: EnquiryActionsProps) {
           <button
             type="button"
             aria-disabled="true"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-tint px-4 font-medium text-muted"
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-tint px-4 text-ui font-medium text-muted ${widthClass}`}
           >
             <MessageCircle aria-hidden="true" className="size-4" />
             Enquire on WhatsApp

@@ -4,12 +4,20 @@ export type ProductCategorySlug =
   | "safety-accessories"
   | "power-tools";
 
+export interface CategoryImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 /** One of the four main categories shown on the homepage and category routes. */
 export interface ProductCategory {
   slug: ProductCategorySlug;
   name: string;
   description: string;
   order: number;
+  image?: CategoryImage;
 }
 
 /** One of the original catalogue categories, used as a subcategory. */

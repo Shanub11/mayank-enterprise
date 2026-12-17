@@ -45,3 +45,12 @@ export const business: Business = {
   // TODO(confirm): production domain; replace example.com in sitemap.xml and robots.txt
   siteUrl: "",
 };
+
+/** Format an Indian phone number for display as "+91 XXXXX XXXXX". */
+export function formatPhoneNumber(number: string): string {
+  const digits = number.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+  }
+  return number;
+}

@@ -40,7 +40,7 @@
 
   h1 {
     font-size: var(--text-h1);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   h2 {
@@ -61,15 +61,10 @@
     max-width: 70ch;
   }
 
-  /* Focus: 3px forest with 2px offset on light surfaces,
-     3px gold on forest surfaces. Never removed. */
+  /* Focus: 2px rust ring with 2px offset on every surface. Never removed. */
   :focus-visible {
-    outline: 3px solid var(--focus-ring-color);
+    outline: 2px solid var(--focus-ring-color);
     outline-offset: 2px;
-  }
-
-  .surface-brand {
-    --focus-ring-color: var(--focus-ring-color-on-brand);
   }
 
   @media (prefers-reduced-motion: reduce) {

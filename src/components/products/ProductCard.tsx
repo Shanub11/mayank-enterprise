@@ -6,10 +6,13 @@ import type { Product } from "../../types";
 import { ProductImage } from "./ProductImage";
 import { QuantityStepper } from "./QuantityStepper";
 
-const addButtonClass =
-  "inline-flex min-h-11 items-center gap-2 rounded-control bg-gold px-4 text-sm font-medium text-forest-deep";
+const compactHeight = "h-11 pointer-fine:h-9";
+const addButtonClass = `inline-flex ${compactHeight} items-center rounded-control bg-rust px-2.5 text-sm font-medium text-surface transition-colors duration-150 hover:bg-rust-dark`;
+const quietButtonClass = `inline-flex ${compactHeight} items-center text-sm font-medium text-navy underline underline-offset-2`;
+const cardClass =
+  "rounded-plate border border-line bg-surface transition-colors duration-150 hover:border-navy focus-within:border-navy";
 
-/** One catalogue card. The variant is chosen later, in the detail view. */
+/** One catalogue card: horizontal on small phones, vertical from 480px. */
 export function ProductCard({ product }: { product: Product }) {
   const { items, add, remove, setQuantity } = useEnquiry();
   const inList = items.some((item) => item.productId === product.id);
@@ -28,70 +31,79 @@ export function ProductCard({ product }: { product: Product }) {
     (inList ? removeRef : addRef).current?.focus();
   }, [inList]);
 
-  return (
-    <article className="flex h-full flex-col rounded-plate border border-line bg-surface transition-colors duration-150 hover:border-edge focus-within:border-edge">
-      <ProductImage product={product} />
+  const action = (
+    <>
+      {!inList && (
+        <button
+          ref={addRef}
+          type="button"
+          onClick={() => {
+            pendingFocus.current = "add";
+            add(product);
+          }}
+          className={addButtonClass}
+        >
+          Add to enquiry
+          <span className="sr-only"> {product.name}</span>
+        </button>
+      )}
+      {inList && (
+        <>
+          <p
+            className={`inline-flex ${compactHeight} items-center gap-1.5 rounded-control border border-line bg-surface px-2.5 text-xs font-medium`}
+          >
+            <Check aria-hidden="true" className="size-3.5 text-mint" />
+            In your enquiry list
+          </p>
+          <button
+            ref={removeRef}
+            type="button"
+            onClick={() => {
+              pendingFocus.current = "remove";
+              remove(product);
+            }}
+            className={quietButtonClass}
+          >
+            Remove
+            <span className="sr-only"> {product.name} from your enquiry list</span>
+          </button>
+          {product.quantityEnabled && (
+            <QuantityStepper
+              product={product}
+              quantity={quantity}
+              onChange={(value) => setQuantity(product, value)}
+            />
+          )}
+        </>
+      )}
+    </>
+  );
 
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-sm text-muted">{product.subcategory}</p>
-        <h3 className="mt-1 break-words font-heading">{product.name}</h3>
+  return (
+    <article className={`flex h-full flex-row overflow-hidden min-[480px]:flex-col ${cardClass}`}>
+      <div className="relative size-[88px] shrink-0 overflow-hidden border-r border-line bg-raised min-[480px]:h-40 min-[480px]:w-full min-[480px]:border-r-0 min-[480px]:border-b">
+        <ProductImage product={product} shape="tile" />
+      </div>
+
+      <div className="flex min-w-0 flex-1 flex-col p-3.5">
+        <p className="truncate text-xs leading-tight text-muted">{product.subcategory}</p>
+        <h3 className="mt-1 line-clamp-2 break-words text-base leading-heading">{product.name}</h3>
         {product.shortDescription && (
-          <p className="mt-2 line-clamp-2 text-sm">{product.shortDescription}</p>
+          <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-muted">
+            {product.shortDescription}
+          </p>
         )}
 
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
+        <div className="mt-auto flex flex-wrap items-center gap-x-1 gap-y-2 pt-3">
           <Link
             to={`/product/${product.slug}`}
-            className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2"
+            className="inline-flex h-11 items-center text-sm font-medium text-navy underline underline-offset-2 pointer-fine:h-9"
           >
             View details
             <span className="sr-only"> of {product.name}</span>
           </Link>
-          {!inList && (
-            <button
-              ref={addRef}
-              type="button"
-              onClick={() => {
-                pendingFocus.current = "add";
-                add(product);
-              }}
-              className={`${addButtonClass} ml-auto`}
-            >
-              Add to enquiry
-              <span className="sr-only"> {product.name}</span>
-            </button>
-          )}
-          {inList && (
-            <p className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-control border border-edge bg-surface px-4 text-sm font-medium">
-              <Check aria-hidden="true" className="size-4" />
-              In your enquiry list
-            </p>
-          )}
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">{action}</div>
         </div>
-
-        {inList && (
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <button
-              ref={removeRef}
-              type="button"
-              onClick={() => {
-                pendingFocus.current = "remove";
-                remove(product);
-              }}
-              className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2"
-            >
-              Remove
-              <span className="sr-only"> {product.name} from your enquiry list</span>
-            </button>
-            {product.quantityEnabled && (
-              <QuantityStepper
-                product={product}
-                quantity={quantity}
-                onChange={(value) => setQuantity(product, value)}
-              />
-            )}
-          </div>
-        )}
       </div>
     </article>
   );

@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { useId, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { productCategories } from "../../data/categories";
@@ -8,26 +7,28 @@ import { getSubcategories } from "../../lib/catalogue";
 import type { Product, ProductCategory, ProductCategorySlug } from "../../types";
 import { ProductCard } from "../products/ProductCard";
 import { SearchField } from "../products/SearchField";
+import { PageHeader } from "../ui/PageHeader";
+import { SubcategorySelect } from "./SubcategorySelect";
 
 export const PAGE_SIZE = 12;
 
-interface FilterChipProps {
+interface CategoryButtonProps {
   selected: boolean;
   onClick: () => void;
   children: string;
 }
 
-function FilterChip({ selected, onClick, children }: FilterChipProps) {
+function CategoryButton({ selected, onClick, children }: CategoryButtonProps) {
+  const tone = selected
+    ? "border-navy bg-navy text-surface hover:bg-navy-light"
+    : "border-edge bg-surface text-ink hover:border-navy";
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`inline-flex min-h-11 max-w-full shrink-0 items-center gap-2 rounded-control border px-4 text-left text-sm font-medium transition-colors duration-150 ${
-        selected ? "border-forest bg-forest text-surface" : "border-edge bg-surface text-ink"
-      }`}
+      className={`inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-control border px-3 text-ui font-medium transition-colors duration-150 pointer-fine:h-9 ${tone}`}
     >
-      {selected && <Check aria-hidden="true" className="size-4" />}
       {children}
     </button>
   );
@@ -51,6 +52,9 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
   const subcategoryId = subcategoryOptions.some((option) => option.id === rawSubcategory)
     ? (rawSubcategory ?? undefined)
     : undefined;
+  // The dropdown is hidden when the scope has fewer than two subcategories.
+  const showSubcategory = subcategoryOptions.length >= 2;
+  const hasFilterPanel = !presetCategory || showSubcategory;
 
   const scope: readonly Product[] = activeCategory
     ? products.filter((product) => product.category === activeCategory)
@@ -97,82 +101,116 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
     setSearchParams(new URLSearchParams(), { replace: false });
   };
 
+  const breadcrumbs = presetCategory
+    ? [
+        { label: "Home", to: "/" },
+        { label: "Products", to: "/products" },
+        { label: presetCategory.name },
+      ]
+    : [{ label: "Home", to: "/" }, { label: "Products" }];
+
   return (
-    <div className="mx-auto max-w-page px-gutter-sm py-section-mobile md:py-section-desktop">
-      <h1 tabIndex={-1}>{presetCategory ? presetCategory.name : "Products"}</h1>
-      <p className="mt-3 text-md">
-        {presetCategory
-          ? presetCategory.description
-          : "Industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE."}
-      </p>
+    <div className="mx-auto max-w-page px-gutter-sm pb-section-mobile md:pb-section-desktop">
+      <PageHeader
+        breadcrumbs={breadcrumbs}
+        title={presetCategory ? presetCategory.name : "Products"}
+        description={
+          presetCategory
+            ? presetCategory.description
+            : "Industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE."
+        }
+        meta={
+          presetCategory
+            ? scope.length === 1
+              ? "1 product"
+              : `${scope.length} products`
+            : undefined
+        }
+      />
 
-      <div className="mt-6 space-y-4">
-        <SearchField value={query} onChange={setQuery} />
-
-        <button
-          type="button"
-          aria-expanded={filtersOpen}
-          aria-controls={panelId}
-          onClick={() => setFiltersOpen((open) => !open)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-control border border-edge bg-surface px-4 text-sm font-medium text-ink md:hidden"
-        >
-          Filters
-          {activeFilterCount > 0 && (
-            <span className="spec-values rounded-plate bg-forest px-1.5 text-xs text-surface">
-              {activeFilterCount}
-            </span>
-          )}
-        </button>
-
-        <div
-          id={panelId}
-          className={`${filtersOpen ? "block" : "hidden"} space-y-4 md:block`}
-        >
-          {!presetCategory && (
-            <div role="group" aria-label="Main category" className="flex flex-wrap gap-2">
-              <FilterChip
-                selected={!selectedCategory}
-                onClick={() => selectCategory(undefined)}
-              >
-                All
-              </FilterChip>
-              {productCategories.map((category) => (
-                <FilterChip
-                  key={category.slug}
-                  selected={selectedCategory === category.slug}
-                  onClick={() => selectCategory(category.slug)}
-                >
-                  {category.name}
-                </FilterChip>
-              ))}
+      <div className="grid grid-cols-1 gap-x-4 gap-y-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-end lg:col-span-2">
+          <SearchField value={query} onChange={setQuery} />
+          {showSubcategory && (
+            <div className="hidden w-[280px] shrink-0 md:block">
+              <SubcategorySelect
+                activeCategory={activeCategory}
+                value={subcategoryId}
+                onChange={setSubcategory}
+              />
             </div>
           )}
+        </div>
 
-          {subcategoryOptions.length >= 2 && (
-            <div role="group" aria-label="Subcategory" className="flex flex-wrap gap-2">
-              <FilterChip
-                selected={!subcategoryId}
-                onClick={() => setSubcategory(undefined)}
-              >
-                All subcategories
-              </FilterChip>
-              {subcategoryOptions.map((option) => (
-                <FilterChip
-                  key={option.id}
-                  selected={subcategoryId === option.id}
-                  onClick={() => setSubcategory(option.id)}
+        {hasFilterPanel && (
+          <button
+            type="button"
+            aria-expanded={filtersOpen}
+            aria-controls={panelId}
+            onClick={() => setFiltersOpen((open) => !open)}
+            className="inline-flex min-h-11 items-center gap-2 self-start rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-navy md:hidden"
+          >
+            Filters
+            {activeFilterCount > 0 && (
+              <span className="spec-values rounded-plate bg-navy px-1.5 text-xs text-surface">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+        )}
+
+        {hasFilterPanel && (
+          <div
+            id={panelId}
+            className={`${filtersOpen ? "block" : "hidden"} md:block lg:col-start-1 lg:row-start-2`}
+          >
+            <div className="flex flex-col gap-3 md:flex-row md:items-center">
+              {!presetCategory && (
+                <div
+                  role="group"
+                  aria-label="Main category"
+                  className="flex flex-wrap gap-2 md:flex-nowrap"
                 >
-                  {option.name}
-                </FilterChip>
-              ))}
+                  <CategoryButton
+                    selected={!selectedCategory}
+                    onClick={() => selectCategory(undefined)}
+                  >
+                    All
+                  </CategoryButton>
+                  {productCategories.map((category) => (
+                    <CategoryButton
+                      key={category.slug}
+                      selected={selectedCategory === category.slug}
+                      onClick={() => selectCategory(category.slug)}
+                    >
+                      {category.name}
+                    </CategoryButton>
+                  ))}
+                </div>
+              )}
+              {showSubcategory && (
+                <div className="md:hidden">
+                  <SubcategorySelect
+                    activeCategory={activeCategory}
+                    value={subcategoryId}
+                    onChange={setSubcategory}
+                  />
+                </div>
+              )}
             </div>
-          )}
+          </div>
+        )}
 
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:justify-self-end lg:col-start-2 lg:row-start-2">
+          <p aria-live="polite" className="text-sm text-muted">
+            Showing {visible.length} of {matched.length}{" "}
+            {matched.length === 1 ? "product" : "products"}
+          </p>
           {activeFilterCount > 0 && (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2"
+              className="inline-flex h-11 items-center text-sm font-medium text-navy underline underline-offset-2 pointer-fine:h-9"
             >
               Reset filters
             </button>
@@ -180,13 +218,9 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
         </div>
       </div>
 
-      <p aria-live="polite" className="mt-6 text-sm text-muted">
-        Showing {visible.length} of {matched.length} {matched.length === 1 ? "product" : "products"}
-      </p>
-
       {visible.length > 0 ? (
         <>
-          <ul className="mt-3 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid list-none grid-cols-1 gap-4 p-0 min-[480px]:grid-cols-2 md:grid-cols-3 wide:grid-cols-4">
             {visible.map((product) => (
               <li key={product.id}>
                 <ProductCard product={product} />
@@ -195,11 +229,11 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
           </ul>
 
           {limit < matched.length && (
-            <div className="mt-8">
+            <div className="mt-6">
               <button
                 type="button"
                 onClick={() => setLimitState({ key: filterKey, limit: limit + PAGE_SIZE })}
-                className="inline-flex min-h-11 items-center rounded-control border border-edge bg-surface px-5 font-medium text-ink"
+                className="inline-flex h-11 items-center rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-navy pointer-fine:h-9"
               >
                 Load more products
               </button>
@@ -215,14 +249,14 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 inline-flex min-h-11 items-center rounded-control border border-edge bg-surface px-4 font-medium text-ink"
+              className="mt-4 inline-flex min-h-11 items-center rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink"
             >
               Reset filters
             </button>
           )}
           <p className="mt-4 text-sm">
             Looking for something else?{" "}
-            <Link to="/#contact" className="font-medium underline underline-offset-2">
+            <Link to="/#contact" className="text-ui font-medium text-navy underline underline-offset-2">
               Contact Mayank Enterprise
             </Link>
           </p>

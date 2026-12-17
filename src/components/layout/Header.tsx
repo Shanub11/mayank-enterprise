@@ -11,8 +11,18 @@ function enquiryListLabel(count: number): string {
   return `Enquiry list, ${count} products`;
 }
 
-const navLinkClass =
-  "inline-flex min-h-11 items-center px-2 text-sm font-medium text-ink hover:underline underline-offset-4";
+function isNavActive(pathname: string, hash: string, to: string): boolean {
+  const [path, anchor] = to.split("#");
+  if (anchor) return pathname === path && hash === `#${anchor}`;
+  if (path === "/") return pathname === "/" && hash === "";
+  if (path === "/products") return pathname === "/products" || pathname.startsWith("/products/");
+  return pathname === path;
+}
+
+const desktopLinkClass =
+  "inline-flex min-h-11 items-center px-3 text-ui transition-colors duration-150";
+const activeLinkClass = "text-ink underline decoration-navy decoration-2 underline-offset-8";
+const idleLinkClass = "text-muted hover:text-ink";
 
 export function Header() {
   const { count } = useEnquiry();
@@ -38,74 +48,104 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-surface text-ink">
-      <div className="mx-auto flex h-14 max-w-page items-center gap-1 px-gutter-sm sm:gap-2">
+      <div className="mx-auto grid h-16 max-w-page grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-gutter-sm md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-4">
         {/* The logo is decorative here: the wordmark beside it names the link. */}
         <Link
           to="/"
           onClick={() => {
             if (location.pathname === "/" && location.hash === "") window.scrollTo(0, 0);
           }}
-          className="flex min-w-0 items-center gap-1.5 font-heading text-base font-semibold text-ink sm:gap-2 sm:text-lg"
+          className="flex min-h-11 min-w-0 items-center gap-2 text-ink"
         >
-          <img src={logoUrl} alt="" width={133} height={120} className="h-10 w-auto shrink-0" />
-          <span className="truncate">Mayank Enterprise</span>
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-control bg-logo-tile p-1">
+            <img src={logoUrl} alt="" width={133} height={120} className="size-full object-contain" />
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-lg font-semibold leading-tight">
+              Mayank Enterprise
+            </span>
+            <span className="hidden text-xs leading-tight text-muted sm:block">
+              GIDC, Vapi, Gujarat
+            </span>
+          </span>
         </Link>
 
-        <nav aria-label="Main" className="ml-auto hidden md:flex">
-          {site.navigation.map((item) => (
-            <Link key={item.to} to={item.to} className={navLinkClass}>
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Main" className="hidden items-center justify-center md:flex">
+          {site.navigation.map((item) => {
+            const active = isNavActive(location.pathname, location.hash, item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={active ? "page" : undefined}
+                className={`${desktopLinkClass} ${active ? activeLinkClass : idleLinkClass}`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <Link
-          to="/enquiry"
-          aria-label={enquiryListLabel(count)}
-          className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-control bg-gold px-3 font-medium text-forest-deep md:ml-4"
-        >
-          <ClipboardList aria-hidden="true" className="size-4" />
-          <span aria-hidden="true" className="hidden text-sm md:inline">
-            Enquiry list
-          </span>
-          <span aria-hidden="true" className="spec-values text-sm">
-            {count}
-          </span>
-        </Link>
+        <div className="flex items-center gap-1 justify-self-end md:gap-2">
+          <Link
+            to="/enquiry"
+            aria-label={enquiryListLabel(count)}
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-control bg-rust px-2 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark sm:gap-2 sm:px-3"
+          >
+            <ClipboardList aria-hidden="true" className="size-4 shrink-0" />
+            <span aria-hidden="true" className="hidden sm:inline">
+              Enquiry list
+            </span>
+            <span
+              aria-hidden="true"
+              className="spec-values inline-flex min-w-5 items-center justify-center rounded-control bg-surface px-1 text-xs font-semibold leading-5 text-rust-dark"
+            >
+              {count}
+            </span>
+          </Link>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls={menuId}
-          aria-label="Menu"
-          onClick={() => setOpenRoute(menuOpen ? null : routeKey)}
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-edge text-ink md:hidden"
-        >
-          {menuOpen ? (
-            <X aria-hidden="true" className="size-5" />
-          ) : (
-            <Menu aria-hidden="true" className="size-5" />
-          )}
-        </button>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            aria-label="Menu"
+            onClick={() => setOpenRoute(menuOpen ? null : routeKey)}
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-edge bg-surface text-ink transition-colors duration-150 hover:border-ink md:hidden"
+          >
+            {menuOpen ? (
+              <X aria-hidden="true" className="size-5" />
+            ) : (
+              <Menu aria-hidden="true" className="size-5" />
+            )}
+          </button>
+        </div>
       </div>
 
       <nav
         id={menuId}
         aria-label="Main menu"
         hidden={!menuOpen}
-        className="absolute inset-x-0 top-full border-t border-line bg-surface px-gutter-sm py-1 md:hidden"
+        className="absolute inset-x-0 top-full border-t border-line bg-surface px-gutter-sm py-2 md:hidden"
       >
-        {site.navigation.map((item) => (
-          <Link
-            key={item.to}
-            to={item.to}
-            onClick={() => setOpenRoute(null)}
-            className="flex min-h-11 items-center text-sm font-medium text-ink hover:underline underline-offset-4"
-          >
-            {item.label}
-          </Link>
-        ))}
+        {site.navigation.map((item) => {
+          const active = isNavActive(location.pathname, location.hash, item.to);
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              aria-current={active ? "page" : undefined}
+              onClick={() => setOpenRoute(null)}
+              className={`flex min-h-11 items-center text-ui font-medium transition-colors duration-150 ${
+                active
+                  ? "text-ink underline decoration-navy decoration-2 underline-offset-4"
+                  : idleLinkClass
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
       </nav>
     </header>
   );

@@ -1,6 +1,10 @@
 import type { Category, ProductCategory, ProductCategorySlug } from "../types";
 
-/** The four main categories. Plain bold text in the UI. */
+/**
+ * The four main categories. Plain bold text in the UI.
+ * Optional `image?: { src, alt, width, height }` stays empty until real category photos are supplied.
+ */
+// TODO(confirm): add real category photographs { src, alt, width, height } when supplied.
 export const productCategories: readonly ProductCategory[] = [
   {
     slug: "industrial-hardware",

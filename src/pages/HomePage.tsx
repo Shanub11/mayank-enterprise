@@ -1,10 +1,10 @@
 import { CategoryCards } from "../components/sections/CategoryCards";
 import { Contact } from "../components/sections/Contact";
 import { EnquiryCta } from "../components/sections/EnquiryCta";
+import { FactsStrip } from "../components/sections/FactsStrip";
 import { FeaturedProducts } from "../components/sections/FeaturedProducts";
 import { Hero } from "../components/sections/Hero";
 import { IndustriesServed } from "../components/sections/IndustriesServed";
-import { TrustStrip } from "../components/sections/TrustStrip";
 import { WhyChooseUs } from "../components/sections/WhyChooseUs";
 import { usePageMeta } from "../hooks/usePageMeta";
 
@@ -17,7 +17,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <TrustStrip />
+      <FactsStrip />
       <CategoryCards />
       <FeaturedProducts />
       <WhyChooseUs />

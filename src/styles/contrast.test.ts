@@ -45,18 +45,31 @@ function contrastRatio(a: string, b: string): number {
 
 /** foreground, background, minimum. */
 const PAIRS: readonly { foreground: string; background: string; minimum: number }[] = [
+  // Text on light grounds
   { foreground: "ink", background: "cream", minimum: 4.5 },
   { foreground: "ink", background: "surface", minimum: 4.5 },
+  { foreground: "ink", background: "raised", minimum: 4.5 },
   { foreground: "ink", background: "tint", minimum: 4.5 },
   { foreground: "muted", background: "cream", minimum: 4.5 },
   { foreground: "muted", background: "surface", minimum: 4.5 },
+  { foreground: "muted", background: "raised", minimum: 4.5 },
   { foreground: "muted", background: "tint", minimum: 4.5 },
-  { foreground: "surface", background: "forest", minimum: 4.5 },
-  { foreground: "forest-deep", background: "gold", minimum: 4.5 },
-  { foreground: "forest", background: "cream", minimum: 4.5 },
-  { foreground: "forest", background: "tint", minimum: 4.5 },
+  { foreground: "navy", background: "cream", minimum: 4.5 },
+  { foreground: "navy", background: "surface", minimum: 4.5 },
+  { foreground: "navy", background: "tint", minimum: 4.5 },
+  { foreground: "alert", background: "surface", minimum: 4.5 },
+  // White on navy and rust buttons
+  { foreground: "surface", background: "navy", minimum: 4.5 },
+  { foreground: "surface", background: "navy-light", minimum: 4.5 },
+  { foreground: "surface", background: "rust", minimum: 4.5 },
+  { foreground: "surface", background: "rust-dark", minimum: 4.5 },
+  { foreground: "footer-muted", background: "navy", minimum: 4.5 },
+  // Non-text boundaries and focus rings (3:1)
+  { foreground: "edge", background: "cream", minimum: 3 },
   { foreground: "edge", background: "surface", minimum: 3 },
-  { foreground: "gold", background: "forest", minimum: 3 },
+  { foreground: "rust", background: "cream", minimum: 3 },
+  { foreground: "rust", background: "surface", minimum: 3 },
+  { foreground: "rust", background: "navy", minimum: 3 },
 ];
 
 const tokens = readColourTokens(readFileSync(themePath, "utf8"));

@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
+import { indexForKey, stepIndex } from "../../lib/gallery";
 import type { ProductImage } from "../../types";
 import { IMAGE_FRAME_CLASS } from "./ProductImage";
 
@@ -42,7 +43,7 @@ interface ProductLightboxProps {
 }
 
 const iconButtonClass =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-surface text-surface";
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-edge bg-surface text-ink transition-colors duration-150 hover:border-ink";
 
 /** The photo viewer: a native modal dialog with a solid backdrop. */
 export function ProductLightbox({
@@ -58,6 +59,10 @@ export function ProductLightbox({
 
   const count = images.length;
   const image = images[index];
+  const previousIndex = stepIndex(index, -1, count);
+  const nextIndex = stepIndex(index, 1, count);
+  const atStart = previousIndex === index;
+  const atEnd = nextIndex === index;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -70,17 +75,11 @@ export function ProductLightbox({
     }
   }, [open]);
 
-  const step = (delta: number) => onIndexChange((index + delta + count) % count);
-
   const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
-    if (count < 2) return;
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      step(1);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      step(-1);
-    }
+    const next = indexForKey(index, event.key, count);
+    if (next === null) return;
+    event.preventDefault();
+    if (next !== index) onIndexChange(next);
   };
 
   return (
@@ -89,7 +88,7 @@ export function ProductLightbox({
       aria-label="Photo viewer"
       onClose={onClose}
       onKeyDown={handleKeyDown}
-      className="m-0 h-full max-h-none w-full max-w-none border-0 bg-forest-deep p-0 text-surface"
+      className="m-0 h-full max-h-none w-full max-w-none border-0 bg-cream p-0 text-ink"
     >
       <div className="flex h-full flex-col p-4">
         <div className="flex items-center justify-between gap-4">
@@ -112,8 +111,11 @@ export function ProductLightbox({
             <button
               type="button"
               aria-label="Previous photo"
-              onClick={() => step(-1)}
-              className={iconButtonClass}
+              aria-disabled={atStart}
+              onClick={() => {
+                if (!atStart) onIndexChange(previousIndex);
+              }}
+              className={`${iconButtonClass} ${atStart ? "opacity-50" : ""}`}
             >
               <ChevronLeft aria-hidden="true" className="size-6" />
             </button>
@@ -126,8 +128,11 @@ export function ProductLightbox({
             <button
               type="button"
               aria-label="Next photo"
-              onClick={() => step(1)}
-              className={iconButtonClass}
+              aria-disabled={atEnd}
+              onClick={() => {
+                if (!atEnd) onIndexChange(nextIndex);
+              }}
+              className={`${iconButtonClass} ${atEnd ? "opacity-50" : ""}`}
             >
               <ChevronRight aria-hidden="true" className="size-6" />
             </button>

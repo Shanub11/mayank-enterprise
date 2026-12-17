@@ -1,30 +1,22 @@
 import { Check } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { getProductCategory } from "../../lib/catalogue";
 import { useEnquiry } from "../../state/EnquiryContext";
 import type { EnquiryLineItem, Product } from "../../types";
 import { EnquiryActions } from "../enquiry/EnquiryActions";
+import { PageHeader } from "../ui/PageHeader";
 import { ProductGallery } from "./ProductGallery";
 import { QuantityStepper } from "./QuantityStepper";
 
 const addClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-gold px-4 font-medium text-forest-deep";
+  "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-rust px-4 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark sm:w-auto";
 const quietClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-4 font-medium text-ink";
-
-function BackToProducts() {
-  return (
-    <Link
-      to="/products"
-      className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2"
-    >
-      Back to products
-    </Link>
-  );
-}
+  "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink sm:w-auto";
 
 export function ProductView({ product }: { product: Product }) {
   const { items, add, remove, setVariant, setQuantity } = useEnquiry();
+  const category = getProductCategory(product.category);
 
   const stored = items.find((item) => item.productId === product.id);
   const inList = stored !== undefined;
@@ -67,42 +59,41 @@ export function ProductView({ product }: { product: Product }) {
   const enquiryItem: EnquiryLineItem = { product, categoryName: product.subcategory };
   if (chosenVariant) enquiryItem.variantName = chosenVariant.name;
 
-  const enquiryButton = (moveFocus: boolean) => (
-    <button
-      type="button"
-      aria-expanded={panelOpen}
-      aria-controls={panelId}
-      onClick={() => (panelOpen ? setPanelOpen(false) : openPanel(moveFocus))}
-      className={quietClass}
-    >
-      Enquire about this product
-    </button>
-  );
+  const breadcrumbs = [
+    { label: "Home", to: "/" },
+    { label: "Products", to: "/products" },
+    {
+      label: category ? category.name : product.category,
+      to: `/products/${product.category}`,
+    },
+  ];
 
   return (
-    <div className="mx-auto max-w-page px-gutter-sm py-section-mobile pb-32 md:pb-section-desktop">
-      <BackToProducts />
+    <div className="mx-auto max-w-page px-gutter-sm pb-section-mobile md:pb-section-desktop">
+      <PageHeader breadcrumbs={breadcrumbs} />
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className="min-w-0">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 lg:col-span-5">
           <ProductGallery product={product} />
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 lg:col-span-7">
           <p className="text-sm text-muted">
             <Link
               to={`/products/${product.category}`}
-              className="underline underline-offset-2"
+              className="underline-offset-2 transition-colors duration-150 hover:text-navy hover:underline"
             >
               {product.subcategory}
             </Link>
           </p>
-          <h1 tabIndex={-1}>{product.name}</h1>
-          <p className="mt-3 text-md">{product.shortDescription}</p>
+          <h1 tabIndex={-1} className="mt-1 text-[1.875rem] leading-heading">
+            {product.name}
+          </h1>
+          <p className="mt-3 text-base text-ink">{product.shortDescription}</p>
 
           {variants.length > 0 && (
             <div className="mt-5">
-              <label htmlFor={variantSelectId} className="block text-sm font-medium">
+              <label htmlFor={variantSelectId} className="block text-sm font-medium text-ink">
                 Variant
               </label>
               <select
@@ -121,17 +112,17 @@ export function ProductView({ product }: { product: Product }) {
             </div>
           )}
 
-          <div className="mt-6 hidden flex-wrap items-center gap-3 md:flex">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {inList ? (
-              <>
-                <p className="inline-flex min-h-11 items-center gap-2 rounded-control border border-edge bg-surface px-4 font-medium">
-                  <Check aria-hidden="true" className="size-4" />
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-surface px-3 text-sm font-medium text-ink">
+                  <Check aria-hidden="true" className="size-4 text-navy" />
                   In your enquiry list
                 </p>
                 <button
                   type="button"
                   onClick={() => remove(product)}
-                  className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2"
+                  className="inline-flex min-h-11 items-center text-ui font-medium text-navy underline underline-offset-2 hover:text-rust"
                 >
                   Remove
                   <span className="sr-only"> {product.name} from your enquiry list</span>
@@ -143,13 +134,21 @@ export function ProductView({ product }: { product: Product }) {
                     onChange={(value) => setQuantity(product, value)}
                   />
                 )}
-              </>
+              </div>
             ) : (
               <button type="button" onClick={handleAdd} className={addClass}>
                 Add to enquiry
               </button>
             )}
-            {enquiryButton(false)}
+            <button
+              type="button"
+              aria-expanded={panelOpen}
+              aria-controls={panelId}
+              onClick={() => (panelOpen ? setPanelOpen(false) : openPanel(false))}
+              className={quietClass}
+            >
+              Enquire about this product
+            </button>
           </div>
 
           <div
@@ -164,10 +163,12 @@ export function ProductView({ product }: { product: Product }) {
 
           {variants.length > 0 && (
             <section className="mt-8">
-              <h2>Variants</h2>
-              <ul className="mt-2 list-none space-y-1 p-0">
+              <h2 className="text-xl">Variants</h2>
+              <ul className="mt-3 list-none divide-y divide-line rounded-plate border border-line bg-surface p-0">
                 {variants.map((variant) => (
-                  <li key={variant.id}>{variant.name}</li>
+                  <li key={variant.id} className="px-4 py-2.5 text-base text-ink">
+                    {variant.name}
+                  </li>
                 ))}
               </ul>
             </section>
@@ -175,12 +176,15 @@ export function ProductView({ product }: { product: Product }) {
 
           {product.specifications && product.specifications.length > 0 && (
             <section className="mt-8">
-              <h2>Specifications</h2>
-              <dl className="mt-2 divide-y divide-line border-t border-line">
+              <h2 className="text-xl">Specifications</h2>
+              <dl className="mt-3 divide-y divide-line rounded-plate border border-line bg-surface">
                 {product.specifications.map((specification) => (
-                  <div key={specification.label} className="flex flex-wrap gap-2 py-2">
-                    <dt className="w-40 shrink-0 text-sm text-muted">{specification.label}</dt>
-                    <dd className="spec-values">{specification.value}</dd>
+                  <div
+                    key={specification.label}
+                    className="grid grid-cols-1 gap-1 px-4 py-2.5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4"
+                  >
+                    <dt className="text-sm text-muted">{specification.label}</dt>
+                    <dd className="spec-values text-base text-ink">{specification.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -189,29 +193,10 @@ export function ProductView({ product }: { product: Product }) {
 
           {product.description && (
             <section className="mt-8">
-              <h2>Description</h2>
-              <p className="mt-2">{product.description}</p>
+              <h2 className="text-xl">Description</h2>
+              <p className="mt-2 text-base">{product.description}</p>
             </section>
           )}
-        </div>
-      </div>
-
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface px-gutter-sm pb-[env(safe-area-inset-bottom)] md:hidden">
-        <div className="mx-auto flex max-w-page items-center gap-3 py-2">
-          {inList ? (
-            <Link
-              to="/enquiry"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-3 text-sm font-medium text-ink"
-            >
-              <Check aria-hidden="true" className="size-4" />
-              View enquiry list
-            </Link>
-          ) : (
-            <button type="button" onClick={handleAdd} className={`${addClass} flex-1`}>
-              Add to enquiry
-            </button>
-          )}
-          <div className="flex-1">{enquiryButton(true)}</div>
         </div>
       </div>
     </div>

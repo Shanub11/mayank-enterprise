@@ -1,31 +1,50 @@
-import { business } from "../../config/business";
+import {
+  ClipboardCheck,
+  Factory,
+  PackageCheck,
+  SlidersHorizontal,
+  Tag,
+  Truck,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { site } from "../../config/site";
+import { SectionHeader } from "./SectionHeader";
+
+// TODO(confirm): owner to explain "quality authentication" and "applicable industrial standards" (see src/config/site.ts).
+const STRENGTH_ICONS: Record<string, LucideIcon> = {
+  "Genuine materials": PackageCheck,
+  "Quality authentication": ClipboardCheck,
+  "Applicable industrial standards": SlidersHorizontal,
+  "Competitive pricing": Tag,
+  "Manufacturer sourcing": Factory,
+  "Timely dispatch": Truck,
+};
 
 /** The stated strengths of the business, in the supplied words. */
 export function WhyChooseUs() {
   return (
     <section
+      id="why-choose-us"
       aria-labelledby="why-heading"
-      className="mx-auto max-w-page px-gutter-sm py-section-mobile md:py-section-desktop"
+      className="mx-auto max-w-page scroll-mt-20 px-gutter-sm py-section-mobile md:py-section-desktop"
     >
-      <h2 id="why-heading" tabIndex={-1}>
-        Why choose us
-      </h2>
-      <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-12">
-        <div>
-          <p>
-            {business.name} is an industrial trader and distributor in GIDC, Vapi. Proprietor:{" "}
-            {business.proprietor}.
-          </p>
-          <p className="mt-3">{site.footerDescription}</p>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-4">
+          <SectionHeader headingId="why-heading" title="Why choose us" className="mb-0" />
         </div>
-        <ul className="list-none space-y-2 p-0">
-          {site.strengths.map((strength) => (
-            <li key={strength} className="border-b border-line pb-2 font-medium">
-              {strength}
-            </li>
-          ))}
-        </ul>
+        <div className="lg:col-span-8">
+          <ul className="grid list-none grid-cols-1 gap-px overflow-hidden rounded-plate border border-line bg-line p-0 sm:grid-cols-2">
+            {site.strengths.map((strength) => {
+              const Icon = STRENGTH_ICONS[strength] ?? PackageCheck;
+              return (
+                <li key={strength} className="flex items-center gap-3 bg-surface p-4">
+                  <Icon aria-hidden="true" className="size-5 shrink-0 text-rust" />
+                  <span className="text-base font-semibold text-ink">{strength}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );
