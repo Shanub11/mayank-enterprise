@@ -1,0 +1,99 @@
+/*
+ * Design tokens for Mayank Enterprise.
+ * Light industrial palette: warm paper page, white surfaces, navy structure
+ * (primary buttons, footer, enquiry band), rust for enquiry actions and focus.
+ * Change tokens here, never in components.
+ */
+
+@theme {
+  /* Drop Tailwind's default colour, radius, shadow and animation scales.
+     Only the tokens below exist, so bg-blue-500 or rounded-lg cannot build. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --animate-*: initial;
+
+  /* Colour */
+  --color-cream: #f7f6f2; /* page background */
+  --color-surface: #ffffff; /* cards, header, inputs */
+  --color-raised: #f1f0ec; /* photo frame ground */
+  --color-line: #e2e1dc; /* decorative hairlines */
+  --color-edge: #7a818b; /* input and control borders, 3:1 on white */
+  --color-ink: #11161c; /* body text and headings */
+  --color-muted: #525a65; /* secondary text */
+  --color-navy: #0f2233; /* primary buttons, footer, enquiry band */
+  --color-navy-light: #173149; /* navy hover */
+  --color-rust: #c84b11; /* enquiry actions and focus rings */
+  --color-rust-dark: #a63c0b; /* rust hover */
+  --color-tint: #eef1f4; /* quiet category placeholder ground */
+  --color-footer: #0f2233;
+  --color-footer-line: #2b4154;
+  --color-footer-muted: #cfd3d6; /* white at 80% over navy */
+  --color-alert: #b42318; /* form error text */
+  --color-logo-tile: #ffffff;
+
+  /* Compatibility names still used by components outside this pass. */
+  --color-forest: #0f2233;
+  --color-mint: #0f2233;
+  --color-gold: #c84b11;
+  --color-on-gold: #ffffff;
+
+  /* Type: Barlow Condensed 600 headings, Public Sans body and UI. */
+  --font-heading: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", roboto,
+    "Helvetica Neue", arial, sans-serif;
+
+  /* Type scale: body 15px, small 13px, UI and buttons 14px. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-ui: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+  --text-h1: clamp(1.875rem, 1.25rem + 1.5625vw, 2.375rem);
+  --text-stat: 1.25rem;
+
+  /* Line heights */
+  --leading-heading: 1.15;
+  --leading-body: 1.6;
+  --leading-ui: 1.5;
+
+  /* Shape: 2px everywhere; no shadows except a future enquiry drawer. */
+  --radius-plate: 2px;
+  --radius-control: 2px;
+  --radius-frame: 2px;
+  --radius-none: 0;
+
+  /* Spacing: 4px base, section rhythm 48 / 56 / 64px. */
+  --spacing-gutter-sm: 1.25rem;
+  --spacing-gutter-md: 1.5rem;
+  --spacing-gutter-lg: 2rem;
+  --spacing-section-mobile: 3rem;
+  --spacing-section-desktop: 3.5rem;
+
+  /* Layout: container max 1200px */
+  --container-page: 75rem;
+
+  /* Extra breakpoint: the catalogue grid moves to four columns from 1100px. */
+  --breakpoint-wide: 68.75rem;
+
+  /* Focus ring colour used by the base rules in styles/index.css */
+  --focus-ring-color: var(--color-rust);
+}
+
+/* Side gutters: 20px on mobile, 32px from md up. */
+@media (min-width: 48rem) {
+  :root {
+    --spacing-gutter-sm: 2rem;
+  }
+}
+
+/* Section padding reaches 64px from lg up. */
+@media (min-width: 64rem) {
+  :root {
+    --spacing-section-desktop: 4rem;
+  }
+}

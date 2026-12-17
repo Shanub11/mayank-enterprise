@@ -1,0 +1,84 @@
+@import "./fonts.css";
+@import "tailwindcss";
+@import "./theme.css";
+
+/* Test files hold sample class strings, so their text must not reach the CSS. */
+@source not "../**/*.test.ts";
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  @media (min-width: 48rem) {
+    h2 {
+      font-size: var(--text-2xl);
+    }
+  }
+
+  p {
+    max-width: 70ch;
+  }
+
+  /* Focus: 2px rust ring with 2px offset on every surface. Never removed. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Specifications and quantities: tabular figures. */
+@utility spec-values {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,139 +1,114 @@
 # Design direction — Mayank Enterprise
 
-Status: PROVISIONAL until the logo is supplied. If the logo has brand colours, re-derive the palette from it and re-verify contrast. Do not change this file's direction on your own; propose changes in your report.
+Status: category-first restructure with a dark forest green, warm off-white and gold palette.
+Re-verify contrast with src/styles/contrast.test.ts when a token changes.
 
 ## 1. Subject, audience, job
-Subject: an industrial trader and distributor in GIDC, Vapi. Audience: procurement, engineering and maintenance staff at fabrication shops, EPC contractors, chemical, pharmaceutical, textile and paper units, often on a phone on site. Job of the page: find the item, confirm it is the right kind of item, add it to a list, send one enquiry.
+Subject: an industrial trader and distributor in GIDC, Vapi. Audience: procurement, engineering and
+maintenance staff at fabrication shops, EPC contractors, chemical, pharmaceutical, textile and
+paper units, often on a phone on site. Job of the page: find the item, confirm it is the right kind
+of item, add it to a list, send one enquiry.
 
 ## 2. Concept
-A well-run stockist's counter: plain, legible, specific. The visual vocabulary comes from the trade: painted machinery green, galvanised grey, stencil-yellow marking, the equipment schedule / material list. Spend boldness in two places only:
-1. The hero shows a typographic index of the whole range (the 14 categories, linked), so a visitor sees what is stocked in the first screen.
-2. The enquiry list is laid out like a material schedule (numbered rows, variant, quantity), mirroring the message that will be sent.
-Everything else stays quiet. Product photographs are the main visual interest.
+A well-run stockist's counter: plain, legible, specific. Dark forest green is the structural brand
+colour, warm off-white the page ground, white the cards, and gold the enquiry accent. The enquiry
+list is laid out like a material schedule (numbered rows, variant, quantity), mirroring the message
+that will be sent. Everything else stays quiet.
 
-## 3. Tokens (define once in src/styles as the Tailwind theme; components use only these)
-Colour (all values provisional; the contrast test in Day 1 must pass):
+## 3. Tokens (defined once in src/styles/theme.css; components use only these)
+Colour:
+
 | Token | Hex | Use |
 |---|---|---|
-| galvanised | #F2F3F1 | page background |
+| forest | #1F3D2B | primary: footer, buttons, links, focus ring on light |
+| forest-deep | #14291D | text on gold buttons |
+| cream | #FAF8F3 | page background, photo frame |
 | surface | #FFFFFF | cards, enquiry list rows, inputs |
-| plate | #E4E7E4 | behind product photos, quiet fills |
-| ink | #1D2824 | body text and headings |
-| muted | #56615C | secondary text |
-| machine | #1F3D35 | brand: header, footer, links, focus ring on light |
-| weld | #C8CEC9 | decorative dividers and card borders |
-| edge | #7C8781 | borders of inputs, buttons and other controls (needs 3:1 on surface) |
-| stencil | #E9B100 | primary enquiry actions ONLY; text on it is ink; focus ring on machine surfaces |
+| ink | #1C2520 | body text and headings |
+| muted | #55605A | secondary text |
+| line | #DAD8D0 | decorative dividers and card borders |
+| edge | #6F7B73 | borders of inputs, buttons and other controls (3:1 on surface) |
+| gold | #B8932F | enquiry actions, focus ring on forest surfaces |
+| tint | #E7F0E9 | quiet category placeholder background |
 
-Type (self-hosted with @fontsource, latin subset only; bundle only the weights used):
+All colours are flat solids, never gradients.
+
+Type: one self-hosted heading font, system stack for body and UI (no render-blocking requests).
 - Headings: Barlow Condensed 600 (h1 700). Sentence case. Line-height 1.1.
-- Body and UI: Public Sans 400, 500, 600. 16px base, line-height 1.55, measure at most 70 characters.
+- Body and UI: system sans stack. 16px base, line-height 1.55, measure at most 70 characters.
 - Specifications and quantities: font-variant-numeric: tabular-nums.
 - Scale (rem): 0.875, 1, 1.125, 1.375, 1.75, 2.25, 3. The h1 uses clamp between 2.25 and 3.5.
 
-Shape and depth: radii are two tokens, plate 2px (cards, image plates) and control 4px (buttons, inputs, chips). No pills. No shadows except one overlay shadow (0 8px 24px rgb(0 0 0 / 0.18)) on the lightbox. Borders do the structural work.
-Spacing: 4px base. Container max 1200px, gutters 16 / 24 / 32px. Section padding 56px mobile, 88px desktop. Breakpoints: Tailwind defaults.
-Focus: 3px solid machine with 2px offset on light surfaces; 3px solid stencil on machine surfaces. Never remove outlines.
+Shape and depth: radii are small: plate 3px (cards, image plates) and control 6px (buttons,
+inputs, chips). No pills. No shadows except one overlay shadow (0 8px 24px rgb(0 0 0 / 0.18)) on
+the lightbox. Borders do the structural work.
+Spacing: 4px base. Container max 1200px, gutters 16 / 24 / 32px. Section padding 56px mobile, 88px
+desktop. Breakpoints: Tailwind defaults.
+Focus: 3px solid forest with 2px offset on light surfaces; 3px solid gold on forest surfaces.
+Never remove outlines.
 
 ## 4. Layout rules
 - Left-aligned everywhere. No centred section headings or centred hero.
-- No stat bands, no rows of identical icon + title + text cards, no testimonial or logo walls.
-- Icons only where they carry function: enquiry list, WhatsApp, mail, menu, close, chevrons, copy, remove, check.
-- Section order: Header, Hero, Products, About, Contact, Footer. Products come right after the hero because finding a product is the visitor's job.
-
-Header (sticky, 56px, machine background, white text):
-```
-[Logo / Mayank Enterprise]     Products  About  Contact        [Enquiry list (2)]
-```
-The enquiry list button is stencil with ink text; on mobile it is the visible icon plus count, and the nav sits in a menu button. Count has an aria-live announcement.
-
-Hero (desktop two columns; mobile stacks headline, text, buttons, then the index):
-```
-+-------------------------------------------------------------------+
-| Headline (h1)                          Industrial hardware and piping
-| 2 to 3 sentences, from supplied          Industrial pipes and tubes
-| facts only                               Pipe fittings and flanges
-|                                          ...
-| [Browse products] [Start enquiry list]  Welding and machinery
-|                                          Welding electrodes
-|                                          ...
-+-------------------------------------------------------------------+
-```
-Each index line links to the catalogue with that category selected. Division names are plain bold text, not uppercase. No hero photograph unless the owner supplies one for this purpose; no gradient, stats or decorative graphic.
-
-Catalogue:
-```
-Products                          (h2)
-[All] Industrial hardware and piping: [chip][chip]...  Welding and machinery: [chip]...
-grid: 1 column below 640px, 2 columns from 640px, 3 columns from 1024px
-+---------------------+
-| photo plate (4:3)   |   plate background; object-fit decided when real photos arrive
-+---------------------+
-| Category (muted, small, sentence case)
-| Product name (h3, Barlow Condensed 1.375rem)
-| Short description, 2 lines max
-| View details          [Add to enquiry]
-+---------------------+
-```
-- Card border: 1px weld, radius plate. Hover/focus: border becomes edge. No lift, no shadow, no scale.
-- Add to enquiry: stencil button. After adding it becomes a quiet bordered state "In your enquiry list" with a check icon, plus a text button "Remove". Never creates duplicates. For quantityEnabled products the added state shows a quantity stepper.
-- Category chips: wrap on desktop; on mobile a horizontally scrollable row with the selected chip scrolled into view. Selected chip = machine background, white text, plus a check icon (not colour alone). Show a result count in text ("12 products") only if it comes from real data.
-- Add search only if the catalogue exceeds about 30 products. Decide after the data exists.
-
-Product detail view (replaces main content; h1 is the product name):
-```
-Back to products
-+---------------------+   Category
-| main photo (4:3)    |   Product name (h1)
-|                     |   Short description
-+---------------------+   Variant select (only if variants exist)
-| thumb thumb thumb   |   Quantity (only if quantityEnabled)
-+---------------------+   [Add to enquiry]  [Enquire about this product]
-                          Description
-                          Specifications (a dl; rows separated by weld lines)
-```
-- Gallery: scroll-snap strip for touch swipe, thumbnails, previous/next buttons with accessible names, arrow keys, a native <dialog> lightbox opened from the main photo. Only show controls that apply: a single photo shows no thumbnails or arrows, and no empty slots.
-- "Enquire about this product" opens a small choice of WhatsApp or email for that one product.
-- Mobile: main photo full width, thumbnails scroll horizontally, and a fixed bottom action bar carries Add to enquiry and Enquire, padded for the safe area and never covering content (add bottom padding to the view).
-
-Enquiry list view (h1 "Your enquiry list"):
-```
-Item   Product                 Variant          Quantity        
-1      [thumb] Name            [select]         [- 2 +]     Remove
-       Category
-2      ...
-Additional message (optional)  [textarea, labelled]
-[Enquire on WhatsApp]  [Enquire by email]  Copy enquiry text   Clear list
-Note: Your list is saved in this browser only. WhatsApp or your email app opens with this list written out; nothing is sent until you send it yourself.
-```
-- Numbering is correct here because it mirrors the numbered message. Rows are an ordered list; controls have visible labels; on mobile each row stacks with the thumbnail left.
-- Empty state: "Your enquiry list is empty." plus "Add products from the catalogue and send one enquiry for all of them." plus a link to the catalogue, plus the general-enquiry buttons.
-- No subtotal, tax, shipping, discount or payment text anywhere.
-- WhatsApp and email buttons are visually distinct from each other by icon and label, same weight, both outlined or both solid ink; stencil is reserved for "Add to enquiry" and the header enquiry button.
-
-About (left column: supplied overview as 2 short paragraphs; right column: two plain lists):
-- "Industries we serve": the supplied list, plain text.
-- "Strengths": the six supplied strengths as a plain definition-style list, in the supplied words. No icons, no numbers, no cards.
-
-Contact (two columns): left, address block, clickable phones (tel:), email (mailto:), GSTIN; right, the two general-enquiry buttons. No opening hours, no map unless supplied.
-
-Footer (machine background): name and tagline, one-sentence description from the brief facts, the three nav links, contact details, GSTIN, "© {current year} Mayank Enterprise". No extra columns.
+- No stat bands, no testimonial or logo walls, no heavy gradients or glass effects.
+- Icons only where they carry function: enquiry list, WhatsApp, mail, menu, close, chevrons, check,
+  and the category placeholder icons.
+- Homepage order: Header, Hero, trust strip, Categories, Featured products, Why choose us,
+  Industries we serve, enquiry CTA band, Contact, Footer. The homepage never lists all products.
+- Header: sticky, 56px, surface background, line bottom border, ink text. Logo and wordmark
+  "Mayank Enterprise" link home. Nav: Home, Products, Categories, Contact. Enquiry list button is
+  gold with dark green text and a live count. Mobile menu button has aria-expanded, closes on route
+  change and Escape.
+- Hero: compact; headline (h1), one line of supporting text, "Browse Products" and "Send Enquiry".
+- Trust strip: short plain list of the stated strengths, in the supplied words.
+- Category cards: four cards, 2x2 on mobile, 4 columns on desktop, each with name, one-line
+  description, product count and link to its category route.
+- Featured products: six products using the product card, plus "View all products".
+- Catalogue: one component on /products and every category route. Keyword search, main-category
+  filter on /products only, subcategory filter only when the scope has two or more subcategories,
+  "Showing X of Y products", Load More in steps of 12, reset filters, useful empty state.
+  Search and subcategory stay in URL query parameters. On mobile the filters sit in a collapsible
+  panel opened by a "Filters" button with the active filter count.
+- Product card: fixed 4:3 image area, contain-fit photo on off-white; when there is no image, a
+  quiet category placeholder with a Lucide icon and the subcategory label on a pale green tint.
+  No "Photo not yet available" box and no broken image. Text: subcategory, product name, short
+  description, "View details", gold "Add to enquiry".
+- Product detail, gallery and enquiry list work as before: full description, variants,
+  specifications, native dialog lightbox, add/remove enquiry, variant and quantity in the list.
+- Contact: address, both phone numbers (tel:), email (mailto), GSTIN, WhatsApp button, and a
+  labelled contact form that prepares a drafted enquiry without storing details.
+- Footer: forest background, surface text, gold focus ring, name, tagline, description, nav,
+  address, phones, email, GSTIN, copyright.
 
 ## 5. Motion
-No entrance animations, no scroll effects, no animated backgrounds. Motion only answers an action, 150ms or less, colour/border/opacity only: button state change, lightbox open, chip selection. Count changes need no animation, only the aria-live announcement. All transitions are removed under prefers-reduced-motion.
+No entrance animations, no scroll effects, no animated backgrounds. Motion only answers an action,
+150ms or less, colour/border/opacity only: button state change, lightbox open, chip selection.
+Count changes need no animation, only the aria-live announcement. All transitions are removed under
+prefers-reduced-motion.
 
 ## 6. Images
-Real supplied photographs only. Every image: width and height attributes, aspect-ratio box, descriptive alt, loading="lazy" except the first photo of a detail view. Never stretch. Missing image: show a plain plate with the product name; never a stock photo.
+Real supplied photographs only. Every image: width and height attributes, fixed aspect-ratio box,
+descriptive alt, loading="lazy" below the fold. Never stretch or distort: use object-contain in the
+4:3 frame. Missing image, or an image that fails to load: show the quiet category placeholder.
+Never a stock photo.
 
 ## 7. Copy rules
-- Sentence case, active voice, plain verbs, specific over clever. Facts only from docs/PROJECT_BRIEF.md.
-- The UI word is "enquiry list" everywhere (not cart, basket, order, checkout). Buttons say what happens: "Add to enquiry", "View details", "Enquire on WhatsApp", "Enquire by email", "Copy enquiry text", "Remove", "Clear list". Never "Submit".
-- An action keeps its name through the flow: "Add to enquiry" leads to "Added to your enquiry list"; "Remove" leads to "Removed from your enquiry list"; "Copy enquiry text" leads to "Enquiry text copied".
+- Sentence case, active voice, plain verbs, specific over clever. Only supplied facts and the
+  allowed copy list.
+- The UI word is "enquiry list" everywhere (not cart, basket, order, checkout). Buttons say what
+  happens: "Add to enquiry", "View details", "Enquire on WhatsApp", "Enquire by email",
+  "Copy enquiry text", "Remove", "Clear list". Never "Submit".
+- An action keeps its name through the flow: "Add to enquiry" leads to "Added to your enquiry
+  list"; "Remove" leads to "Removed from your enquiry list"; "Copy enquiry text" leads to "Enquiry
+  text copied".
 - Errors and empty states say what happened and what to do, without apology or mood.
-- Headline direction (owner to confirm): name the range and the place, for example "Industrial piping, valves, welding supplies and safety equipment from GIDC, Vapi". The tagline appears in the header area or footer, not as the hero headline. Do not promise response times, savings, quality guarantees or anything not supplied.
+- Do not promise response times, savings, quality guarantees, certifications or anything not
+  supplied.
 
-## 8. Do not use (generic patterns this project rejects)
-Warm cream background with serif display and terracotta accent; near-black background with a neon accent; newspaper-style dense columns and hairline-rule layouts; identical rounded cards with the same soft shadow; one border radius on everything; gradient washes or glass effects; tracked-out ALL-CAPS labels above headings or any uppercase labels; eyebrows above every heading; labels joined with middle dots or "WORD — fragment" labels; arrows appended to button or link text; monospace data labels; one word of a headline in a different colour or italic; numbered markers on content that is not a sequence; fade-and-slide-up reveals; hover animation on every card; emoji; decorative icons; fake statistics.
+## 8. Do not use
+Gradients, glassmorphism, blur, glow, decorative blobs, parallax, uppercase labels, centred text,
+identified default palette colours, ad-hoc hex values, heavy shadows, pills, decorative icons,
+fake statistics, emoji, entrance animations, scale or rotate effects.
 
 ## 9. Self-critique before reporting
-After building any UI phase, review it at 320, 390, 768 and 1440px (screenshots if your tool can take them). Ask: would this look identical on an unrelated business site? Remove one decoration. Check every colour pair against the contrast test and every control by keyboard.
+Review any UI change at 320 to 1440px. Check every colour pair against the contrast test and every
+control by keyboard.
