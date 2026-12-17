@@ -1,11 +1,8 @@
 import { NotFoundNotice } from "../components/ui/NotFoundNotice";
 import { usePageMeta } from "../hooks/usePageMeta";
-
-const TITLE = "Page not found — Mayank Enterprise";
-const DESCRIPTION =
-  "This page does not exist. Return to the Mayank Enterprise home page or product list.";
+import { NOT_FOUND_META } from "../lib/pageMeta";
 
 export function NotFoundPage() {
-  usePageMeta(TITLE, DESCRIPTION);
+  usePageMeta(NOT_FOUND_META);
   return <NotFoundNotice kind="page" />;
 }

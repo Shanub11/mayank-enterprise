@@ -14,6 +14,13 @@ export interface Business {
   tagline: string;
   proprietor: string;
   businessType: string;
+  address: {
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    postalCode: string;
+    addressCountry: string;
+  };
   addressLines: readonly string[];
   gstin: string;
   email: string;
@@ -29,6 +36,13 @@ export const business: Business = {
   tagline: "Powering Businesses with Innovation",
   proprietor: "Mayank Pandey",
   businessType: "Industrial Trader and Distributor",
+  address: {
+    streetAddress: "DN Complex, Shop No. 1, J Type, Near Mother Teresa High School, GIDC",
+    addressLocality: "Vapi",
+    addressRegion: "Gujarat",
+    postalCode: "396191",
+    addressCountry: "IN",
+  },
   addressLines: [
     "DN Complex, Shop No. 1, J Type",
     "Near Mother Teresa High School",
@@ -42,7 +56,7 @@ export const business: Business = {
     { label: "Mobile 2", number: "+91 9106327592" },
   ],
   whatsappNumber: "919327319695",
-  // TODO(confirm): production domain; replace example.com in sitemap.xml and robots.txt
+  // TODO(confirm): production domain; set this before launch.
   siteUrl: "",
 };
 
