@@ -7,13 +7,10 @@ import { Hero } from "../components/sections/Hero";
 import { IndustriesServed } from "../components/sections/IndustriesServed";
 import { WhyChooseUs } from "../components/sections/WhyChooseUs";
 import { usePageMeta } from "../hooks/usePageMeta";
-
-const TITLE = "Mayank Enterprise — Industrial Trader and Distributor, GIDC Vapi";
-const DESCRIPTION =
-  "Mayank Enterprise is an industrial trader and distributor in GIDC, Vapi, Gujarat. We supply industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE.";
+import { HOME_META } from "../lib/pageMeta";
 
 export function HomePage() {
-  usePageMeta(TITLE, DESCRIPTION);
+  usePageMeta(HOME_META);
   return (
     <>
       <Hero />
