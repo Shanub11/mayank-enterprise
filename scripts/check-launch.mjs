@@ -31,7 +31,7 @@ for (const directory of [publicDir, distDir]) {
     check(`No example.com in ${directory === publicDir ? "public" : "dist"}`, false, "directory missing");
     continue;
   }
-  const matches = allFiles(directory).filter((path) =>
+  const matches = [...allFiles(directory)].filter((path) =>
     readFileSync(path, "utf8").includes("example.com"),
   );
   check(
