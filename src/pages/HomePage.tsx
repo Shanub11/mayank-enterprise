@@ -1,7 +1,7 @@
+import { BrandsStrip } from "../components/sections/BrandsStrip";
 import { CategoryCards } from "../components/sections/CategoryCards";
 import { Contact } from "../components/sections/Contact";
 import { EnquiryCta } from "../components/sections/EnquiryCta";
-import { FactsStrip } from "../components/sections/FactsStrip";
 import { FeaturedProducts } from "../components/sections/FeaturedProducts";
 import { Hero } from "../components/sections/Hero";
 import { IndustriesServed } from "../components/sections/IndustriesServed";
@@ -14,7 +14,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <FactsStrip />
+      <BrandsStrip />
       <CategoryCards />
       <FeaturedProducts />
       <WhyChooseUs />

@@ -11,7 +11,7 @@ import {
 
 describe("catalogue helpers", () => {
   it("finds a main category by slug", () => {
-    expect(getProductCategory("power-tools")?.name).toBe("Power Tools");
+    expect(getProductCategory("machines-and-equipment")?.name).toBe("Machines and Equipment");
     expect(getProductCategory("no-such-category")).toBeUndefined();
   });
 
@@ -19,7 +19,7 @@ describe("catalogue helpers", () => {
     expect(getSubcategories("safety-accessories").map((category) => category.id)).toEqual([
       "personal-protective-equipment-ppe",
     ]);
-    expect(getSubcategories("power-tools").map((category) => category.id)).toEqual([
+    expect(getSubcategories("machines-and-equipment").map((category) => category.id)).toEqual([
       "welding-machines",
       "welding-automation-and-productivity-equipment",
       "cutting-equipment-and-gas-systems",
@@ -30,7 +30,7 @@ describe("catalogue helpers", () => {
 
   it("returns only the products of one main category", () => {
     expect(getProductsByCategory(products, "safety-accessories")).toHaveLength(3);
-    expect(getProductsByCategory(products, "power-tools")).toHaveLength(9);
+    expect(getProductsByCategory(products, "machines-and-equipment")).toHaveLength(9);
     expect(getProductsByCategory(products, "industrial-hardware")).toHaveLength(20);
     expect(getProductsByCategory(products, "welding-consumables")).toHaveLength(9);
   });
@@ -45,13 +45,13 @@ describe("catalogue helpers", () => {
     expect(counts).toEqual({
       "industrial-hardware": 2,
       "welding-consumables": 2,
-      "power-tools": 1,
+      "machines-and-equipment": 1,
       "safety-accessories": 1,
     });
   });
 
   it("finds a catalogue category by id", () => {
-    expect(getCategory("welding-machines")?.category).toBe("power-tools");
+    expect(getCategory("welding-machines")?.category).toBe("machines-and-equipment");
   });
 
   it("passes the catalogue validation", () => {

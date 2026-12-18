@@ -7,9 +7,15 @@ export interface NavItem {
 }
 
 export interface HeroContent {
-  // TODO(confirm): owner to approve the headline
   headline: string;
   text: string;
+}
+
+export interface BrandGroup {
+  label: string;
+  names: readonly string[];
+  /** Short qualifier shown after the name, in muted text. */
+  note?: string;
 }
 
 export interface HeroImage {
@@ -23,6 +29,8 @@ export interface HeroImage {
 }
 
 export interface Site {
+  /** Short business type line, used as the hero eyebrow and the header subline. */
+  descriptor: string;
   navigation: readonly NavItem[];
   /** Footer quick links: existing pages and sections only. */
   footerQuickLinks: readonly NavItem[];
@@ -36,7 +44,21 @@ export interface Site {
   strengths: readonly string[];
 }
 
+// TODO(confirm): owner must confirm he may name these brands, and whether "stockist" or "authorised dealer" is the right wording (see _source/catalogue/CONFIRM.md item 3).
+export const brandGroups: readonly BrandGroup[] = [
+  {
+    label: "Pipes",
+    names: ["Tata Pipes", "Jindal Pipes Ltd.", "Surya Pipes", "M.S.L Industries", "Asian Pipes"],
+  },
+  {
+    label: "Valves",
+    names: ["Zoloto Valves Ltd."],
+    note: "stockist",
+  },
+];
+
 export const site: Site = {
+  descriptor: "Industrial trader and distributor",
   navigation: [
     { label: "Home", to: "/" },
     { label: "Products", to: "/products" },
@@ -59,11 +81,10 @@ export const site: Site = {
     objectPosition: "42% 50%",
   },
   footerDescription:
-    "Industrial trader and distributor of piping, valves, structural steel, fasteners, welding supplies, abrasives and safety equipment in GIDC, Vapi.",
+    "Industrial trader and distributor of piping, valves, structural steel, fasteners, welding supplies, abrasives and safety equipment.",
   hero: {
-    headline:
-      "Industrial piping, valves, welding supplies and safety equipment from GIDC, Vapi",
-    text: "Industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE.",
+    headline: "Industrial piping, valves, welding supplies and safety equipment",
+    text: "Trader and distributor of piping, valves, structural steel, fasteners, welding consumables, machinery and safety equipment for fabrication, process and construction industries. Send your bill of materials for a quotation.",
   },
   industriesServed: [
     "Fabrication shops",
@@ -76,11 +97,8 @@ export const site: Site = {
     "EPC contractors",
     "Infrastructure projects",
   ],
-  // TODO(confirm): owner to explain "quality authentication" and "applicable industrial standards"; the words are used as supplied.
   strengths: [
     "Genuine materials",
-    "Quality authentication",
-    "Applicable industrial standards",
     "Competitive pricing",
     "Manufacturer sourcing",
     "Timely dispatch",

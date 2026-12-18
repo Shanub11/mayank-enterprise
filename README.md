@@ -10,12 +10,12 @@ customer sends it.
 
 | Path | Page |
 |---|---|
-| `/` | Home: hero, trust strip, categories, featured products, strengths, industries, enquiry band, contact |
+| `/` | Home: hero, brands strip, categories, featured products, strengths, industries, enquiry band, contact |
 | `/products` | Full catalogue with search, main category and subcategory filters |
 | `/products/industrial-hardware` | Industrial Hardware catalogue |
 | `/products/welding-consumables` | Welding Consumables catalogue |
 | `/products/safety-accessories` | Safety Accessories catalogue |
-| `/products/power-tools` | Power Tools catalogue |
+| `/products/machines-and-equipment` | Machines and Equipment catalogue |
 | `/product/:slug` | Product detail with gallery, variants and specifications |
 | `/enquiry` | Enquiry list and drafted WhatsApp/email enquiry |
 

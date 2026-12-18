@@ -12,7 +12,7 @@ export const CATEGORY_ICONS: Record<ProductCategorySlug, LucideIcon> = {
   "industrial-hardware": Wrench,
   "welding-consumables": Flame,
   "safety-accessories": HardHat,
-  "power-tools": Zap,
+  "machines-and-equipment": Zap,
 };
 
 /** The quiet category placeholder shown when a product has no photo. */

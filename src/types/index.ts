@@ -2,7 +2,7 @@ export type ProductCategorySlug =
   | "industrial-hardware"
   | "welding-consumables"
   | "safety-accessories"
-  | "power-tools";
+  | "machines-and-equipment";
 
 export interface CategoryImage {
   src: string;

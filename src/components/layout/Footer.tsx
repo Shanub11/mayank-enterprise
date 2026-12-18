@@ -33,7 +33,6 @@ export function Footer() {
               <h2 className={headingClass}>{business.name}</h2>
             </div>
             <p className={`mt-3 ${bodyTextClass}`}>{business.tagline}</p>
-            <p className={`mt-2 ${bodyTextClass}`}>GIDC, Vapi, Gujarat</p>
             <p className={`mt-2 ${bodyTextClass}`}>
               GSTIN: <span className="spec-values">{business.gstin}</span>
             </p>

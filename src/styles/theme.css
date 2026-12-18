@@ -54,7 +54,6 @@
   --text-2xl: 1.625rem;
   --text-3xl: 2rem;
   --text-h1: clamp(1.875rem, 1.25rem + 1.5625vw, 2.375rem);
-  --text-stat: 1.25rem;
 
   /* Line heights */
   --leading-heading: 1.15;

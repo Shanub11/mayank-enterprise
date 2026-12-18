@@ -8,15 +8,15 @@ export interface PageMeta {
 }
 
 export const HOME_META: PageMeta = {
-  title: "Mayank Enterprise | Industrial Supplies in Vapi",
+  title: "Mayank Enterprise | Industrial Piping and Welding Supplies",
   description:
-    "Mayank Enterprise supplies piping, valves, steel, fasteners, welding supplies, machinery, automation, tools, abrasives and PPE in GIDC, Vapi, Gujarat.",
+    "Trader and distributor of industrial piping, valves, structural steel, fasteners, welding supplies, machinery and PPE. Send your enquiry by WhatsApp or email.",
 };
 
 export const PRODUCTS_META: PageMeta = {
   title: "Products | Mayank Enterprise",
   description:
-    "Browse industrial hardware, welding consumables, safety accessories and power tools supplied by Mayank Enterprise in GIDC, Vapi.",
+    "Browse industrial hardware, welding consumables, safety accessories and machines and equipment supplied by Mayank Enterprise.",
 };
 
 export const ENQUIRY_META: PageMeta = {

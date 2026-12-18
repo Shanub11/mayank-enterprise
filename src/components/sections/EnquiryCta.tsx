@@ -22,7 +22,7 @@ export function EnquiryCta() {
             Send one enquiry for all your items
           </h2>
           <p className="mt-2 text-base leading-ui text-footer-muted">
-            Add products to your enquiry list and send one message by WhatsApp or email.
+            Add products to your enquiry list and send them to us in one message by WhatsApp or email.
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">

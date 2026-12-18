@@ -1,20 +1,10 @@
-import {
-  ClipboardCheck,
-  Factory,
-  PackageCheck,
-  SlidersHorizontal,
-  Tag,
-  Truck,
-} from "lucide-react";
+import { Factory, PackageCheck, Tag, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { site } from "../../config/site";
 import { SectionHeader } from "./SectionHeader";
 
-// TODO(confirm): owner to explain "quality authentication" and "applicable industrial standards" (see src/config/site.ts).
 const STRENGTH_ICONS: Record<string, LucideIcon> = {
   "Genuine materials": PackageCheck,
-  "Quality authentication": ClipboardCheck,
-  "Applicable industrial standards": SlidersHorizontal,
   "Competitive pricing": Tag,
   "Manufacturer sourcing": Factory,
   "Timely dispatch": Truck,

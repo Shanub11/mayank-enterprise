@@ -1,3 +1,4 @@
+import { brandGroups } from "../config/site";
 import { categories } from "./categories";
 import type { Product } from "../types";
 
@@ -59,13 +60,19 @@ function entry(
     };
 }
 
-// TODO(confirm): the owner must confirm he may name these brands, and whether the
-// right wording is "stockist" or "authorised dealer". Asian Pipes appears only in
-// the first-page brand list and the brand strip, not in the product line itself.
-const pipeBrands = "Tata Pipes, Jindal Pipes Ltd., Surya Pipes, M.S.L Industries, Asian Pipes";
+// Brand names come from src/config/site.ts so the brands strip and the product
+// specifications always show the same list.
+function brandNames(label: string): readonly string[] {
+    const group = brandGroups.find((item) => item.label === label);
+    if (!group) {
+        throw new Error(`Missing brand group "${label}" in src/config/site.ts`);
+    }
+    return group.names;
+}
 
 // TODO(confirm): the catalogue lists Zoloto Valves Ltd. for the valve range as a whole.
-const valveBrand = { label: "Brand", value: "Zoloto Valves Ltd." };
+const pipeBrands = brandNames("Pipes").join(", ");
+const valveBrand = { label: "Brand", value: brandNames("Valves").join(", ") };
 
 export const products: readonly Product[] = [
     // ---- Welding electrodes -------------------------------------------------

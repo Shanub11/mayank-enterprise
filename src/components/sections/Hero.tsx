@@ -65,6 +65,7 @@ export function Hero() {
     >
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
         <div className="min-w-0 lg:col-span-6">
+          <p className="mb-2 text-sm leading-ui text-muted">{site.descriptor}</p>
           <h1 id="hero-heading" tabIndex={-1}>
             {site.hero.headline}
           </h1>

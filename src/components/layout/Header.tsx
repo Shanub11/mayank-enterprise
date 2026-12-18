@@ -20,7 +20,7 @@ function isNavActive(pathname: string, hash: string, to: string): boolean {
 }
 
 const desktopLinkClass =
-  "inline-flex min-h-11 items-center px-3 text-ui transition-colors duration-150";
+  "inline-flex min-h-11 items-center px-2 text-ui transition-colors duration-150 lg:px-3";
 const activeLinkClass = "text-ink underline decoration-navy decoration-2 underline-offset-8";
 const idleLinkClass = "text-muted hover:text-ink";
 
@@ -48,7 +48,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-surface text-ink">
-      <div className="mx-auto grid h-16 max-w-page grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-gutter-sm md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-4">
+      <div className="mx-auto grid h-16 max-w-page grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-gutter-sm md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4">
         {/* The logo is decorative here: the wordmark beside it names the link. */}
         <Link
           to="/"
@@ -61,11 +61,11 @@ export function Header() {
             <img src={logoUrl} alt="" width={133} height={120} className="size-full object-contain" />
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate text-lg font-semibold leading-tight">
+            <span className="truncate text-lg font-semibold leading-tight md:overflow-visible">
               Mayank Enterprise
             </span>
-            <span className="hidden text-xs leading-tight text-muted sm:block">
-              GIDC, Vapi, Gujarat
+            <span className="hidden truncate text-xs leading-tight text-muted sm:block md:hidden lg:block">
+              {site.descriptor}
             </span>
           </span>
         </Link>
@@ -136,11 +136,10 @@ export function Header() {
               to={item.to}
               aria-current={active ? "page" : undefined}
               onClick={() => setOpenRoute(null)}
-              className={`flex min-h-11 items-center text-ui font-medium transition-colors duration-150 ${
-                active
+              className={`flex min-h-11 items-center text-ui font-medium transition-colors duration-150 ${active
                   ? "text-ink underline decoration-navy decoration-2 underline-offset-4"
                   : idleLinkClass
-              }`}
+                }`}
             >
               {item.label}
             </Link>

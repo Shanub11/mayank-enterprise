@@ -20,7 +20,11 @@ export function Contact() {
       aria-labelledby="contact-heading"
       className="mx-auto max-w-page scroll-mt-20 px-gutter-sm py-section-mobile md:py-section-desktop"
     >
-      <SectionHeader headingId="contact-heading" title="Contact" />
+      <SectionHeader
+        headingId="contact-heading"
+        title="Contact"
+        description="For quotations, send your product list or bill of materials by WhatsApp or email."
+      />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <address className="not-italic">

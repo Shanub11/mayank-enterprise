@@ -117,7 +117,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
         description={
           presetCategory
             ? presetCategory.description
-            : "Industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE."
+            : "Browse the range by category or search for a product, then add items to your enquiry list."
         }
         meta={
           presetCategory
