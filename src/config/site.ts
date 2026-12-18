@@ -11,6 +11,16 @@ export interface HeroContent {
   text: string;
 }
 
+export interface Strength {
+  title: string;
+  detail: string;
+}
+
+export interface Industry {
+  name: string;
+  supplies: string;
+}
+
 export interface BrandGroup {
   label: string;
   names: readonly string[];
@@ -40,8 +50,8 @@ export interface Site {
   /** One sentence, built only from facts in docs/PROJECT_BRIEF.md section 1. */
   footerDescription: string;
   hero: HeroContent;
-  industriesServed: readonly string[];
-  strengths: readonly string[];
+  industriesServed: readonly Industry[];
+  strengths: readonly Strength[];
 }
 
 // TODO(confirm): owner must confirm he may name these brands, and whether "stockist" or "authorised dealer" is the right wording (see _source/catalogue/CONFIRM.md item 3).
@@ -86,21 +96,47 @@ export const site: Site = {
     headline: "Industrial piping, valves, welding supplies and safety equipment",
     text: "Trader and distributor of piping, valves, structural steel, fasteners, welding consumables, machinery and safety equipment for fabrication, process and construction industries. Send your bill of materials for a quotation.",
   },
+  // TODO(confirm): supply lines are taken from the industry descriptions in the two catalogues; owner to approve.
   industriesServed: [
-    "Fabrication shops",
-    "Heavy engineering",
-    "Paper mills",
-    "Polymer manufacturing",
-    "Chemical and petrochemical industries",
-    "Pharmaceutical units",
-    "Textiles",
-    "EPC contractors",
-    "Infrastructure projects",
+    { name: "Fabrication shops", supplies: "Welding consumables, machines, tools and PPE" },
+    { name: "Heavy engineering", supplies: "Vessels, structural and machine framing" },
+    {
+      name: "Paper mills",
+      supplies:
+        "Pulp lines, steam and water piping, with maintenance welding, cutting and workshop tools",
+    },
+    {
+      name: "Polymer manufacturing",
+      supplies:
+        "PP, HDPE and PVC process lines, with machine tooling, grinding and surface finishing",
+    },
+    {
+      name: "Chemical and petrochemical industries",
+      supplies: "Fluid handling and process lines, stainless steel welding and PPE",
+    },
+    { name: "Pharmaceutical units", supplies: "SS 304 and 316 pipelines and valves" },
+    { name: "Textiles and dyeing units", supplies: "Hot water, effluent and high-temperature piping" },
+    { name: "EPC contractors", supplies: "Turnkey pipelines and heavy structural framing" },
+    { name: "Infrastructure projects", supplies: "Site welding, gas cutting and fall protection" },
   ],
+  // TODO(confirm): details are paraphrased from the catalogues; owner to approve.
   strengths: [
-    "Genuine materials",
-    "Competitive pricing",
-    "Manufacturer sourcing",
-    "Timely dispatch",
+    {
+      title: "Genuine materials",
+      detail:
+        "Authentic products for industrial use, with piping and valves supplied under the brand names shown above.",
+    },
+    {
+      title: "Competitive pricing",
+      detail: "Send your product list or bill of materials and ask for a quotation.",
+    },
+    {
+      title: "Manufacturer sourcing",
+      detail: "Material is sourced from manufacturers and supplied to end-user industries.",
+    },
+    {
+      title: "Timely dispatch",
+      detail: "Prompt dispatch to plants, workshops and project sites.",
+    },
   ],
 };
