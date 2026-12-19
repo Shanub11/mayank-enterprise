@@ -65,6 +65,12 @@ npm run preview
 
 The static output goes to `dist/`.
 
+## Hero photo
+
+No hero photo is set yet; the hero stays text-only.
+To add one, put the WebP file in `public/images/`, then set `site.heroImage` in `src/config/site.ts` with its path, width and height.
+Alt text is required in `heroImage.alt`.
+
 ## Hosting
 
 - Vercel: `vercel.json` rewrites every path to `/index.html`.

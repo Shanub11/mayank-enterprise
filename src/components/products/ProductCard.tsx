@@ -3,11 +3,12 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useEnquiry } from "../../state/EnquiryContext";
 import type { Product } from "../../types";
+import { buttonClass } from "../ui/Button";
 import { ProductImage } from "./ProductImage";
 import { QuantityStepper } from "./QuantityStepper";
 
 const compactHeight = "h-11 pointer-fine:h-9";
-const addButtonClass = `inline-flex ${compactHeight} items-center rounded-control bg-rust px-2.5 text-sm font-medium text-surface transition-colors duration-150 hover:bg-rust-dark`;
+const addButtonClass = buttonClass("primary", { compact: true });
 const quietButtonClass = `inline-flex ${compactHeight} items-center text-sm font-medium text-navy underline underline-offset-2`;
 const cardClass =
   "rounded-plate border border-line bg-surface transition-colors duration-150 hover:border-navy focus-within:border-navy";

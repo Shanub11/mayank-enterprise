@@ -5,6 +5,7 @@ import { resolveEnquiryItems } from "../../lib/enquiry";
 import { useEnquiry } from "../../state/EnquiryContext";
 import type { EnquiryItem, Product } from "../../types";
 import { ProductImage } from "../products/ProductImage";
+import { buttonClass } from "../ui/Button";
 import { QuantityStepper } from "../products/QuantityStepper";
 import { PageHeader } from "../ui/PageHeader";
 import { EnquiryActions } from "./EnquiryActions";
@@ -120,7 +121,7 @@ export function EnquiryView() {
           <p className="mt-4">
             <Link
               to="/products"
-              className="inline-flex min-h-11 items-center rounded-control bg-navy px-5 text-ui font-medium text-surface transition-colors duration-150 hover:bg-navy-light"
+              className={buttonClass("primary")}
             >
               Browse products
             </Link>
@@ -184,7 +185,7 @@ export function EnquiryView() {
                         clear();
                         setConfirmingClear(false);
                       }}
-                      className="inline-flex min-h-11 flex-1 items-center justify-center rounded-control bg-rust px-4 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark"
+                      className={buttonClass("primary", { className: "flex-1" })}
                     >
                       Confirm clear
                     </button>
@@ -194,7 +195,7 @@ export function EnquiryView() {
                         setConfirmingClear(false);
                         requestAnimationFrame(() => clearButtonRef.current?.focus());
                       }}
-                      className="inline-flex min-h-11 flex-1 items-center justify-center rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink"
+                      className={buttonClass("secondary", { className: "flex-1" })}
                     >
                       Cancel
                     </button>
@@ -205,7 +206,7 @@ export function EnquiryView() {
                   ref={clearButtonRef}
                   type="button"
                   onClick={() => setConfirmingClear(true)}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink"
+                  className={buttonClass("secondary", { className: "w-full" })}
                 >
                   Clear list
                 </button>

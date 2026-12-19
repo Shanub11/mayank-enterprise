@@ -28,25 +28,15 @@ export interface BrandGroup {
   note?: string;
 }
 
-export interface HeroImage {
-  /** Base path without suffix: renders -800/1200/1600.webp and -1200.jpg fallback. */
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  /** CSS object-position for keeping the subject in frame when cropped. */
-  objectPosition: string;
-}
-
 export interface Site {
   /** Short business type line, used as the hero eyebrow and the header subline. */
   descriptor: string;
   navigation: readonly NavItem[];
   /** Footer quick links: existing pages and sections only. */
   footerQuickLinks: readonly NavItem[];
-  /** Hero photograph. Falls back to the navy category panel if empty or failed. */
-  // TODO(confirm): add cover-800.webp, cover-1200.webp, cover-1600.webp and cover-1200.jpg under public/images/.
-  heroImage?: HeroImage;
+  /** Optional hero photograph. The hero stays text-only while this is unset. */
+  // Set when real photos exist: a landscape photo of the owner's stock, about 1600x1000, WebP, under 150 KB.
+  heroImage?: { src: string; alt: string; width: number; height: number };
   /** One sentence, built only from facts in docs/PROJECT_BRIEF.md section 1. */
   footerDescription: string;
   hero: HeroContent;
@@ -83,13 +73,6 @@ export const site: Site = {
     { label: "Contact", to: "/#contact" },
     { label: "Enquiry list", to: "/enquiry" },
   ],
-  heroImage: {
-    src: "/images/cover",
-    alt: "Welder working on industrial pipework",
-    width: 1600,
-    height: 899,
-    objectPosition: "42% 50%",
-  },
   footerDescription:
     "Industrial trader and distributor of piping, valves, structural steel, fasteners, welding supplies, abrasives and safety equipment.",
   hero: {

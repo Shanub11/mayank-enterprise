@@ -6,13 +6,12 @@ import { useEnquiry } from "../../state/EnquiryContext";
 import type { EnquiryLineItem, Product } from "../../types";
 import { EnquiryActions } from "../enquiry/EnquiryActions";
 import { PageHeader } from "../ui/PageHeader";
+import { buttonClass } from "../ui/Button";
 import { ProductGallery } from "./ProductGallery";
 import { QuantityStepper } from "./QuantityStepper";
 
-const addClass =
-  "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-rust px-4 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark sm:w-auto";
-const quietClass =
-  "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink sm:w-auto";
+const addClass = buttonClass("primary", { className: "w-full sm:w-auto" });
+const quietClass = buttonClass("secondary", { className: "w-full sm:w-auto" });
 
 export function ProductView({ product }: { product: Product }) {
   const { items, add, remove, setVariant, setQuantity } = useEnquiry();

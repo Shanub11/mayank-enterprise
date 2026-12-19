@@ -3,6 +3,7 @@ import { business, formatPhoneNumber } from "../../config/business";
 import { buildGeneralEnquiryText, buildMailtoHref, buildWhatsAppUrl } from "../../lib/enquiry";
 import { telHref } from "../../lib/utils";
 import { ContactForm } from "../enquiry/ContactForm";
+import { buttonClass } from "../ui/Button";
 import { SectionHeader } from "./SectionHeader";
 
 const contactLinkClass =
@@ -70,7 +71,7 @@ export function Contact() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-control bg-rust px-5 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark"
+                className={buttonClass("primary")}
               >
                 <MessageCircle aria-hidden="true" className="size-4" />
                 Enquire on WhatsApp

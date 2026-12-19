@@ -49,7 +49,7 @@ const imageReferences = [
 let allImagesExist = true;
 const missingImages = [];
 for (const reference of imageReferences) {
-  const paths = imageCandidates(reference, site.heroImage?.src === reference);
+  const paths = imageCandidates(reference);
   if (!paths.some(existsSync)) {
     allImagesExist = false;
     missingImages.push(reference);
@@ -94,13 +94,8 @@ function* allFiles(directory) {
   }
 }
 
-function imageCandidates(reference, isHero) {
+function imageCandidates(reference) {
   const relativePath = reference.replace(/^\/+/, "");
   const direct = resolve(publicDir, relativePath);
-  if (isHero) {
-    return ["-800.webp", "-1200.webp", "-1600.webp", "-1200.jpg"].map((suffix) =>
-      resolve(`${direct}${suffix}`),
-    );
-  }
   return [direct, resolve(root, relativePath)];
 }

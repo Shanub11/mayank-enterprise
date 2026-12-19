@@ -7,6 +7,7 @@ import { getSubcategories } from "../../lib/catalogue";
 import type { Product, ProductCategory, ProductCategorySlug } from "../../types";
 import { ProductCard } from "../products/ProductCard";
 import { SearchField } from "../products/SearchField";
+import { buttonClass } from "../ui/Button";
 import { PageHeader } from "../ui/PageHeader";
 import { SubcategorySelect } from "./SubcategorySelect";
 
@@ -148,7 +149,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
             aria-expanded={filtersOpen}
             aria-controls={panelId}
             onClick={() => setFiltersOpen((open) => !open)}
-            className="inline-flex min-h-11 items-center gap-2 self-start rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-navy md:hidden"
+            className={buttonClass("secondary", { className: "self-start md:hidden" })}
           >
             Filters
             {activeFilterCount > 0 && (
@@ -233,7 +234,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
               <button
                 type="button"
                 onClick={() => setLimitState({ key: filterKey, limit: limit + PAGE_SIZE })}
-                className="inline-flex h-11 items-center rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-navy pointer-fine:h-9"
+                className={buttonClass("secondary")}
               >
                 Load more products
               </button>
@@ -249,7 +250,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 inline-flex min-h-11 items-center rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink"
+              className={buttonClass("secondary", { className: "mt-4" })}
             >
               Reset filters
             </button>

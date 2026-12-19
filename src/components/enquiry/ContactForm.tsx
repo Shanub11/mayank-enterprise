@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
+import { buttonClass } from "../ui/Button";
 import { EnquiryActions } from "./EnquiryActions";
 
 const inputClass =
@@ -83,7 +84,7 @@ export function ContactForm() {
         </div>
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center rounded-control bg-rust px-5 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark"
+          className={buttonClass("primary")}
         >
           Prepare enquiry
         </button>

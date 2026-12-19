@@ -9,6 +9,7 @@ import {
   buildGeneralEnquiryText,
 } from "../../lib/enquiry";
 import type { EnquiryLineItem } from "../../types";
+import { buttonClass } from "../ui/Button";
 
 type EnquiryActionsProps = { showCopy?: boolean; layout?: "inline" | "stacked" } & (
   | { kind: "general"; customerMessage?: string }
@@ -22,10 +23,8 @@ interface CopyResult {
   text: string;
 }
 
-const primaryClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-rust px-4 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark";
-const quietClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink";
+const primaryClass = buttonClass("primary");
+const quietClass = buttonClass("secondary");
 const plainLinkClass =
   "inline-flex min-h-11 items-center text-ui font-medium text-navy underline underline-offset-2";
 

@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
+import { buttonClass } from "./Button";
 import { PageHeader } from "./PageHeader";
 
-const primaryClass =
-  "inline-flex min-h-11 items-center rounded-control bg-navy px-5 text-ui font-medium text-surface transition-colors duration-150 hover:bg-navy-light";
-const secondaryClass =
-  "inline-flex min-h-11 items-center rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink";
+const primaryClass = buttonClass("primary");
+const secondaryClass = buttonClass("secondary");
 
 /**
  * Shown when a route or product slug does not resolve. Both cases lead back

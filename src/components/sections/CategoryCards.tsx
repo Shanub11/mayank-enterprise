@@ -42,24 +42,26 @@ export function CategoryCards() {
     >
       <SectionHeader headingId="categories-heading" title="Categories" />
       <ul className="grid list-none grid-cols-2 gap-px overflow-hidden rounded-plate border border-line bg-line p-0 lg:grid-cols-4">
-        {productCategories.map((category) => (
-          <li key={category.slug} className="flex bg-cream">
-            <Link
-              to={`/products/${category.slug}`}
-              className="group flex h-full w-full flex-col bg-cream transition-colors duration-150 hover:bg-surface"
-            >
-              <CategoryTileMedia category={category} />
-              <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-                <h3 className="break-words font-heading text-lg font-semibold leading-heading text-ink underline-offset-2 group-hover:underline">
-                  {category.name}
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  {category.description}
-                </p>
-              </div>
-            </Link>
-          </li>
-        ))}
+        {productCategories.map((category) => {
+          return (
+            <li key={category.slug} className="flex bg-cream">
+              <Link
+                to={`/products/${category.slug}`}
+                className="group flex h-full w-full flex-col bg-cream transition-colors duration-150 hover:bg-surface"
+              >
+                <CategoryTileMedia category={category} />
+                <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+                  <h3 className="break-words font-heading text-lg font-semibold leading-heading text-ink underline-offset-2 group-hover:underline">
+                    {category.name}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted leading-relaxed">
+                    {category.description}
+                  </p>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
