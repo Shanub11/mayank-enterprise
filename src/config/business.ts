@@ -33,7 +33,7 @@ export interface Business {
 
 export const business: Business = {
   name: "Mayank Enterprise",
-  tagline: "Powering Businesses with Innovation",
+  tagline: "Piping, valves, welding supplies and safety equipment. Vapi, Gujarat.",
   proprietor: "Mayank Pandey",
   businessType: "Industrial Trader and Distributor",
   address: {

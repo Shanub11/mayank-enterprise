@@ -3,8 +3,8 @@ import type { FormEvent } from "react";
 import { buttonClass } from "../ui/Button";
 import { EnquiryActions } from "./EnquiryActions";
 
-const inputClass =
-  "mt-1 min-h-11 w-full rounded-control border border-edge bg-surface px-3 text-base text-ink";
+const fieldClass = "mt-1 w-full rounded-sm border bg-surface px-3 text-base text-ink";
+const labelClass = "block text-meta font-semibold text-ink";
 
 /** General contact form. Nothing is stored; the text becomes a drafted enquiry. */
 export function ContactForm() {
@@ -34,11 +34,11 @@ export function ContactForm() {
   };
 
   return (
-    <div className="rounded-plate border border-line bg-surface p-6">
+    <div className="bg-surface lg:rounded-md lg:p-6">
       <h3>Send an enquiry</h3>
       <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-4">
         <div>
-          <label htmlFor={nameId} className="block text-sm font-medium text-ink">
+          <label htmlFor={nameId} className={labelClass}>
             Name
           </label>
           <input
@@ -47,11 +47,11 @@ export function ContactForm() {
             autoComplete="name"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className={inputClass}
+            className={`${fieldClass} h-12 border-control-border`}
           />
         </div>
         <div>
-          <label htmlFor={contactId} className="block text-sm font-medium text-ink">
+          <label htmlFor={contactId} className={labelClass}>
             Phone or email
           </label>
           <input
@@ -60,11 +60,11 @@ export function ContactForm() {
             autoComplete="tel"
             value={contact}
             onChange={(event) => setContact(event.target.value)}
-            className={inputClass}
+            className={`${fieldClass} h-12 border-control-border`}
           />
         </div>
         <div>
-          <label htmlFor={messageId} className="block text-sm font-medium text-ink">
+          <label htmlFor={messageId} className={labelClass}>
             Message
           </label>
           <textarea
@@ -74,31 +74,33 @@ export function ContactForm() {
             onChange={(event) => setMessage(event.target.value)}
             aria-invalid={error !== ""}
             aria-describedby={error ? errorId : undefined}
-            className={`${inputClass} py-2`}
+            className={`${fieldClass} min-h-30 resize-y py-2 ${
+              error !== "" ? "border-error" : "border-control-border"
+            }`}
           />
           {error !== "" && (
-            <p id={errorId} role="alert" className="mt-1 text-sm text-alert">
+            <p id={errorId} role="alert" className="mt-1 text-meta text-error">
               {error}
             </p>
           )}
         </div>
         <button
           type="submit"
-          className={buttonClass("primary")}
+          className={buttonClass("primary", { className: "w-full lg:w-auto" })}
         >
           Prepare enquiry
         </button>
       </form>
 
       {!preparedMessage && (
-        <p className="mt-4 text-sm text-muted">
-          WhatsApp or your email opens with this message written out. Nothing is sent until you
-          send it yourself.
+        <p className="mt-3 text-meta text-muted">
+          WhatsApp or your email opens with your message ready. Nothing is sent until you press send
+          there.
         </p>
       )}
 
       {preparedMessage && (
-        <div className="mt-5 rounded-plate border border-line bg-cream p-4">
+        <div className="mt-5 rounded-md border border-line bg-paper p-4">
           <EnquiryActions kind="general" customerMessage={preparedMessage} />
         </div>
       )}

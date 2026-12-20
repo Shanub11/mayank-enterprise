@@ -6,7 +6,7 @@ import { useEnquiry } from "../../state/EnquiryContext";
 import type { EnquiryLineItem, Product } from "../../types";
 import { EnquiryActions } from "../enquiry/EnquiryActions";
 import { PageHeader } from "../ui/PageHeader";
-import { buttonClass } from "../ui/Button";
+import { buttonClass, inlineLinkClass } from "../ui/Button";
 import { ProductGallery } from "./ProductGallery";
 import { QuantityStepper } from "./QuantityStepper";
 
@@ -80,7 +80,7 @@ export function ProductView({ product }: { product: Product }) {
           <p className="text-sm text-muted">
             <Link
               to={`/products/${product.category}`}
-              className="underline-offset-2 transition-colors duration-150 hover:text-navy hover:underline"
+              className={inlineLinkClass}
             >
               {product.subcategory}
             </Link>
@@ -121,7 +121,7 @@ export function ProductView({ product }: { product: Product }) {
                 <button
                   type="button"
                   onClick={() => remove(product)}
-                  className="inline-flex min-h-11 items-center text-ui font-medium text-navy underline underline-offset-2 hover:text-rust"
+                  className={`inline-flex min-h-11 items-center font-medium ${inlineLinkClass}`}
                 >
                   Remove
                   <span className="sr-only"> {product.name} from your enquiry list</span>

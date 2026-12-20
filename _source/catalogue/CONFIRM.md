@@ -19,6 +19,7 @@ Nothing below is on the website yet. Each item is either held back because it is
 - Section placement of Welding Accessories, Abrasives and Grinding Products, Welding Machines, Welding Automation and Productivity Equipment, and Cutting Equipment and Gas Systems.
 - Section label: the catalogues list only welding machinery, automation and cutting equipment, with no grinders or drills. Renamed to "Machines and equipment" on the site.
 - Removed from Why choose us until the owner explains them: "Quality authentication", "Applicable industrial standards". If he confirms mill test certificates, replace with "Mill test certificates on request".
+- Hero photo (public/images/cover-*): confirm it is the owner's own photo or licensed for commercial use.
 
 ## 4. Conflicts between pages
 - Arc welding machines: 200A-500A in the product text, 200A-630A in the summary table. Which is right?

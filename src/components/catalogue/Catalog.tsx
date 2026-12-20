@@ -7,7 +7,7 @@ import { getSubcategories } from "../../lib/catalogue";
 import type { Product, ProductCategory, ProductCategorySlug } from "../../types";
 import { ProductCard } from "../products/ProductCard";
 import { SearchField } from "../products/SearchField";
-import { buttonClass } from "../ui/Button";
+import { buttonClass, inlineLinkClass } from "../ui/Button";
 import { PageHeader } from "../ui/PageHeader";
 import { SubcategorySelect } from "./SubcategorySelect";
 
@@ -211,7 +211,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex h-11 items-center text-sm font-medium text-navy underline underline-offset-2 pointer-fine:h-9"
+              className={`inline-flex h-11 items-center font-medium ${inlineLinkClass}`}
             >
               Reset filters
             </button>
@@ -257,7 +257,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
           )}
           <p className="mt-4 text-sm">
             Looking for something else?{" "}
-            <Link to="/#contact" className="text-ui font-medium text-navy underline underline-offset-2">
+            <Link to="/#contact" className={`font-medium ${inlineLinkClass}`}>
               Contact Mayank Enterprise
             </Link>
           </p>

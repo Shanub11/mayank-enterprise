@@ -16,7 +16,7 @@ const RULES: readonly Rule[] = [
   { name: "animation utility", pattern: /animate-/g },
   { name: "uppercase text", pattern: /\buppercase\b/g },
   { name: "mono or serif font", pattern: /font-(?:mono|serif)/g },
-  { name: "radius outside tokens", pattern: /\brounded(?!-(?:plate|control|frame|none))\b/g },
+  { name: "radius outside tokens", pattern: /\brounded(?!-(?:sm|md|plate|control|frame|none))\b/g },
   { name: "shadow outside tokens", pattern: /shadow-(?!overlay|none)/g },
   { name: "unsafe html or new Function", pattern: /dangerouslySetInnerHTML|new Function/g },
   { name: "eval", pattern: /\beval\(/g },
@@ -32,7 +32,7 @@ const RULES: readonly Rule[] = [
   { name: "colour function", pattern: /\b(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|hwb)\(/g },
   { name: "inline style object", pattern: /\bstyle=\{\{/g },
   { name: "inline style string", pattern: /\bstyle="/g },
-  { name: "animation duration", pattern: /\bduration-(?!75\b|100\b|150\b)\d+/g },
+  { name: "animation duration", pattern: /\bduration-(?!75\b|100\b|120\b|150\b|200\b)\d+/g },
   { name: "animation delay", pattern: /\bdelay-/g },
   { name: "transition everything", pattern: /\btransition-all\b/g },
   { name: "transform utility", pattern: /\b(?:scale|rotate|skew)-/g },
@@ -150,12 +150,13 @@ describe("guardrails", () => {
 
   it("accepts the motion limits from the design rules", () => {
     expect(scanText('<a className="transition-colors duration-100" />')).toEqual([]);
+    expect(scanText('<a className="transition-ui duration-120" />')).toEqual([]);
     expect(scanText('<a className="transition-colors duration-150" />')).toEqual([]);
+    expect(scanText('<a className="transition-colors duration-200" />')).toEqual([]);
   });
 
   it("accepts the token utilities", () => {
-    expect(
-      scanText('<div className="rounded-plate rounded-control rounded-frame rounded-none shadow-overlay shadow-none" />'),
+        expect(scanText('<div className="rounded-sm rounded-md rounded-plate rounded-control rounded-frame rounded-none shadow-overlay shadow-none" />'),
     ).toEqual([]);
   });
 

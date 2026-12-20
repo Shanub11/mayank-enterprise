@@ -67,9 +67,12 @@ The static output goes to `dist/`.
 
 ## Hero photo
 
-No hero photo is set yet; the hero stays text-only.
-To add one, put the WebP file in `public/images/`, then set `site.heroImage` in `src/config/site.ts` with its path, width and height.
-Alt text is required in `heroImage.alt`.
+The hero photo uses a base path in `site.heroImage.src` (`src/config/site.ts`), without a file suffix.
+With the base path `/images/cover`, the hero needs four files in `public/images/`:
+`cover-800.webp`, `cover-1200.webp` and `cover-1600.webp` (served by a `<picture>` srcset),
+plus `cover-1200.jpg` as the fallback image.
+Set `alt`, `width`, `height` and `objectPosition` on `site.heroImage`; leave it unset to show the text-only hero.
+`npm run check:launch` checks that all four files exist.
 
 ## Hosting
 

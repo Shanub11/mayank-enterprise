@@ -3,11 +3,11 @@ import { business, formatPhoneNumber } from "../../config/business";
 import { buildGeneralEnquiryText, buildMailtoHref, buildWhatsAppUrl } from "../../lib/enquiry";
 import { telHref } from "../../lib/utils";
 import { ContactForm } from "../enquiry/ContactForm";
-import { buttonClass } from "../ui/Button";
+import { buttonClass, inlineLinkClass } from "../ui/Button";
+import { Section } from "../ui/Section";
 import { SectionHeader } from "./SectionHeader";
 
-const contactLinkClass =
-  "text-navy underline underline-offset-2 transition-colors duration-150 hover:text-rust";
+const contactLinkClass = inlineLinkClass;
 
 export function Contact() {
   const whatsappUrl = buildWhatsAppUrl(
@@ -16,11 +16,7 @@ export function Contact() {
   );
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="mx-auto max-w-page scroll-mt-20 px-gutter-sm py-section-mobile md:py-section-desktop"
-    >
+    <Section id="contact" labelledBy="contact-heading" background="paper" borderTop={false}>
       <SectionHeader
         headingId="contact-heading"
         title="Contact"
@@ -31,7 +27,7 @@ export function Contact() {
           <address className="not-italic">
             <dl className="m-0 divide-y divide-line border-y border-line">
               <div className="py-3">
-                <dt className="text-sm text-muted">Address</dt>
+                <dt className="text-meta text-muted">Address</dt>
                 <dd className="mt-1 text-base text-ink">
                   {business.addressLines.map((line) => (
                     <span key={line} className="block">
@@ -40,18 +36,25 @@ export function Contact() {
                   ))}
                 </dd>
               </div>
-              {business.phones.map((phone) => (
-                <div key={phone.number} className="py-3">
-                  <dt className="text-sm text-muted">{phone.label}</dt>
-                  <dd className="mt-1 text-base text-ink">
-                    <a href={telHref(phone.number)} className={contactLinkClass}>
-                      {formatPhoneNumber(phone.number)}
-                    </a>
-                  </dd>
-                </div>
-              ))}
+              {business.phones.map((phone) => {
+                const formatted = formatPhoneNumber(phone.number);
+                return (
+                  <div key={phone.number} className="py-3">
+                    <dt className="text-meta text-muted">{phone.label}</dt>
+                    <dd className="mt-1 text-base text-ink">
+                      <a
+                        href={telHref(phone.number)}
+                        aria-label={`Call ${formatted}`}
+                        className={`${contactLinkClass} spec-values`}
+                      >
+                        {formatted}
+                      </a>
+                    </dd>
+                  </div>
+                );
+              })}
               <div className="py-3">
-                <dt className="text-sm text-muted">Email</dt>
+                <dt className="text-meta text-muted">Email</dt>
                 <dd className="mt-1 text-base text-ink">
                   <a href={buildMailtoHref(business.email)} className={contactLinkClass}>
                     {business.email}
@@ -59,21 +62,23 @@ export function Contact() {
                 </dd>
               </div>
               <div className="py-3">
-                <dt className="text-sm text-muted">GSTIN</dt>
-                <dd className="spec-values mt-1 text-base text-ink">{business.gstin}</dd>
+                <dt className="text-meta text-muted">GSTIN</dt>
+                <dd className="mt-1 text-base text-ink">
+                  <span className="spec-values">{business.gstin}</span>
+                </dd>
               </div>
             </dl>
           </address>
 
           {whatsappUrl && (
-            <p className="mt-6">
+            <p className="mt-6 max-w-none">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={buttonClass("primary")}
+                className={buttonClass("primary", { className: "w-full lg:w-auto" })}
               >
-                <MessageCircle aria-hidden="true" className="size-4" />
+                <MessageCircle aria-hidden="true" className="size-5" />
                 Enquire on WhatsApp
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
@@ -85,6 +90,6 @@ export function Contact() {
           <ContactForm />
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

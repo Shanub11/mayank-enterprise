@@ -10,7 +10,7 @@ interface QuantityStepperProps {
 }
 
 const stepButtonClass =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-edge bg-surface text-ink";
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-sm border border-edge bg-surface text-ink";
 
 /** Quantity for a product that asks for one. */
 export function QuantityStepper({ product, quantity, onChange }: QuantityStepperProps) {
@@ -38,7 +38,7 @@ export function QuantityStepper({ product, quantity, onChange }: QuantityStepper
           max={MAX_QUANTITY}
           value={quantity}
           onChange={(event) => onChange(clampQuantity(Number(event.target.value)))}
-          className="spec-values h-11 w-16 rounded-control border border-edge bg-surface px-2 text-sm text-ink"
+          className="spec-values h-11 w-16 rounded-sm border border-edge bg-surface px-2 text-sm text-ink"
         />
         <button
           type="button"

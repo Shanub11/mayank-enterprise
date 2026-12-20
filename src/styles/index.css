@@ -19,7 +19,7 @@
   body {
     margin: 0;
     overflow-x: hidden;
-    background-color: var(--color-cream);
+    background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: var(--text-base);
@@ -27,13 +27,19 @@
     line-height: var(--leading-body);
   }
 
+  /* Display face at 24px and above; smaller headings use the body face. */
   h1,
   h2,
-  h3,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     font-weight: 600;
     line-height: var(--leading-heading);
   }
@@ -45,26 +51,39 @@
 
   h2 {
     font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
   }
 
   h3 {
-    font-size: var(--text-lg);
-  }
-
-  @media (min-width: 48rem) {
-    h2 {
-      font-size: var(--text-2xl);
-    }
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
   }
 
   p {
-    max-width: 70ch;
+    max-width: 62ch;
   }
 
-  /* Focus: 2px rust ring with 2px offset on every surface. Never removed. */
+  @media (min-width: 64rem) {
+    h2 {
+      font-size: var(--text-2xl);
+      line-height: var(--text-2xl--line-height);
+    }
+
+    h3 {
+      font-size: var(--text-h3-lg);
+      line-height: var(--text-h3-lg--line-height);
+    }
+  }
+
+  /* Focus: 2px ink ring with 2px offset on light, white on ink surfaces. Never removed. */
   :focus-visible {
-    outline: 2px solid var(--focus-ring-color);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+  }
+
+  .on-ink-surface:focus-visible,
+  .on-ink-surface :focus-visible {
+    outline-color: var(--color-surface);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -78,7 +97,45 @@
   }
 }
 
-/* Specifications and quantities: tabular figures. */
+/* Specifications, quantities, phone numbers and GSTIN: tabular figures. */
 @utility spec-values {
   font-variant-numeric: tabular-nums;
+}
+
+/* Interface transition: 120ms ease-out. Reduced motion turns it off above. */
+@utility transition-ui {
+  transition-property: color, background-color, border-color, outline-color,
+    text-decoration-color, text-decoration-thickness;
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer components {
+  /* Hero photo diagonal edge: slanted top of about 4 degrees on small screens
+     (27px drop over 260px height), cut left edge from lg up. */
+  .hero-photo-cut {
+    clip-path: polygon(0 10.4%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  @media (min-width: 64rem) {
+    .hero-photo-cut {
+      clip-path: polygon(11% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  /* One photo treatment for hero and category images: slightly desaturated, warm. */
+  .photo-grade {
+    filter: saturate(0.88) sepia(0.06);
+  }
+
+  /* Why choose us photo panel: slanted bottom edge on small screens, cut right edge from lg up. */
+  .why-photo-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+  }
+
+  @media (min-width: 64rem) {
+    .why-photo-panel {
+      clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+    }
+  }
 }

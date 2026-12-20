@@ -1,25 +1,31 @@
-export type ButtonVariant = "primary" | "secondary" | "primary-inverse" | "secondary-inverse";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "accent"
+  | "primary-inverse"
+  | "secondary-inverse";
 
 interface ButtonOptions {
   className?: string;
-  /** Dense in-card action: 44px tall, 36px on fine pointers. */
+  /** Dense in-card action: 44px tall. */
   compact?: boolean;
 }
 
 const baseClass =
-  "inline-flex items-center justify-center gap-2 rounded-control font-medium transition-colors duration-150";
+  "inline-flex items-center justify-center gap-2 rounded-sm font-semibold transition-ui disabled:pointer-events-none disabled:opacity-40";
 const sizeClass = {
-  regular: "min-h-11 px-5 text-ui",
-  compact: "h-11 px-2.5 text-sm pointer-fine:h-9",
+  regular: "h-12 px-6 text-button",
+  compact: "h-11 px-4 text-meta",
 };
 const variantClass: Record<ButtonVariant, string> = {
-  primary: "bg-navy text-surface hover:bg-navy-light",
-  secondary: "border border-navy bg-transparent text-navy hover:bg-cream",
-  "primary-inverse": "bg-surface text-navy hover:bg-cream",
-  "secondary-inverse": "border border-surface bg-transparent text-surface hover:bg-navy-light",
+  primary: "bg-ink text-surface hover:bg-ink-hover active:bg-ink-pressed",
+  secondary: "border border-ink bg-transparent text-ink hover:bg-ink/[0.06]",
+  accent: "border border-accent bg-accent text-surface hover:bg-accent-hover",
+  "primary-inverse": "bg-surface text-ink hover:bg-raised",
+  "secondary-inverse": "border border-surface bg-transparent text-surface hover:bg-surface/10",
 };
 
-/** Shared classes for the primary and secondary buttons on light and navy surfaces. */
+/** Shared classes for the primary, secondary, accent and inverse buttons. */
 export function buttonClass(variant: ButtonVariant, options: ButtonOptions = {}): string {
   return [
     baseClass,
@@ -30,3 +36,11 @@ export function buttonClass(variant: ButtonVariant, options: ButtonOptions = {})
     .filter(Boolean)
     .join(" ");
 }
+
+/** Inline link on light surfaces: ink, 1px underline 3px offset, 2px on hover. */
+export const inlineLinkClass =
+  "text-ink underline decoration-1 underline-offset-[3px] hover:decoration-2 transition-ui";
+
+/** Inline link on ink surfaces: same underline, on-ink colour. */
+export const inlineLinkOnInkClass =
+  "text-on-ink underline decoration-1 underline-offset-[3px] hover:decoration-2 transition-ui";

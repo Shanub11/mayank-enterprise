@@ -12,6 +12,7 @@ export const productCategories: readonly ProductCategory[] = [
       "Pipes and tubes, fittings and flanges, valves and flow meters, structural steel, fasteners and hydraulic accessories.",
     order: 1,
     image: {
+      // TODO(confirm): this photo should show pipes, valves or flanges; owner deliverable.
       src: "/images/industrial_hardware_img.webp",
       alt: "An assortment of machined brass and metal fittings, adapters and pins on a white background.",
       width: 640,

@@ -5,23 +5,26 @@ import { site } from "../../config/site";
 import { productCategories } from "../../data/categories";
 import { buildMailtoHref, buildWhatsAppChatUrl } from "../../lib/enquiry";
 import { telHref } from "../../lib/utils";
+import { inlineLinkOnInkClass } from "../ui/Button";
 
 const linkClass =
-  "inline-flex min-h-11 items-center text-ui leading-ui text-footer-muted underline-offset-4 transition-colors duration-150 hover:text-surface hover:underline md:min-h-0";
-const headingClass = "font-body text-ui font-semibold leading-ui text-surface";
-const listClass = "grid list-none gap-2 p-0";
-const bodyTextClass = "text-ui leading-ui text-footer-muted";
+  "inline-flex min-h-11 items-center text-base leading-ui text-on-ink transition-ui hover:underline hover:decoration-1 hover:underline-offset-[3px] md:min-h-0";
+const contactLinkClass = `${inlineLinkOnInkClass} inline-flex min-h-11 items-center md:min-h-0`;
+const headingClass = "font-body text-title font-semibold text-surface";
+const listClass = "grid list-none gap-2 p-0 md:gap-3";
+const bodyTextClass = "text-base text-on-ink-muted";
 
 export function Footer() {
   const whatsappUrl = buildWhatsAppChatUrl(business.whatsappNumber);
 
   return (
-    <footer className="bg-navy text-surface">
-      <div className="mx-auto max-w-page px-gutter-sm py-10">
+    <footer className="on-ink-surface bg-ink text-on-ink">
+      <div className="mx-auto max-w-page px-gutter-sm pb-6 pt-12 md:pb-8 md:pt-16">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-control bg-logo-tile p-1">
+              {/* TODO(confirm): the light logo variant is an owner deliverable; keep this logo until it is supplied. */}
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-sm bg-logo-tile p-1">
                 <img
                   src={logoUrl}
                   alt=""
@@ -78,14 +81,17 @@ export function Footer() {
                 {business.phones.map((phone) => (
                   <span key={phone.number} className="block">
                     {phone.label}:{" "}
-                    <a href={telHref(phone.number)} className={linkClass}>
+                    <a
+                      href={telHref(phone.number)}
+                      className={`${contactLinkClass} spec-values`}
+                    >
                       {formatPhoneNumber(phone.number)}
                     </a>
                   </span>
                 ))}
               </span>
               <span className="block">
-                <a href={buildMailtoHref(business.email)} className={linkClass}>
+                <a href={buildMailtoHref(business.email)} className={contactLinkClass}>
                   {business.email}
                 </a>
               </span>
@@ -95,9 +101,10 @@ export function Footer() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={linkClass}
+                    className={`${contactLinkClass} gap-1`}
                   >
-                    WhatsApp: {formatPhoneNumber(business.whatsappNumber)}
+                    WhatsApp:{" "}
+                    <span className="spec-values">{formatPhoneNumber(business.whatsappNumber)}</span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </span>
@@ -106,8 +113,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-7 border-t border-footer-line pt-5">
-          <p className={`mx-auto w-fit ${bodyTextClass} md:mx-0`}>
+        <div className="mt-10 border-t border-footer-line pt-5">
+          <p className="text-meta text-on-ink-muted">
             © {new Date().getFullYear()} {business.name}. All rights reserved.
           </p>
         </div>

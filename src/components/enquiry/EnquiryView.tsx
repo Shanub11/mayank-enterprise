@@ -5,7 +5,7 @@ import { resolveEnquiryItems } from "../../lib/enquiry";
 import { useEnquiry } from "../../state/EnquiryContext";
 import type { EnquiryItem, Product } from "../../types";
 import { ProductImage } from "../products/ProductImage";
-import { buttonClass } from "../ui/Button";
+import { buttonClass, inlineLinkClass } from "../ui/Button";
 import { QuantityStepper } from "../products/QuantityStepper";
 import { PageHeader } from "../ui/PageHeader";
 import { EnquiryActions } from "./EnquiryActions";
@@ -28,7 +28,7 @@ function EnquiryRow({ product, stored }: { product: Product; stored: EnquiryItem
               <h2 className="text-lg">
                 <Link
                   to={`/product/${product.slug}`}
-                  className="text-ink underline-offset-2 hover:text-navy hover:underline"
+                  className={inlineLinkClass}
                 >
                   {product.name}
                 </Link>
@@ -38,7 +38,7 @@ function EnquiryRow({ product, stored }: { product: Product; stored: EnquiryItem
             <button
               type="button"
               onClick={() => remove(product)}
-              className="inline-flex min-h-11 items-center text-ui font-medium text-navy underline underline-offset-2 hover:text-rust sm:min-h-0"
+              className={`inline-flex min-h-11 items-center font-medium sm:min-h-0 ${inlineLinkClass}`}
             >
               Remove
               <span className="sr-only"> {product.name} from your enquiry list</span>

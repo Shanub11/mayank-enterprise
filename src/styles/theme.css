@@ -1,8 +1,8 @@
 /*
  * Design tokens for Mayank Enterprise.
- * Light industrial palette: warm paper page, white surfaces, navy structure
- * (primary buttons, footer, enquiry band), rust for enquiry actions and focus.
- * Change tokens here, never in components.
+ * Roles: ink for text and structure, paper for the page, surface for cards,
+ * accent (orange) only for the header enquiry list button at count 1+ and its
+ * badge. Change tokens here, never in components.
  */
 
 @theme {
@@ -13,65 +13,94 @@
   --shadow-*: initial;
   --animate-*: initial;
 
-  /* Colour */
-  --color-cream: #f7f6f2; /* page background */
+  /* Colour roles */
+  --color-ink: #0f2233; /* body text, headings, primary buttons */
+  --color-ink-hover: #1c3247; /* primary button hover */
+  --color-ink-pressed: #0a1520; /* primary button pressed */
+  --color-paper: #f7f6f2; /* page background */
   --color-surface: #ffffff; /* cards, header, inputs */
   --color-raised: #f1f0ec; /* photo frame ground */
-  --color-line: #e2e1dc; /* decorative hairlines */
+  --color-line: #e2e1dc; /* hairlines and dividers */
   --color-edge: #7a818b; /* input and control borders, 3:1 on white */
-  --color-ink: #11161c; /* body text and headings */
   --color-muted: #525a65; /* secondary text */
-  --color-navy: #0f2233; /* primary buttons, footer, enquiry band */
-  --color-navy-light: #173149; /* navy hover */
-  --color-rust: #c84b11; /* enquiry actions and focus rings */
-  --color-rust-dark: #a63c0b; /* rust hover */
-  --color-tint: #eef1f4; /* quiet category placeholder ground */
-  --color-footer: #0f2233;
-  --color-footer-line: #2b4154;
-  --color-footer-muted: #cfd3d6; /* white at 80% over navy */
-  --color-alert: #b42318; /* form error text */
+  --color-on-ink: #e6ebf0; /* text on ink surfaces */
+  --color-on-ink-muted: #b5c0cb; /* muted text on ink surfaces */
+  --color-accent: #c84b11; /* enquiry list button at count 1+ and its badge */
+  --color-accent-hover: #a63c0b;
+  --color-error: #b42318; /* form error text */
+  --color-control-border: #7b8794; /* form control borders, 3:1 on white */
+  --color-tint: #eef1f4; /* quiet placeholder ground */
   --color-logo-tile: #ffffff;
 
   /* Compatibility names still used by components outside this pass. */
-  --color-forest: #0f2233;
-  --color-mint: #0f2233;
-  --color-gold: #c84b11;
-  --color-on-gold: #ffffff;
+  --color-cream: #f7f6f2;
+  --color-navy: #0f2233;
+  --color-navy-light: #173149;
+  --color-footer-line: #2b4154;
 
-  /* Type: Barlow Condensed 600 headings, Public Sans body and UI. */
+  /* Type: Barlow Condensed 600 display at 24px and above, Public Sans body. */
   --font-heading: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", roboto,
     "Helvetica Neue", arial, sans-serif;
 
-  /* Type scale: body 15px, small 13px, UI and buttons 14px. */
-  --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
+  /* Type scale: nothing below 14px. */
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.25rem;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
   --text-ui: 0.875rem;
-  --text-base: 0.9375rem;
-  --text-md: 0.9375rem;
-  --text-lg: 1rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.625rem;
-  --text-3xl: 2rem;
+  --text-ui--line-height: 1.25rem;
+  --text-spec: 0.9375rem;
+  --text-spec--line-height: 1.375rem;
+  --text-button: 1rem;
+  --text-button--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-md: 1rem;
+  --text-md--line-height: 1.625rem;
+  --text-lede: 1.0625rem;
+  --text-lede--line-height: 1.625rem;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5rem;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.75rem;
+  --text-h3-lg: 1.75rem;
+  --text-h3-lg--line-height: 2rem;
+  --text-xl: 1.875rem;
+  --text-xl--line-height: 2.125rem;
+  --text-2xl: 2.5rem;
+  --text-2xl--line-height: 2.75rem;
+  --text-3xl: 2.5rem;
+  --text-3xl--line-height: 2.75rem;
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.5rem;
+  --text-wordmark: 1.25rem;
+  --text-wordmark--line-height: 1.2;
   --text-h1: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
 
   /* Line heights */
   --leading-heading: 1.15;
-  --leading-body: 1.6;
+  --leading-body: 1.625;
   --leading-ui: 1.5;
 
-  /* Shape: 2px everywhere; no shadows except a future enquiry drawer. */
+  /* Shape: sm 2px for buttons and inputs, md 4px for cards and images. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
   --radius-plate: 2px;
   --radius-control: 2px;
   --radius-frame: 2px;
-  --radius-none: 0;
+  --radius-none: 0px;
 
-  /* Spacing: 4px base, section rhythm 48 / 56 / 64px. */
+  /* Spacing: gutter 20 mobile, 24 from md; section 56 mobile, 72 tablet, 96 desktop. */
   --spacing-gutter-sm: 1.25rem;
   --spacing-gutter-md: 1.5rem;
   --spacing-gutter-lg: 2rem;
-  --spacing-section-mobile: 3rem;
-  --spacing-section-desktop: 3.5rem;
+  --spacing-section-mobile: 3.5rem;
+  --spacing-section-desktop: 4.5rem;
 
   /* Layout: container max 1200px */
   --container-page: 75rem;
@@ -79,20 +108,27 @@
   /* Extra breakpoint: the catalogue grid moves to four columns from 1100px. */
   --breakpoint-wide: 68.75rem;
 
-  /* Focus ring colour used by the base rules in styles/index.css */
-  --focus-ring-color: var(--color-rust);
 }
 
-/* Side gutters: 20px on mobile, 32px from md up. */
+/* Tablet: gutter 24px, section padding 72px. */
 @media (min-width: 48rem) {
   :root {
-    --spacing-gutter-sm: 2rem;
+    --spacing-gutter-sm: 1.5rem;
   }
 }
 
-/* Section padding reaches 64px from lg up. */
+/* Desktop: section padding 96px, body 17/28, hero display 64/68. */
 @media (min-width: 64rem) {
   :root {
-    --spacing-section-desktop: 4rem;
+    --spacing-section-desktop: 6rem;
+    --text-base: 1.0625rem;
+    --text-base--line-height: 1.75rem;
+    --text-md: 1.0625rem;
+    --text-md--line-height: 1.75rem;
+    --text-lede: 1.1875rem;
+    --text-lede--line-height: 1.875rem;
+    --text-display: 4rem;
+    --text-display--line-height: 4.25rem;
+    --text-wordmark: 1.5rem;
   }
 }

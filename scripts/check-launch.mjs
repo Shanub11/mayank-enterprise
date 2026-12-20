@@ -41,8 +41,22 @@ for (const directory of [publicDir, distDir]) {
   );
 }
 
+const heroSuffixes = ["-800.webp", "-1200.webp", "-1600.webp", "-1200.jpg"];
+const heroFiles = site.heroImage
+  ? heroSuffixes.map((suffix) => `${site.heroImage.src}${suffix}`)
+  : [];
+const missingHeroFiles = heroFiles.filter(
+  (reference) => !imageCandidates(reference).some(existsSync),
+);
+check(
+  "Hero image files exist for the configured base path",
+  missingHeroFiles.length === 0,
+  site.heroImage
+    ? missingHeroFiles.join(", ") || `${heroFiles.length} hero files checked`
+    : "heroImage not set",
+);
+
 const imageReferences = [
-  ...(site.heroImage ? [site.heroImage.src] : []),
   ...categories.flatMap((category) => (category.image ? [category.image.src] : [])),
   ...products.flatMap((product) => product.images.map((image) => image.src)),
 ];

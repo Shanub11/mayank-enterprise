@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { inlineLinkClass } from "../ui/Button";
 
 interface SectionHeaderProps {
   headingId: string;
@@ -32,7 +33,7 @@ export function SectionHeader({
       {link && (
         <Link
           to={link.to}
-          className="inline-flex min-h-11 shrink-0 items-center text-ui font-medium text-navy underline underline-offset-2 transition-colors duration-150 hover:text-rust"
+          className={`inline-flex min-h-11 shrink-0 items-center text-base font-medium ${inlineLinkClass}`}
         >
           {link.label}
         </Link>

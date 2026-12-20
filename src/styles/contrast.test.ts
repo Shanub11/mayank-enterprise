@@ -46,30 +46,31 @@ function contrastRatio(a: string, b: string): number {
 /** foreground, background, minimum. */
 const PAIRS: readonly { foreground: string; background: string; minimum: number }[] = [
   // Text on light grounds
-  { foreground: "ink", background: "cream", minimum: 4.5 },
+  { foreground: "ink", background: "paper", minimum: 4.5 },
   { foreground: "ink", background: "surface", minimum: 4.5 },
   { foreground: "ink", background: "raised", minimum: 4.5 },
   { foreground: "ink", background: "tint", minimum: 4.5 },
-  { foreground: "muted", background: "cream", minimum: 4.5 },
+  { foreground: "muted", background: "paper", minimum: 4.5 },
   { foreground: "muted", background: "surface", minimum: 4.5 },
   { foreground: "muted", background: "raised", minimum: 4.5 },
   { foreground: "muted", background: "tint", minimum: 4.5 },
-  { foreground: "navy", background: "cream", minimum: 4.5 },
-  { foreground: "navy", background: "surface", minimum: 4.5 },
-  { foreground: "navy", background: "tint", minimum: 4.5 },
-  { foreground: "alert", background: "surface", minimum: 4.5 },
-  // White on navy and rust buttons
-  { foreground: "surface", background: "navy", minimum: 4.5 },
-  { foreground: "surface", background: "navy-light", minimum: 4.5 },
-  { foreground: "surface", background: "rust", minimum: 4.5 },
-  { foreground: "surface", background: "rust-dark", minimum: 4.5 },
-  { foreground: "footer-muted", background: "navy", minimum: 4.5 },
+  { foreground: "error", background: "surface", minimum: 4.5 },
+  // Text on ink surfaces
+  { foreground: "on-ink", background: "ink", minimum: 4.5 },
+  { foreground: "on-ink-muted", background: "ink", minimum: 4.5 },
+  // Button text on fills
+  { foreground: "surface", background: "accent", minimum: 4.5 },
+  { foreground: "surface", background: "accent-hover", minimum: 4.5 },
+  { foreground: "surface", background: "ink", minimum: 4.5 },
+  { foreground: "surface", background: "ink-hover", minimum: 4.5 },
+  { foreground: "surface", background: "ink-pressed", minimum: 4.5 },
+  { foreground: "ink", background: "accent", minimum: 3 },
   // Non-text boundaries and focus rings (3:1)
-  { foreground: "edge", background: "cream", minimum: 3 },
+  { foreground: "edge", background: "paper", minimum: 3 },
   { foreground: "edge", background: "surface", minimum: 3 },
-  { foreground: "rust", background: "cream", minimum: 3 },
-  { foreground: "rust", background: "surface", minimum: 3 },
-  { foreground: "rust", background: "navy", minimum: 3 },
+  { foreground: "control-border", background: "surface", minimum: 3 },
+  { foreground: "ink", background: "paper", minimum: 3 },
+  { foreground: "surface", background: "ink", minimum: 3 },
 ];
 
 const tokens = readColourTokens(readFileSync(themePath, "utf8"));
