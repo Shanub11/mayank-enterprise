@@ -62,12 +62,11 @@ export interface BrandLogo {
 
 // TODO(confirm): owner confirms he is entitled to show these brand logos, and that
 // "Jindal" in the brand list above is the company whose Jindal PVC Pipes logo is shown here.
-// TODO(confirm): replace with the real M.S.L. Industries logo. Until then M.S.L Industries
-// is listed without a logo entry and the brands strip shows its name as text.
 export const brandLogos: Readonly<Partial<Record<string, BrandLogo>>> = {
   "Tata Pipes": { src: "/images/brands/tata-pipes.png", width: 218, height: 128 },
   "Jindal Pipes Ltd.": { src: "/images/brands/jindal-pipes.png", width: 215, height: 128 },
   "Surya Pipes": { src: "/images/brands/surya-pipes.png", width: 263, height: 128 },
+  "M.S.L Industries": { src: "/images/brands/msl-industries.png", width: 194, height: 128 },
   "Asian Pipes": { src: "/images/brands/asian-pipes.png", width: 288, height: 103 },
   "Zoloto Valves Ltd.": { src: "/images/brands/zoloto-valves.png", width: 277, height: 128 },
 };

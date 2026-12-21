@@ -17,11 +17,10 @@ const LOGO_NAMES = [
   "Tata Pipes",
   "Jindal Pipes Ltd.",
   "Surya Pipes",
+  "M.S.L Industries",
   "Asian Pipes",
   "Zoloto Valves Ltd.",
 ];
-
-const TEXT_ONLY_NAME = "M.S.L Industries";
 
 describe("BrandsStrip", () => {
   const html = renderToStaticMarkup(createElement(BrandsStrip));
@@ -51,7 +50,7 @@ describe("BrandsStrip", () => {
     expect(html).toMatch(/>Brands we supply</);
   });
 
-  it("shows the five real logo images with captions beneath them", () => {
+  it("shows the six real logo images with captions beneath them", () => {
     for (const name of LOGO_NAMES) {
       const logo = brandLogos[name];
       expect(logo, name).toBeDefined();
@@ -70,11 +69,15 @@ describe("BrandsStrip", () => {
     }
   });
 
-  it("falls back to a text-only cell for M.S.L Industries", () => {
-    expect(brandLogos[TEXT_ONLY_NAME]).toBeUndefined();
-    const block = itemBlocks[BRAND_NAMES.indexOf(TEXT_ONLY_NAME)] ?? "";
-    expect(block).not.toContain("<img");
-    expect(block).toContain(TEXT_ONLY_NAME);
-    expect(block).toContain("font-semibold");
+  it("uses the M.S.L Industries logo", () => {
+    const logo = brandLogos["M.S.L Industries"];
+    expect(logo).toEqual({
+      src: "/images/brands/msl-industries.png",
+      width: 194,
+      height: 128,
+    });
+    const block = itemBlocks[BRAND_NAMES.indexOf("M.S.L Industries")] ?? "";
+    expect(block).toContain('src="/images/brands/msl-industries.png"');
+    expect(block).not.toContain("font-semibold");
   });
 });
