@@ -1,11 +1,9 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { site } from "../../config/site";
 import { Hero } from "./Hero";
-
-const originalHeroImage = site.heroImage;
 
 function renderHero(): string {
   return renderToStaticMarkup(
@@ -13,37 +11,33 @@ function renderHero(): string {
   );
 }
 
-afterEach(() => {
-  site.heroImage = originalHeroImage;
-});
-
 describe("Hero", () => {
-  it("renders the configured photo as a picture with webp srcset and jpg fallback", () => {
+  it("renders the full-bleed photo as a single eager img with webp srcset", () => {
     const html = renderHero();
-    expect(html).toContain("<picture");
-    expect(html).toContain('type="image/webp"');
+    expect(html).not.toContain("<picture");
+    expect(html).toContain('src="/images/hero-1920.webp"');
     expect(html).toContain(
-      'srcSet="/images/cover-800.webp 800w, /images/cover-1200.webp 1200w, /images/cover-1600.webp 1600w"',
+      'srcSet="/images/hero-960.webp 960w, /images/hero-1920.webp 1920w"',
     );
-    expect(html).toContain('sizes="(min-width: 1024px) 46vw, 100vw"');
-    expect(html).toContain('src="/images/cover-1200.jpg"');
-    expect(html).toContain(
-      'alt="Worker in a welding helmet and blue gloves grinding a pipe joint, with sparks beside stainless steel pipes and a blue valve wheel"',
-    );
-    expect(html).toContain('width="1600"');
-    expect(html).toContain('height="899"');
-    expect(html).toContain("object-position:30% 50%");
-    expect(html).toContain("photo-grade");
-    expect(html).not.toContain('loading="lazy"');
+    expect(html).toContain('sizes="100vw"');
+    expect(html).toContain('alt=""');
+    expect(html).toContain('width="1920"');
+    expect(html).toContain('height="1080"');
+    expect(html).toContain('fetchPriority="high"');
+    expect(html).toContain('loading="eager"');
+    expect(html).toContain('decoding="async"');
+    expect(html).toContain("home-hero-photo");
   });
 
-  it("renders text only when no hero photo is set", () => {
-    site.heroImage = undefined;
+  it("renders one h1 with the supplied copy and both actions", () => {
     const html = renderHero();
-    expect(html).not.toContain("<img");
-    expect(html).not.toContain("<picture");
+    expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain(site.hero.headline);
+    expect(html).toContain(site.hero.text);
+    expect(html).toContain('href="/products"');
     expect(html).toContain("Browse products");
+    expect(html).toContain('href="/enquiry"');
     expect(html).toContain("Send enquiry");
+    expect(html).toContain('aria-hidden="true" class="home-hero-scrim"');
   });
 });

@@ -3,19 +3,23 @@ export type ButtonVariant =
   | "secondary"
   | "accent"
   | "primary-inverse"
-  | "secondary-inverse";
+  | "secondary-inverse"
+  | "onDark";
 
 interface ButtonOptions {
   className?: string;
   /** Dense in-card action: 44px tall. */
   compact?: boolean;
+  /** Hero action: 48px tall, 4px radius, 1.25rem side padding. */
+  hero?: boolean;
 }
 
 const baseClass =
-  "inline-flex items-center justify-center gap-2 rounded-sm font-semibold transition-ui disabled:pointer-events-none disabled:opacity-40";
+  "inline-flex items-center justify-center gap-2 font-semibold transition-ui disabled:pointer-events-none disabled:opacity-40";
 const sizeClass = {
-  regular: "h-12 px-6 text-button",
-  compact: "h-11 px-4 text-meta",
+  regular: "h-12 rounded-sm px-6 text-button",
+  compact: "h-11 rounded-sm px-4 text-meta",
+  hero: "h-12 rounded-md px-5 text-button",
 };
 const variantClass: Record<ButtonVariant, string> = {
   primary: "bg-ink text-surface hover:bg-ink-hover active:bg-ink-pressed",
@@ -23,16 +27,13 @@ const variantClass: Record<ButtonVariant, string> = {
   accent: "border border-accent bg-accent text-surface hover:bg-accent-hover",
   "primary-inverse": "bg-surface text-ink hover:bg-raised",
   "secondary-inverse": "border border-surface bg-transparent text-surface hover:bg-surface/10",
+  onDark: "border border-surface/70 bg-transparent text-surface hover:bg-surface/10",
 };
 
 /** Shared classes for the primary, secondary, accent and inverse buttons. */
 export function buttonClass(variant: ButtonVariant, options: ButtonOptions = {}): string {
-  return [
-    baseClass,
-    sizeClass[options.compact ? "compact" : "regular"],
-    variantClass[variant],
-    options.className,
-  ]
+  const size = options.hero ? "hero" : options.compact ? "compact" : "regular";
+  return [baseClass, sizeClass[size], variantClass[variant], options.className]
     .filter(Boolean)
     .join(" ");
 }

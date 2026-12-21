@@ -110,9 +110,15 @@
 
 }
 
-/* Tablet: gutter 24px, section padding 72px. */
+/* Header height: 64px on phones, 72px from tablet up. */
+:root {
+  --header-h: 4rem;
+}
+
+/* Tablet: header 72px, gutter 24px, section padding 72px. */
 @media (min-width: 48rem) {
   :root {
+    --header-h: 4.5rem;
     --spacing-gutter-sm: 1.5rem;
   }
 }
