@@ -11,8 +11,8 @@ describe("productCategories", () => {
   });
 
   it("validates a main category slug", () => {
-    expect(isProductCategorySlug("power-tools")).toBe(true);
-    expect(isProductCategorySlug("power-tool")).toBe(false);
+    expect(isProductCategorySlug("machines-and-equipment")).toBe(true);
+    expect(isProductCategorySlug("machines-and-equipment-")).toBe(false);
   });
 });
 
@@ -46,8 +46,8 @@ describe("categories", () => {
     }
   });
 
-  it("puts abrasives and grinding products in power tools", () => {
+  it("puts abrasives and grinding products in machines and equipment", () => {
     const abrasives = categories.find((category) => category.id === "abrasives-and-grinding-products");
-    expect(abrasives?.category).toBe("power-tools");
+    expect(abrasives?.category).toBe("machines-and-equipment");
   });
 });

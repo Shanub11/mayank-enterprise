@@ -3,16 +3,26 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useEnquiry } from "../../state/EnquiryContext";
 import type { Product } from "../../types";
+import { buttonClass, inlineLinkClass } from "../ui/Button";
 import { ProductImage } from "./ProductImage";
 import { QuantityStepper } from "./QuantityStepper";
 
-const compactHeight = "h-11 pointer-fine:h-9";
-const addButtonClass = `inline-flex ${compactHeight} items-center rounded-control bg-rust px-2.5 text-sm font-medium text-surface transition-colors duration-150 hover:bg-rust-dark`;
-const quietButtonClass = `inline-flex ${compactHeight} items-center text-sm font-medium text-navy underline underline-offset-2`;
 const cardClass =
-  "rounded-plate border border-line bg-surface transition-colors duration-150 hover:border-navy focus-within:border-navy";
+  "flex h-full w-full flex-col rounded-md border border-line bg-surface p-3 transition-ui pointer-fine:hover:border-ink";
+const imageFrameClass =
+  "size-24 shrink-0 overflow-hidden rounded-md bg-paper p-4 md:aspect-[4/3] md:h-auto md:w-full";
+const viewButtonClass = buttonClass("secondary", { compact: true, className: "w-full" });
+const addButtonClass = buttonClass("primary", { compact: true, className: "w-full" });
+const addedStateClass =
+  "inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm border border-ink bg-transparent px-3 text-meta font-semibold text-ink";
+const actionGridClass =
+  "mt-auto grid grid-cols-[repeat(auto-fit,minmax(8.25rem,1fr))] gap-2 pt-3";
 
-/** One catalogue card: horizontal on small phones, vertical from 480px. */
+/**
+ * One product card: 4:3 paper image frame on top, text and actions below.
+ * Under md the image becomes a 96px thumbnail beside the text.
+ * Products without a photo show the category icon at 40% opacity.
+ */
 export function ProductCard({ product }: { product: Product }) {
   const { items, add, remove, setQuantity } = useEnquiry();
   const inList = items.some((item) => item.productId === product.id);
@@ -31,30 +41,53 @@ export function ProductCard({ product }: { product: Product }) {
     (inList ? removeRef : addRef).current?.focus();
   }, [inList]);
 
-  const action = (
-    <>
-      {!inList && (
-        <button
-          ref={addRef}
-          type="button"
-          onClick={() => {
-            pendingFocus.current = "add";
-            add(product);
-          }}
-          className={addButtonClass}
-        >
-          Add to enquiry
-          <span className="sr-only"> {product.name}</span>
-        </button>
-      )}
-      {inList && (
-        <>
-          <p
-            className={`inline-flex ${compactHeight} items-center gap-1.5 rounded-control border border-line bg-surface px-2.5 text-xs font-medium`}
+  return (
+    <article className={cardClass}>
+      <div className="flex gap-3 md:block">
+        <div className={imageFrameClass}>
+          <ProductImage product={product} shape="tile" />
+        </div>
+
+        <div className="flex min-w-0 flex-1 flex-col md:mt-3">
+          <p className="truncate text-sm text-muted">{product.subcategory}</p>
+          <h3 className="mt-1 line-clamp-2 break-words font-body text-lg font-semibold leading-6 text-ink">
+            {product.name}
+          </h3>
+          {product.shortDescription && (
+            <p className="spec-values mt-1.5 line-clamp-2 text-spec font-medium text-ink">
+              {product.shortDescription}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className={actionGridClass}>
+        <Link to={`/product/${product.slug}`} className={viewButtonClass}>
+          View details
+          <span className="sr-only"> for {product.name}</span>
+        </Link>
+        {!inList ? (
+          <button
+            ref={addRef}
+            type="button"
+            onClick={() => {
+              pendingFocus.current = "add";
+              add(product);
+            }}
+            className={addButtonClass}
           >
-            <Check aria-hidden="true" className="size-3.5 text-mint" />
+            Add to enquiry<span className="sr-only">: {product.name}</span>
+          </button>
+        ) : (
+          <p className={addedStateClass}>
+            <Check aria-hidden="true" className="size-4 shrink-0 text-ink" />
             In your enquiry list
           </p>
+        )}
+      </div>
+
+      {inList && (
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
           <button
             ref={removeRef}
             type="button"
@@ -62,7 +95,7 @@ export function ProductCard({ product }: { product: Product }) {
               pendingFocus.current = "remove";
               remove(product);
             }}
-            className={quietButtonClass}
+            className={`inline-flex h-11 items-center ${inlineLinkClass}`}
           >
             Remove
             <span className="sr-only"> {product.name} from your enquiry list</span>
@@ -74,37 +107,8 @@ export function ProductCard({ product }: { product: Product }) {
               onChange={(value) => setQuantity(product, value)}
             />
           )}
-        </>
-      )}
-    </>
-  );
-
-  return (
-    <article className={`flex h-full flex-row overflow-hidden min-[480px]:flex-col ${cardClass}`}>
-      <div className="relative size-[88px] shrink-0 overflow-hidden border-r border-line bg-raised min-[480px]:h-40 min-[480px]:w-full min-[480px]:border-r-0 min-[480px]:border-b">
-        <ProductImage product={product} shape="tile" />
-      </div>
-
-      <div className="flex min-w-0 flex-1 flex-col p-3.5">
-        <p className="truncate text-xs leading-tight text-muted">{product.subcategory}</p>
-        <h3 className="mt-1 line-clamp-2 break-words text-base leading-heading">{product.name}</h3>
-        {product.shortDescription && (
-          <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-muted">
-            {product.shortDescription}
-          </p>
-        )}
-
-        <div className="mt-auto flex flex-wrap items-center gap-x-1 gap-y-2 pt-3">
-          <Link
-            to={`/product/${product.slug}`}
-            className="inline-flex h-11 items-center text-sm font-medium text-navy underline underline-offset-2 pointer-fine:h-9"
-          >
-            View details
-            <span className="sr-only"> of {product.name}</span>
-          </Link>
-          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">{action}</div>
         </div>
-      </div>
+      )}
     </article>
   );
 }

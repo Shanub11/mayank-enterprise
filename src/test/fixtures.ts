@@ -33,7 +33,7 @@ export const quantityProduct: Product = {
   slug: "grinding-discs",
   name: "Grinding discs, 100 mm",
   categoryId: "abrasives-and-grinding-products",
-  category: "power-tools",
+  category: "machines-and-equipment",
   subcategory: "Abrasives and Grinding Products",
   shortDescription: "Cutting and grinding discs.",
   images: [],

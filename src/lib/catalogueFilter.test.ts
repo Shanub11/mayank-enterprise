@@ -9,7 +9,7 @@ function ids(list: readonly { id: string }[]): string[] {
 
 describe("filterProducts", () => {
   it("keeps the products of one main category", () => {
-    expect(filterProducts(products, { category: "power-tools" })).toHaveLength(9);
+    expect(filterProducts(products, { category: "machines-and-equipment" })).toHaveLength(9);
     expect(filterProducts(products, { category: "safety-accessories" })).toHaveLength(3);
   });
 

@@ -12,15 +12,15 @@ export const CATEGORY_ICONS: Record<ProductCategorySlug, LucideIcon> = {
   "industrial-hardware": Wrench,
   "welding-consumables": Flame,
   "safety-accessories": HardHat,
-  "power-tools": Zap,
+  "machines-and-equipment": Zap,
 };
 
 /** The quiet category placeholder shown when a product has no photo. */
 export function ProductPlaceholder({ product }: { product: Pick<Product, "category"> }) {
   const Icon = CATEGORY_ICONS[product.category];
   return (
-    <div className="flex size-full items-center justify-center bg-tint">
-      <Icon aria-hidden="true" className="size-7 text-navy" />
+    <div className="flex size-full items-center justify-center">
+      <Icon aria-hidden="true" className="size-10 text-ink opacity-40" />
     </div>
   );
 }
@@ -41,7 +41,7 @@ export function ProductImage({
 
   if (shape === "tile") {
     return (
-      <div className="relative size-full overflow-hidden rounded-control bg-raised">
+      <div className="relative size-full overflow-hidden">
         {image && !failed ? (
           <img
             src={image.src}

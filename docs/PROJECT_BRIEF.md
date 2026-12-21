@@ -23,14 +23,14 @@ Out: backend, database, authentication, accounts, CMS, admin, checkout, payments
   - Industrial Hardware: Industrial Pipes and Tubes; Pipe Fittings and Flanges; Industrial Valves and Flow Meters; Structural Steel; Fasteners and Anchor Hardware; Hydraulic Accessories and Seals.
   - Welding Consumables: Welding Electrodes; MIG, TIG and Flux-Cored Wires; Welding Accessories.
   - Safety Accessories: Personal Protective Equipment (PPE).
-  - Power Tools: Welding Machines; Welding Automation and Productivity Equipment; Cutting Equipment and Gas Systems; Abrasives and Grinding Products.
+  - Machines and Equipment: Welding Machines; Welding Automation and Productivity Equipment; Cutting Equipment and Gas Systems; Abrasives and Grinding Products.
 - The 14 category names are fixed; do not rename, merge or add categories.
-- Each product has a catalogue category id, a main category slug and the subcategory name, plus an optional featured flag. Exactly six products are featured (2 Industrial Hardware, 2 Welding Consumables, 1 Power Tools, 1 Safety Accessories). No emoji in category names.
+- Each product has a catalogue category id, a main category slug and the subcategory name, plus an optional featured flag. Exactly six products are featured (2 Industrial Hardware, 2 Welding Consumables, 1 Machines and Equipment, 1 Safety Accessories). No emoji in category names.
 - Products come only from the supplied catalogue files and are stored in src/data/products.ts. Copy values exactly; do not rewrite, "improve" or complete them. Fields without data are omitted, never filled.
 - Images are real photographs supplied by the owner, referenced from src/assets/images/products/<product-slug>/. Alt text describes what is visible in that photo and uses only facts supplied.
 
 ## 5. Views and navigation (react-router-dom)
-- Routes: `/`, `/products`, `/products/industrial-hardware`, `/products/welding-consumables`, `/products/safety-accessories`, `/products/power-tools`, `/product/<slug>` (product detail), `/enquiry` (enquiry list), and a friendly 404 page with links to home and products.
+- Routes: `/`, `/products`, `/products/industrial-hardware`, `/products/welding-consumables`, `/products/safety-accessories`, `/products/machines-and-equipment`, `/product/<slug>` (product detail), `/enquiry` (enquiry list), and a friendly 404 page with links to home and products.
 - Home anchors use `/#categories` and `/#contact`. On a route change, scroll to top and move focus to the page h1; update document.title and meta description per route.
 - The header is sticky and slim, so the enquiry list is always one tap away. There is no floating basket button.
 - Hosting rewrites all paths to /index.html: `vercel.json` and `public/_redirects` for Netlify.

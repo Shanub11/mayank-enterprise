@@ -7,6 +7,7 @@ import { getSubcategories } from "../../lib/catalogue";
 import type { Product, ProductCategory, ProductCategorySlug } from "../../types";
 import { ProductCard } from "../products/ProductCard";
 import { SearchField } from "../products/SearchField";
+import { buttonClass, inlineLinkClass } from "../ui/Button";
 import { PageHeader } from "../ui/PageHeader";
 import { SubcategorySelect } from "./SubcategorySelect";
 
@@ -117,7 +118,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
         description={
           presetCategory
             ? presetCategory.description
-            : "Industrial piping, valves, structural steel, fasteners, welding consumables and machinery, automation equipment, cutting tools, abrasives and PPE."
+            : "Browse the range by category or search for a product, then add items to your enquiry list."
         }
         meta={
           presetCategory
@@ -148,7 +149,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
             aria-expanded={filtersOpen}
             aria-controls={panelId}
             onClick={() => setFiltersOpen((open) => !open)}
-            className="inline-flex min-h-11 items-center gap-2 self-start rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-navy md:hidden"
+            className={buttonClass("secondary", { className: "self-start md:hidden" })}
           >
             Filters
             {activeFilterCount > 0 && (
@@ -210,7 +211,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex h-11 items-center text-sm font-medium text-navy underline underline-offset-2 pointer-fine:h-9"
+              className={`inline-flex h-11 items-center font-medium ${inlineLinkClass}`}
             >
               Reset filters
             </button>
@@ -233,7 +234,7 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
               <button
                 type="button"
                 onClick={() => setLimitState({ key: filterKey, limit: limit + PAGE_SIZE })}
-                className="inline-flex h-11 items-center rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-navy pointer-fine:h-9"
+                className={buttonClass("secondary")}
               >
                 Load more products
               </button>
@@ -249,14 +250,14 @@ export function Catalog({ presetCategory }: { presetCategory?: ProductCategory }
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 inline-flex min-h-11 items-center rounded-control border border-edge bg-surface px-4 text-ui font-medium text-ink transition-colors duration-150 hover:border-ink"
+              className={buttonClass("secondary", { className: "mt-4" })}
             >
               Reset filters
             </button>
           )}
           <p className="mt-4 text-sm">
             Looking for something else?{" "}
-            <Link to="/#contact" className="text-ui font-medium text-navy underline underline-offset-2">
+            <Link to="/#contact" className={`font-medium ${inlineLinkClass}`}>
               Contact Mayank Enterprise
             </Link>
           </p>

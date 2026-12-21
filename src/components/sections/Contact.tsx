@@ -1,12 +1,46 @@
-import { MessageCircle } from "lucide-react";
+import { Command, Mail, MapPin, MessageCircle, Smartphone } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { business, formatPhoneNumber } from "../../config/business";
 import { buildGeneralEnquiryText, buildMailtoHref, buildWhatsAppUrl } from "../../lib/enquiry";
 import { telHref } from "../../lib/utils";
 import { ContactForm } from "../enquiry/ContactForm";
-import { SectionHeader } from "./SectionHeader";
+import { buttonClass } from "../ui/Button";
+import { Section } from "../ui/Section";
 
-const contactLinkClass =
-  "text-navy underline underline-offset-2 transition-colors duration-150 hover:text-rust";
+const eyebrowClass =
+  "text-meta font-semibold uppercase tracking-[0.08em] text-accent-light"; // guardrail-allow: short section eyebrow is uppercase, as in the supplied design
+const labelClass =
+  "text-meta font-semibold uppercase tracking-[0.06em] text-on-ink-muted"; // guardrail-allow: contact info labels are uppercase in the supplied design
+const valueClass = "mt-1 text-base text-on-ink";
+const linkClass =
+  "spec-values inline-flex min-h-11 items-center break-all text-on-ink underline underline-offset-[3px] transition-colors duration-150 hover:text-accent-light";
+
+/** One contact detail row: 40px icon tile beside a label and value. */
+function ContactDetail({
+  icon: Icon,
+  label,
+  children,
+}: {
+  icon: LucideIcon;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex gap-4">
+      <span
+        aria-hidden="true"
+        className="inline-flex size-10 shrink-0 items-center justify-center rounded-panel bg-surface/10"
+      >
+        <Icon className="size-5 text-accent-light" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <dt className={labelClass}>{label}</dt>
+        <dd className={valueClass}>{children}</dd>
+      </div>
+    </div>
+  );
+}
 
 export function Contact() {
   const whatsappUrl = buildWhatsAppUrl(
@@ -15,60 +49,74 @@ export function Contact() {
   );
 
   return (
-    <section
+    <Section
       id="contact"
-      aria-labelledby="contact-heading"
-      className="mx-auto max-w-page scroll-mt-20 px-gutter-sm py-section-mobile md:py-section-desktop"
+      labelledBy="contact-heading"
+      background="paper"
+      borderTop={false}
+      padding="none"
+      className="py-12 lg:py-18"
     >
-      <SectionHeader headingId="contact-heading" title="Contact" />
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
+      <div className="grid grid-cols-1 overflow-hidden rounded-card border border-line bg-surface shadow-sm lg:grid-cols-12">
+        <div className="on-ink-surface bg-ink p-10 text-on-ink lg:col-span-5 lg:p-12">
+          <p className={eyebrowClass}>Get in touch</p>
+          <h2 id="contact-heading" tabIndex={-1} className="mt-2 text-surface">
+            {business.name}
+          </h2>
+
           <address className="not-italic">
-            <dl className="m-0 divide-y divide-line border-y border-line">
-              <div className="py-3">
-                <dt className="text-sm text-muted">Address</dt>
-                <dd className="mt-1 text-base text-ink">
+            <dl className="mt-8 flex flex-col gap-6">
+              <ContactDetail icon={MapPin} label="Address">
+                <span className="flex flex-col">
                   {business.addressLines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
+                    <span key={line}>{line}</span>
                   ))}
-                </dd>
-              </div>
-              {business.phones.map((phone) => (
-                <div key={phone.number} className="py-3">
-                  <dt className="text-sm text-muted">{phone.label}</dt>
-                  <dd className="mt-1 text-base text-ink">
-                    <a href={telHref(phone.number)} className={contactLinkClass}>
-                      {formatPhoneNumber(phone.number)}
-                    </a>
-                  </dd>
-                </div>
-              ))}
-              <div className="py-3">
-                <dt className="text-sm text-muted">Email</dt>
-                <dd className="mt-1 text-base text-ink">
-                  <a href={buildMailtoHref(business.email)} className={contactLinkClass}>
-                    {business.email}
-                  </a>
-                </dd>
-              </div>
-              <div className="py-3">
-                <dt className="text-sm text-muted">GSTIN</dt>
-                <dd className="spec-values mt-1 text-base text-ink">{business.gstin}</dd>
-              </div>
+                </span>
+              </ContactDetail>
+
+              <ContactDetail icon={Smartphone} label="Mobile">
+                {business.phones.map((phone) => {
+                  const formatted = formatPhoneNumber(phone.number);
+                  return (
+                    <span key={phone.number} className="block">
+                      <a
+                        href={telHref(phone.number)}
+                        aria-label={`Call ${formatted}`}
+                        className={linkClass}
+                      >
+                        {formatted}
+                      </a>
+                    </span>
+                  );
+                })}
+              </ContactDetail>
+
+              <ContactDetail icon={Mail} label="Email">
+                <a href={buildMailtoHref(business.email)} className={linkClass}>
+                  {business.email}
+                </a>
+              </ContactDetail>
+
+              <ContactDetail icon={Command} label="GSTIN">
+                <span className="spec-values inline-flex min-h-11 items-center">
+                  {business.gstin}
+                </span>
+              </ContactDetail>
             </dl>
           </address>
 
           {whatsappUrl && (
-            <p className="mt-6">
+            <p className="mt-8 max-w-none">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-control bg-rust px-5 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark"
+                className={buttonClass("accent", {
+                  shape: "soft",
+                  className: "w-full lg:w-auto",
+                })}
               >
-                <MessageCircle aria-hidden="true" className="size-4" />
+                <MessageCircle aria-hidden="true" className="size-5" />
                 Enquire on WhatsApp
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
@@ -76,10 +124,10 @@ export function Contact() {
           )}
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="min-w-0 bg-surface p-10 text-ink lg:col-span-7 lg:p-12">
           <ContactForm />
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

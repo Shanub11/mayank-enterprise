@@ -10,12 +10,12 @@ customer sends it.
 
 | Path | Page |
 |---|---|
-| `/` | Home: hero, trust strip, categories, featured products, strengths, industries, enquiry band, contact |
+| `/` | Home: hero, brands strip, categories, featured products, strengths, industries, enquiry band, contact |
 | `/products` | Full catalogue with search, main category and subcategory filters |
 | `/products/industrial-hardware` | Industrial Hardware catalogue |
 | `/products/welding-consumables` | Welding Consumables catalogue |
 | `/products/safety-accessories` | Safety Accessories catalogue |
-| `/products/power-tools` | Power Tools catalogue |
+| `/products/machines-and-equipment` | Machines and Equipment catalogue |
 | `/product/:slug` | Product detail with gallery, variants and specifications |
 | `/enquiry` | Enquiry list and drafted WhatsApp/email enquiry |
 
@@ -64,6 +64,15 @@ npm run preview
 ```
 
 The static output goes to `dist/`.
+
+## Hero photo
+
+The hero photo uses a base path in `site.heroImage.src` (`src/config/site.ts`), without a file suffix.
+With the base path `/images/cover`, the hero needs four files in `public/images/`:
+`cover-800.webp`, `cover-1200.webp` and `cover-1600.webp` (served by a `<picture>` srcset),
+plus `cover-1200.jpg` as the fallback image.
+Set `alt`, `width`, `height` and `objectPosition` on `site.heroImage`; leave it unset to show the text-only hero.
+`npm run check:launch` checks that all four files exist.
 
 ## Hosting
 

@@ -2,9 +2,8 @@ import type { Category, ProductCategory, ProductCategorySlug } from "../types";
 
 /**
  * The four main categories. Plain bold text in the UI.
- * Optional `image?: { src, alt, width, height }` stays empty until real category photos are supplied.
+ * Category photographs live in public/images and are shown in the homepage category cards.
  */
-// TODO(confirm): add real category photographs { src, alt, width, height } when supplied.
 export const productCategories: readonly ProductCategory[] = [
   {
     slug: "industrial-hardware",
@@ -12,25 +11,50 @@ export const productCategories: readonly ProductCategory[] = [
     description:
       "Pipes and tubes, fittings and flanges, valves and flow meters, structural steel, fasteners and hydraulic accessories.",
     order: 1,
+    image: {
+      // TODO(confirm): this photo should show pipes, valves or flanges; owner deliverable.
+      src: "/images/industrial_hardware_img.webp",
+      alt: "An assortment of machined brass and metal fittings, adapters and pins on a white background.",
+      width: 640,
+      height: 480,
+    },
   },
   {
     slug: "welding-consumables",
     name: "Welding Consumables",
     description: "Welding electrodes, MIG, TIG and flux-cored wires, and welding accessories.",
     order: 2,
+    image: {
+      src: "/images/welding_consumables_img.webp",
+      alt: "A welder at work with a bright arc and flying sparks.",
+      width: 764,
+      height: 401,
+    },
   },
   {
     slug: "safety-accessories",
     name: "Safety Accessories",
     description: "Personal protective equipment for welding and industrial work.",
     order: 3,
+    image: {
+      src: "/images/safety_accessories_img.webp",
+      alt: "Safety boots, a yellow hard hat, earmuffs, goggles, a respirator and gloves on a wooden surface.",
+      width: 612,
+      height: 408,
+    },
   },
   {
-    slug: "power-tools",
-    name: "Power Tools",
+    slug: "machines-and-equipment",
+    name: "Machines and Equipment",
     description:
       "Welding machines, automation equipment, cutting equipment and gas systems, abrasives and grinding products.",
     order: 4,
+    image: {
+      src: "/images/machines_and_equipment_img.webp",
+      alt: "A worker using an angle grinder on metal, with sparks flying.",
+      width: 612,
+      height: 408,
+    },
   },
 ];
 
@@ -96,7 +120,7 @@ export const categories: readonly Category[] = [
   {
     id: "abrasives-and-grinding-products",
     name: "Abrasives and Grinding Products",
-    category: "power-tools",
+    category: "machines-and-equipment",
     order: 4,
   },
   {
@@ -108,19 +132,19 @@ export const categories: readonly Category[] = [
   {
     id: "welding-machines",
     name: "Welding Machines",
-    category: "power-tools",
+    category: "machines-and-equipment",
     order: 1,
   },
   {
     id: "welding-automation-and-productivity-equipment",
     name: "Welding Automation and Productivity Equipment",
-    category: "power-tools",
+    category: "machines-and-equipment",
     order: 2,
   },
   {
     id: "cutting-equipment-and-gas-systems",
     name: "Cutting Equipment and Gas Systems",
-    category: "power-tools",
+    category: "machines-and-equipment",
     order: 3,
   },
 ];

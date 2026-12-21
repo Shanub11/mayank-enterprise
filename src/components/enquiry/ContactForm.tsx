@@ -1,9 +1,12 @@
+import { Send } from "lucide-react";
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
+import { buttonClass } from "../ui/Button";
 import { EnquiryActions } from "./EnquiryActions";
 
-const inputClass =
-  "mt-1 min-h-11 w-full rounded-control border border-edge bg-surface px-3 text-base text-ink";
+const fieldClass =
+  "mt-1.5 w-full rounded-panel border border-control-border bg-paper px-4 py-3 text-base text-ink placeholder:text-muted focus-visible:border-accent";
+const labelClass = "block text-meta font-semibold uppercase tracking-[0.06em] text-ink"; // guardrail-allow: form labels are uppercase in the supplied design
 
 /** General contact form. Nothing is stored; the text becomes a drafted enquiry. */
 export function ContactForm() {
@@ -33,71 +36,73 @@ export function ContactForm() {
   };
 
   return (
-    <div className="rounded-plate border border-line bg-surface p-6">
-      <h3>Send an enquiry</h3>
-      <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-4">
-        <div>
-          <label htmlFor={nameId} className="block text-sm font-medium text-ink">
-            Name
-          </label>
-          <input
-            id={nameId}
-            type="text"
-            autoComplete="name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            className={inputClass}
-          />
+    <div>
+      <h3 className="text-h3 text-ink">Send an enquiry</h3>
+      <p className="mt-2 text-sm text-muted">WhatsApp or your email opens with your message ready.</p>
+      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor={nameId} className={labelClass}>
+              Name
+            </label>
+            <input
+              id={nameId}
+              type="text"
+              autoComplete="name"
+              placeholder="Enter your full name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              className={fieldClass}
+            />
+          </div>
+          <div>
+            <label htmlFor={contactId} className={labelClass}>
+              Phone or email
+            </label>
+            <input
+              id={contactId}
+              type="text"
+              autoComplete="tel"
+              placeholder="Enter phone or email"
+              value={contact}
+              onChange={(event) => setContact(event.target.value)}
+              className={fieldClass}
+            />
+          </div>
         </div>
         <div>
-          <label htmlFor={contactId} className="block text-sm font-medium text-ink">
-            Phone or email
-          </label>
-          <input
-            id={contactId}
-            type="text"
-            autoComplete="tel"
-            value={contact}
-            onChange={(event) => setContact(event.target.value)}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label htmlFor={messageId} className="block text-sm font-medium text-ink">
+          <label htmlFor={messageId} className={labelClass}>
             Message
           </label>
           <textarea
             id={messageId}
-            rows={4}
+            rows={5}
+            placeholder="Describe your requirements, specifications, and quantity"
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             aria-invalid={error !== ""}
             aria-describedby={error ? errorId : undefined}
-            className={`${inputClass} py-2`}
+            className={`${fieldClass} min-h-32 resize-y ${
+              error !== "" ? "border-error" : ""
+            }`}
           />
           {error !== "" && (
-            <p id={errorId} role="alert" className="mt-1 text-sm text-alert">
+            <p id={errorId} role="alert" className="mt-1 text-meta text-error">
               {error}
             </p>
           )}
         </div>
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center rounded-control bg-rust px-5 text-ui font-medium text-surface transition-colors duration-150 hover:bg-rust-dark"
+          className={buttonClass("accent", { shape: "soft", className: "w-full" })}
         >
+          <Send aria-hidden="true" className="size-5" />
           Prepare enquiry
         </button>
       </form>
 
-      {!preparedMessage && (
-        <p className="mt-4 text-sm text-muted">
-          WhatsApp or your email opens with this message written out. Nothing is sent until you
-          send it yourself.
-        </p>
-      )}
-
       {preparedMessage && (
-        <div className="mt-5 rounded-plate border border-line bg-cream p-4">
+        <div className="mt-5 rounded-panel border border-line bg-paper p-4">
           <EnquiryActions kind="general" customerMessage={preparedMessage} />
         </div>
       )}

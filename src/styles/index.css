@@ -19,7 +19,7 @@
   body {
     margin: 0;
     overflow-x: hidden;
-    background-color: var(--color-cream);
+    background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: var(--text-base);
@@ -27,13 +27,19 @@
     line-height: var(--leading-body);
   }
 
+  /* Display face at 24px and above; smaller headings use the body face. */
   h1,
   h2,
-  h3,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     font-weight: 600;
     line-height: var(--leading-heading);
   }
@@ -45,26 +51,39 @@
 
   h2 {
     font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
   }
 
   h3 {
-    font-size: var(--text-lg);
-  }
-
-  @media (min-width: 48rem) {
-    h2 {
-      font-size: var(--text-2xl);
-    }
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
   }
 
   p {
-    max-width: 70ch;
+    max-width: 62ch;
   }
 
-  /* Focus: 2px rust ring with 2px offset on every surface. Never removed. */
+  @media (min-width: 64rem) {
+    h2 {
+      font-size: var(--text-2xl);
+      line-height: var(--text-2xl--line-height);
+    }
+
+    h3 {
+      font-size: var(--text-h3-lg);
+      line-height: var(--text-h3-lg--line-height);
+    }
+  }
+
+  /* Focus: 2px ink ring with 2px offset on light, white on ink surfaces. Never removed. */
   :focus-visible {
-    outline: 2px solid var(--focus-ring-color);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+  }
+
+  .on-ink-surface:focus-visible,
+  .on-ink-surface :focus-visible {
+    outline-color: var(--color-surface);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -78,7 +97,107 @@
   }
 }
 
-/* Specifications and quantities: tabular figures. */
+/* Specifications, quantities, phone numbers and GSTIN: tabular figures. */
 @utility spec-values {
   font-variant-numeric: tabular-nums;
+}
+
+/* Interface transition: 120ms ease-out. Reduced motion turns it off above. */
+@utility transition-ui {
+  transition-property: color, background-color, border-color, outline-color,
+    text-decoration-color, text-decoration-thickness;
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer components {
+  /* Home hero: full-bleed photo behind a navy scrim, filling the viewport below the header. */
+  .home-hero {
+    --hero-focus-desktop: 70% 40%;
+    --hero-focus-mobile: 72% 35%;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: max(32rem, calc(100vh - var(--header-h)));
+    min-height: max(32rem, calc(100svh - var(--header-h)));
+    overflow: hidden;
+  }
+
+  .home-hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--hero-focus-mobile);
+  }
+
+  .home-hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(to right, color-mix(in srgb, var(--color-navy) 55%, transparent) 0%, color-mix(in srgb, var(--color-navy) 51%, transparent) 35%, color-mix(in srgb, var(--color-navy) 15%, transparent) 65%, transparent 100%), linear-gradient(to top, color-mix(in srgb, var(--color-navy) 92%, transparent) 0%, color-mix(in srgb, var(--color-navy) 45%, transparent) 60%, color-mix(in srgb, var(--color-navy) 25%, transparent) 100%); /* guardrail-allow: hero photo scrim */
+  }
+
+  .home-hero-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding: 2rem var(--spacing-gutter-sm);
+  }
+
+  .home-hero-copy {
+    width: 100%;
+    max-width: 38rem;
+  }
+
+  .home-hero-title {
+    max-width: 16em;
+    color: var(--color-surface);
+    font-size: clamp(1.875rem, 1.4rem + 2.4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .home-hero-text {
+    max-width: 52ch;
+    margin-top: 1.25rem;
+    color: var(--color-on-ink);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 64rem) {
+    .home-hero-photo {
+      object-position: var(--hero-focus-desktop);
+    }
+
+    .home-hero-scrim {
+      background-image: linear-gradient(to right, color-mix(in srgb, var(--color-navy) 92%, transparent) 0%, color-mix(in srgb, var(--color-navy) 85%, transparent) 35%, color-mix(in srgb, var(--color-navy) 25%, transparent) 65%, transparent 100%); /* guardrail-allow: hero photo scrim */
+    }
+
+    .home-hero-content {
+      justify-content: center;
+      padding-block: 4rem;
+    }
+
+    .home-hero-text {
+      font-size: 1.125rem;
+    }
+  }
 }
