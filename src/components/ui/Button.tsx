@@ -3,12 +3,15 @@ export type ButtonVariant =
   | "secondary"
   | "accent"
   | "primary-inverse"
-  | "secondary-inverse";
+  | "secondary-inverse"
+  | "onDark";
 
 interface ButtonOptions {
   className?: string;
   /** Dense in-card action: 44px tall. */
   compact?: boolean;
+  /** Hero action: 48px tall, 4px radius, 1.25rem side padding. */
+  hero?: boolean;
   /** Soft corners for buttons inside the contact cards. */
   shape?: "default" | "soft";
 }
@@ -22,6 +25,7 @@ const shapeClass = {
 const sizeClass = {
   regular: "h-12 px-6 text-button",
   compact: "h-11 px-4 text-meta",
+  hero: "h-12 px-5 text-button",
 };
 const variantClass: Record<ButtonVariant, string> = {
   primary: "bg-ink text-surface hover:bg-ink-hover active:bg-ink-pressed",
@@ -29,17 +33,16 @@ const variantClass: Record<ButtonVariant, string> = {
   accent: "border border-accent bg-accent text-surface hover:bg-accent-hover",
   "primary-inverse": "bg-surface text-ink hover:bg-raised",
   "secondary-inverse": "border border-surface bg-transparent text-surface hover:bg-surface/10",
+  onDark: "border border-surface/70 bg-transparent text-surface hover:bg-surface/10",
 };
 
 /** Shared classes for the primary, secondary, accent and inverse buttons. */
 export function buttonClass(variant: ButtonVariant, options: ButtonOptions = {}): string {
-  return [
-    baseClass,
-    shapeClass[options.shape ?? "default"],
-    sizeClass[options.compact ? "compact" : "regular"],
-    variantClass[variant],
-    options.className,
-  ]
+  const size = options.hero ? "hero" : options.compact ? "compact" : "regular";
+  const shape = options.shape ?? "default";
+  // One radius per button: hero keeps its rounded-md unless a soft shape is asked for.
+  const radius = options.hero && shape === "default" ? "rounded-md" : shapeClass[shape];
+  return [baseClass, radius, sizeClass[size], variantClass[variant], options.className]
     .filter(Boolean)
     .join(" ");
 }

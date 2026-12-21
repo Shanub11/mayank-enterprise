@@ -19,7 +19,7 @@ function isNavActive(pathname: string, hash: string, to: string): boolean {
 }
 
 const desktopLinkClass =
-  "inline-flex min-h-11 items-center px-2 text-base font-medium text-ink transition-ui lg:px-3";
+  "inline-flex min-h-11 items-center whitespace-nowrap px-2 text-base font-medium text-ink transition-ui lg:px-3";
 const activeLinkClass = "underline decoration-ink decoration-2 underline-offset-[6px]";
 const idleLinkClass = "hover:underline hover:decoration-1 hover:underline-offset-[6px]";
 
@@ -51,8 +51,8 @@ export function Header() {
     : buttonClass("secondary", { className: "shrink-0 max-sm:px-3 duration-200" });
 
   return (
-    <header className="sticky top-0 z-20 h-15 border-b border-line bg-surface text-ink md:h-18">
-      <div className="mx-auto grid h-full max-w-page grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-gutter-sm md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4">
+    <header className="sticky top-0 z-20 h-[var(--header-h)] border-b border-line bg-paper text-ink">
+      <div className="mx-auto grid h-full max-w-page grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-gutter-sm md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-3 lg:gap-4">
         {/* The logo is decorative here: the wordmark beside it names the link. */}
         <Link
           to="/"
@@ -74,7 +74,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center justify-center md:flex">
+        <nav aria-label="Main" className="hidden items-center justify-center whitespace-nowrap md:flex">
           {site.navigation.map((item) => {
             const active = isNavActive(location.pathname, location.hash, item.to);
             return (
@@ -136,7 +136,7 @@ export function Header() {
         id={menuId}
         aria-label="Main menu"
         hidden={!menuOpen}
-        className="absolute inset-x-0 top-full divide-y divide-line border-t border-b border-line bg-surface px-gutter-sm md:hidden"
+        className="absolute inset-x-0 top-full divide-y divide-line border-t border-b border-line bg-paper px-gutter-sm md:hidden"
       >
         {site.navigation.map((item) => {
           const active = isNavActive(location.pathname, location.hash, item.to);
