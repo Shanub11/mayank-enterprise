@@ -3,8 +3,10 @@ import type { FormEvent } from "react";
 import { buttonClass } from "../ui/Button";
 import { EnquiryActions } from "./EnquiryActions";
 
-const fieldClass = "mt-1 w-full rounded-sm border bg-surface px-3 text-base text-ink";
+const fieldClass =
+  "mt-1.5 w-full rounded-field border bg-surface px-3.5 text-base text-ink placeholder:text-muted";
 const labelClass = "block text-meta font-semibold text-ink";
+const noteClass = "mt-3 text-center text-meta text-muted lg:hidden"; // guardrail-allow: helper note sits centred under the button, as in the supplied contact design.
 
 /** General contact form. Nothing is stored; the text becomes a drafted enquiry. */
 export function ContactForm() {
@@ -34,34 +36,38 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-surface lg:rounded-md lg:p-6">
-      <h3>Send an enquiry</h3>
-      <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-4">
-        <div>
-          <label htmlFor={nameId} className={labelClass}>
-            Name
-          </label>
-          <input
-            id={nameId}
-            type="text"
-            autoComplete="name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            className={`${fieldClass} h-12 border-control-border`}
-          />
-        </div>
-        <div>
-          <label htmlFor={contactId} className={labelClass}>
-            Phone or email
-          </label>
-          <input
-            id={contactId}
-            type="text"
-            autoComplete="tel"
-            value={contact}
-            onChange={(event) => setContact(event.target.value)}
-            className={`${fieldClass} h-12 border-control-border`}
-          />
+    <div className="rounded-panel bg-surface p-5 text-ink sm:p-6">
+      <h3 className="text-h3 text-ink">Send an enquiry</h3>
+      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+        <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
+          <div>
+            <label htmlFor={nameId} className={labelClass}>
+              Name
+            </label>
+            <input
+              id={nameId}
+              type="text"
+              autoComplete="name"
+              placeholder="Enter your full name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              className={`${fieldClass} h-11 border-control-border`}
+            />
+          </div>
+          <div>
+            <label htmlFor={contactId} className={labelClass}>
+              Phone or email
+            </label>
+            <input
+              id={contactId}
+              type="text"
+              autoComplete="tel"
+              placeholder="Enter phone or email"
+              value={contact}
+              onChange={(event) => setContact(event.target.value)}
+              className={`${fieldClass} h-11 border-control-border`}
+            />
+          </div>
         </div>
         <div>
           <label htmlFor={messageId} className={labelClass}>
@@ -69,12 +75,13 @@ export function ContactForm() {
           </label>
           <textarea
             id={messageId}
-            rows={4}
+            rows={5}
+            placeholder="Describe your requirements, specifications, and quantity"
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             aria-invalid={error !== ""}
             aria-describedby={error ? errorId : undefined}
-            className={`${fieldClass} min-h-30 resize-y py-2 ${
+            className={`${fieldClass} min-h-32 resize-y py-2.5 ${
               error !== "" ? "border-error" : "border-control-border"
             }`}
           />
@@ -86,21 +93,18 @@ export function ContactForm() {
         </div>
         <button
           type="submit"
-          className={buttonClass("primary", { className: "w-full lg:w-auto" })}
+          className={buttonClass("accent", { shape: "soft", className: "w-full" })}
         >
           Prepare enquiry
         </button>
       </form>
 
       {!preparedMessage && (
-        <p className="mt-3 text-meta text-muted">
-          WhatsApp or your email opens with your message ready. Nothing is sent until you press send
-          there.
-        </p>
+        <p className={noteClass}>WhatsApp or your email opens with your message ready.</p>
       )}
 
       {preparedMessage && (
-        <div className="mt-5 rounded-md border border-line bg-paper p-4">
+        <div className="mt-5 rounded-field border border-line bg-paper p-4">
           <EnquiryActions kind="general" customerMessage={preparedMessage} />
         </div>
       )}

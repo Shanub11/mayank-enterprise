@@ -9,10 +9,16 @@ interface ButtonOptions {
   className?: string;
   /** Dense in-card action: 44px tall. */
   compact?: boolean;
+  /** Soft corners for buttons inside the contact cards. */
+  shape?: "default" | "soft";
 }
 
 const baseClass =
-  "inline-flex items-center justify-center gap-2 rounded-sm font-semibold transition-ui disabled:pointer-events-none disabled:opacity-40";
+  "inline-flex items-center justify-center gap-2 font-semibold transition-ui disabled:pointer-events-none disabled:opacity-40";
+const shapeClass = {
+  default: "rounded-sm",
+  soft: "rounded-field",
+};
 const sizeClass = {
   regular: "h-12 px-6 text-button",
   compact: "h-11 px-4 text-meta",
@@ -29,6 +35,7 @@ const variantClass: Record<ButtonVariant, string> = {
 export function buttonClass(variant: ButtonVariant, options: ButtonOptions = {}): string {
   return [
     baseClass,
+    shapeClass[options.shape ?? "default"],
     sizeClass[options.compact ? "compact" : "regular"],
     variantClass[variant],
     options.className,

@@ -94,6 +94,11 @@
   --radius-control: 2px;
   --radius-frame: 2px;
   --radius-none: 0px;
+  /* Contact section: rounded card, nested panels and soft fields, per the contact reference. */
+  --radius-card: 1rem;
+  --radius-panel: 0.75rem;
+  --radius-field: 0.5rem;
+  --shadow-card: 0 18px 40px rgb(15 34 51 / 0.16);
 
   /* Spacing: gutter 20 mobile, 24 from md; section 56 mobile, 72 tablet, 96 desktop. */
   --spacing-gutter-sm: 1.25rem;
@@ -131,4 +136,15 @@
     --text-display--line-height: 4.25rem;
     --text-wordmark: 1.5rem;
   }
+}
+
+/*
+ * Added for the dark contact section: a lighter accent for the small label on navy.
+ * Contrast 6.6:1 on ink and 5.4:1 on ink-hover, both above 4.5:1 for text.
+ */
+@theme {
+  --color-accent-light: #f28a5b;
+  /* Contact section surfaces sampled from the supplied reference designs. */
+  --color-contact-frame: #222b34;
+  --color-contact-panel: #13181e;
 }
