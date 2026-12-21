@@ -9,8 +9,8 @@ const distDir = resolve(root, "dist");
 const { business, site, categories, products } = await loadSiteData();
 const results = [];
 
-function check(label, passed, details = "", skipped = false) {
-  results.push({ label, passed, details, skipped });
+function check(label, passed, details = "") {
+  results.push({ label, passed, details });
 }
 
 const parsedSiteUrl =
@@ -18,8 +18,7 @@ const parsedSiteUrl =
 check(
   "Production siteUrl is configured as HTTPS",
   parsedSiteUrl?.protocol === "https:",
-  business.siteUrl || "siteUrl is empty (TODO(confirm))",
-  !business.siteUrl,
+  business.siteUrl || "siteUrl is empty",
 );
 check(
   "WhatsApp number contains 8 to 15 digits",
@@ -82,25 +81,20 @@ check(
 );
 
 for (const filename of ["robots.txt", "sitemap.xml"]) {
-  const skipped = filename === "sitemap.xml" && !business.siteUrl;
   check(
     `${filename} exists after build`,
     existsSync(resolve(distDir, filename)),
-    skipped ? "skipped: siteUrl is empty (TODO(confirm))" : `dist/${filename}`,
-    skipped,
+    `dist/${filename}`,
   );
 }
 
 console.log("Launch check results:");
 for (const result of results) {
-  const status = result.skipped ? "SKIP" : result.passed ? "PASS" : "FAIL";
+  const status = result.passed ? "PASS" : "FAIL";
   console.log(`${status} ${result.label}${result.details ? ` - ${result.details}` : ""}`);
 }
-const failures = results.filter((result) => !result.passed && !result.skipped).length;
-const skipped = results.filter((result) => result.skipped).length;
-console.log(
-  `${results.length - failures - skipped}/${results.length} checks passed; ${failures} failed, ${skipped} skipped.`,
-);
+const failures = results.filter((result) => !result.passed).length;
+console.log(`${results.length - failures}/${results.length} checks passed; ${failures} failed.`);
 if (failures > 0) process.exitCode = 1;
 
 function* allFiles(directory) {
