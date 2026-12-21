@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
-type SectionBackground = "paper" | "surface" | "ink";
+type SectionBackground = "paper" | "paper-warm" | "surface" | "ink";
 
 const backgroundClass: Record<SectionBackground, string> = {
   paper: "bg-paper text-ink",
+  "paper-warm": "bg-paper-warm text-ink",
   surface: "bg-surface text-ink",
   ink: "on-ink-surface bg-ink text-surface",
 };

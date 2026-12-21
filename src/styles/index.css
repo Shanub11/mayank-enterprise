@@ -200,20 +200,4 @@
       font-size: 1.125rem;
     }
   }
-
-  /* One photo treatment for hero and category images: slightly desaturated, warm. */
-  .photo-grade {
-    filter: saturate(0.88) sepia(0.06);
-  }
-
-  /* Why choose us photo panel: slanted bottom edge on small screens, cut right edge from lg up. */
-  .why-photo-panel {
-    clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
-  }
-
-  @media (min-width: 64rem) {
-    .why-photo-panel {
-      clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
-    }
-  }
 }

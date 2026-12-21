@@ -14,22 +14,43 @@
   --animate-*: initial;
 
   /* Colour roles */
-  --color-ink: #0f2233; /* body text, headings, primary buttons */
-  --color-ink-hover: #1c3247; /* primary button hover */
-  --color-ink-pressed: #0a1520; /* primary button pressed */
-  --color-paper: #f7f6f2; /* page background */
-  --color-surface: #ffffff; /* cards, header, inputs */
-  --color-raised: #f1f0ec; /* photo frame ground */
-  --color-line: #e2e1dc; /* hairlines and dividers */
-  --color-edge: #7a818b; /* input and control borders, 3:1 on white */
-  --color-muted: #525a65; /* secondary text */
-  --color-on-ink: #e6ebf0; /* text on ink surfaces */
-  --color-on-ink-muted: #b5c0cb; /* muted text on ink surfaces */
-  --color-accent: #c84b11; /* enquiry list button at count 1+ and its badge */
+  --color-ink: #0f2233;
+  /* body text, headings, primary buttons */
+  --color-ink-hover: #1c3247;
+  /* primary button hover */
+  --color-ink-pressed: #0a1520;
+  /* primary button pressed */
+  --color-paper: #f7f6f2;
+  /* page background */
+  --color-paper-warm: #F7FAFC;
+  /* categories, why choose us and industries background */
+  --color-surface: #ffffff;
+  /* cards, header, inputs */
+  --color-raised: #f1f0ec;
+  /* photo frame ground */
+  --color-line: #e2e1dc;
+  /* hairlines and dividers */
+  --color-edge: #7a818b;
+  /* input and control borders, 3:1 on white */
+  --color-muted: #525a65;
+  /* secondary text */
+  --color-on-ink: #e6ebf0;
+  /* text on ink surfaces */
+  --color-on-ink-muted: #b5c0cb;
+  /* muted text on ink surfaces */
+  --color-accent: #c84b11;
+  /* enquiry list button at count 1+ and its badge */
   --color-accent-hover: #a63c0b;
-  --color-error: #b42318; /* form error text */
-  --color-control-border: #7b8794; /* form control borders, 3:1 on white */
-  --color-tint: #eef1f4; /* quiet placeholder ground */
+  --color-accent-tint: #fdf4ee;
+  /* soft accent ground for icon tiles */
+  --color-accent-border: #f2d5c2;
+  /* soft accent outline for icon tiles */
+  --color-error: #b42318;
+  /* form error text */
+  --color-control-border: #7b8794;
+  /* form control borders, 3:1 on white */
+  --color-tint: #eef1f4;
+  /* quiet placeholder ground */
   --color-logo-tile: #ffffff;
 
   /* Compatibility names still used by components outside this pass. */
@@ -94,11 +115,11 @@
   --radius-control: 2px;
   --radius-frame: 2px;
   --radius-none: 0px;
-  /* Contact section: rounded card, nested panels and soft fields, per the contact reference. */
+  /* Cards and containers 16px; icon tiles, buttons and inputs 12px. */
   --radius-card: 1rem;
   --radius-panel: 0.75rem;
-  --radius-field: 0.5rem;
-  --shadow-card: 0 18px 40px rgb(15 34 51 / 0.16);
+  --radius-field: 0.75rem;
+  --shadow-sm: 0 1px 2px rgb(15 34 51 / 0.06);
 
   /* Spacing: gutter 20 mobile, 24 from md; section 56 mobile, 72 tablet, 96 desktop. */
   --spacing-gutter-sm: 1.25rem;
@@ -145,12 +166,9 @@
 }
 
 /*
- * Added for the dark contact section: a lighter accent for the small label on navy.
+ * Lighter accent for small text on ink surfaces.
  * Contrast 6.6:1 on ink and 5.4:1 on ink-hover, both above 4.5:1 for text.
  */
 @theme {
   --color-accent-light: #f28a5b;
-  /* Contact section surfaces sampled from the supplied reference designs. */
-  --color-contact-frame: #222b34;
-  --color-contact-panel: #13181e;
 }

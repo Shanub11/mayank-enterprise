@@ -1,12 +1,12 @@
+import { Send } from "lucide-react";
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
 import { buttonClass } from "../ui/Button";
 import { EnquiryActions } from "./EnquiryActions";
 
 const fieldClass =
-  "mt-1.5 w-full rounded-field border bg-surface px-3.5 text-base text-ink placeholder:text-muted";
-const labelClass = "block text-meta font-semibold text-ink";
-const noteClass = "mt-3 text-center text-meta text-muted lg:hidden"; // guardrail-allow: helper note sits centred under the button, as in the supplied contact design.
+  "mt-1.5 w-full rounded-panel border border-control-border bg-paper px-4 py-3 text-base text-ink placeholder:text-muted focus-visible:border-accent";
+const labelClass = "block text-meta font-semibold uppercase tracking-[0.06em] text-ink"; // guardrail-allow: form labels are uppercase in the supplied design
 
 /** General contact form. Nothing is stored; the text becomes a drafted enquiry. */
 export function ContactForm() {
@@ -36,10 +36,11 @@ export function ContactForm() {
   };
 
   return (
-    <div className="rounded-panel bg-surface p-5 text-ink sm:p-6">
+    <div>
       <h3 className="text-h3 text-ink">Send an enquiry</h3>
-      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
-        <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
+      <p className="mt-2 text-sm text-muted">WhatsApp or your email opens with your message ready.</p>
+      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor={nameId} className={labelClass}>
               Name
@@ -51,7 +52,7 @@ export function ContactForm() {
               placeholder="Enter your full name"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className={`${fieldClass} h-11 border-control-border`}
+              className={fieldClass}
             />
           </div>
           <div>
@@ -65,7 +66,7 @@ export function ContactForm() {
               placeholder="Enter phone or email"
               value={contact}
               onChange={(event) => setContact(event.target.value)}
-              className={`${fieldClass} h-11 border-control-border`}
+              className={fieldClass}
             />
           </div>
         </div>
@@ -81,8 +82,8 @@ export function ContactForm() {
             onChange={(event) => setMessage(event.target.value)}
             aria-invalid={error !== ""}
             aria-describedby={error ? errorId : undefined}
-            className={`${fieldClass} min-h-32 resize-y py-2.5 ${
-              error !== "" ? "border-error" : "border-control-border"
+            className={`${fieldClass} min-h-32 resize-y ${
+              error !== "" ? "border-error" : ""
             }`}
           />
           {error !== "" && (
@@ -95,16 +96,13 @@ export function ContactForm() {
           type="submit"
           className={buttonClass("accent", { shape: "soft", className: "w-full" })}
         >
+          <Send aria-hidden="true" className="size-5" />
           Prepare enquiry
         </button>
       </form>
 
-      {!preparedMessage && (
-        <p className={noteClass}>WhatsApp or your email opens with your message ready.</p>
-      )}
-
       {preparedMessage && (
-        <div className="mt-5 rounded-field border border-line bg-paper p-4">
+        <div className="mt-5 rounded-panel border border-line bg-paper p-4">
           <EnquiryActions kind="general" customerMessage={preparedMessage} />
         </div>
       )}

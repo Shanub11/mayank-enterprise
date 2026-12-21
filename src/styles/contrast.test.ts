@@ -47,26 +47,24 @@ function contrastRatio(a: string, b: string): number {
 const PAIRS: readonly { foreground: string; background: string; minimum: number }[] = [
   // Text on light grounds
   { foreground: "ink", background: "paper", minimum: 4.5 },
+  { foreground: "ink", background: "paper-warm", minimum: 4.5 },
   { foreground: "ink", background: "surface", minimum: 4.5 },
   { foreground: "ink", background: "raised", minimum: 4.5 },
   { foreground: "ink", background: "tint", minimum: 4.5 },
   { foreground: "muted", background: "paper", minimum: 4.5 },
+  { foreground: "muted", background: "paper-warm", minimum: 4.5 },
   { foreground: "muted", background: "surface", minimum: 4.5 },
   { foreground: "muted", background: "raised", minimum: 4.5 },
   { foreground: "muted", background: "tint", minimum: 4.5 },
   { foreground: "error", background: "surface", minimum: 4.5 },
+  { foreground: "accent", background: "surface", minimum: 4.5 },
+  { foreground: "accent-hover", background: "paper", minimum: 4.5 },
+  { foreground: "accent-hover", background: "paper-warm", minimum: 4.5 },
   // Text on ink surfaces
   { foreground: "on-ink", background: "ink", minimum: 4.5 },
   { foreground: "on-ink-muted", background: "ink", minimum: 4.5 },
   { foreground: "accent-light", background: "ink", minimum: 4.5 },
   { foreground: "accent-light", background: "ink-hover", minimum: 4.5 },
-  // Text on the contact card surfaces
-  { foreground: "on-ink", background: "contact-frame", minimum: 4.5 },
-  { foreground: "on-ink", background: "contact-panel", minimum: 4.5 },
-  { foreground: "on-ink-muted", background: "contact-frame", minimum: 4.5 },
-  { foreground: "on-ink-muted", background: "contact-panel", minimum: 4.5 },
-  { foreground: "accent-light", background: "contact-frame", minimum: 4.5 },
-  { foreground: "accent-light", background: "contact-panel", minimum: 4.5 },
   // Button text on fills
   { foreground: "surface", background: "accent", minimum: 4.5 },
   { foreground: "surface", background: "accent-hover", minimum: 4.5 },
@@ -76,8 +74,10 @@ const PAIRS: readonly { foreground: string; background: string; minimum: number 
   { foreground: "ink", background: "accent", minimum: 3 },
   // Non-text boundaries and focus rings (3:1)
   { foreground: "edge", background: "paper", minimum: 3 },
+  { foreground: "accent", background: "paper-warm", minimum: 3 },
   { foreground: "edge", background: "surface", minimum: 3 },
   { foreground: "control-border", background: "surface", minimum: 3 },
+  { foreground: "accent", background: "accent-tint", minimum: 3 },
   { foreground: "ink", background: "paper", minimum: 3 },
   { foreground: "surface", background: "ink", minimum: 3 },
 ];
