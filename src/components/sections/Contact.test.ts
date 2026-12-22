@@ -9,15 +9,15 @@ import { Contact } from "./Contact";
 describe("Contact", () => {
   const html = renderToStaticMarkup(createElement(Contact));
 
-  it("renders one bordered card with a steel 5-column panel and a white 7-column form panel", () => {
+  it("renders one bordered card with a steel 6-column info panel and a white 6-column form panel", () => {
     expect(html).toMatch(
       /<section id="contact" aria-labelledby="contact-heading" class="[^"]*bg-paper/,
     );
     expect(html).toContain(
       "grid grid-cols-1 overflow-hidden rounded-card border border-line bg-surface shadow-sm lg:grid-cols-12",
     );
-    expect(html).toContain("bg-ink p-10 text-on-ink lg:col-span-5 lg:p-12");
-    expect(html).toContain("bg-surface p-10 text-ink lg:col-span-7 lg:p-12");
+    expect(html).toContain("bg-ink p-10 text-on-ink lg:col-span-6 lg:px-12 lg:py-8");
+    expect(html).toContain("bg-surface p-10 text-ink lg:col-span-6 lg:px-12 lg:py-8");
     expect(html.match(/<h2/g)).toHaveLength(1);
     expect(html).toContain('id="contact-heading"');
     expect(html).toMatch(/>Mayank Enterprise</);
@@ -36,7 +36,7 @@ describe("Contact", () => {
       expect(html).toContain(formatted);
     }
     expect(html).toContain(`href="mailto:${business.email}"`);
-    expect(html).toContain("break-all");
+    expect(html).toContain("wrap-anywhere");
     expect(html).toContain(business.gstin);
     expect(html).toContain("GSTIN");
     expect(html).toContain("Mobile");
@@ -70,7 +70,7 @@ describe("Contact", () => {
       /placeholder="Describe your requirements, specifications, and quantity"/,
     );
     expect(html.match(/<input/g)).toHaveLength(2);
-    expect(html).toMatch(/<textarea[^>]*rows="5"/);
+    expect(html).toMatch(/<textarea[^>]*rows="4"/);
     expect(html).toMatch(/<button[^>]*type="submit"[^>]*class="[^"]*bg-accent[^"]*w-full/);
     expect(html).toMatch(/>Prepare enquiry</);
     expect(html).toContain("WhatsApp or your email opens with your message ready.");
