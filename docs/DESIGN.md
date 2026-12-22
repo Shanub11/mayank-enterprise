@@ -84,6 +84,8 @@ No entrance animations, no scroll effects, no animated backgrounds. Motion only 
 150ms or less, colour/border/opacity only: button state change, lightbox open, chip selection.
 Count changes need no animation, only the aria-live announcement. All transitions are removed under
 prefers-reduced-motion.
+Exception (owner request): the home hero photos auto-advance every 6s with
+no controls, and do not auto-play under reduced motion.
 
 ## 6. Images
 Real supplied photographs only. Every image: width and height attributes, fixed aspect-ratio box,

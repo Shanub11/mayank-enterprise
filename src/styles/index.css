@@ -134,6 +134,20 @@
     object-position: var(--hero-focus-mobile);
   }
 
+  .home-hero-photo {
+    transition: opacity 150ms ease;
+  }
+
+  .home-hero-photo-2 {
+    --hero-focus-mobile: 40% 45%;
+    --hero-focus-desktop: 50% 45%;
+  }
+
+  .home-hero-photo-3 {
+    --hero-focus-mobile: 58% 40%;
+    --hero-focus-desktop: 60% 35%;
+  }
+
   .home-hero-scrim {
     position: absolute;
     inset: 0;
